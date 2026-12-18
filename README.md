@@ -1,62 +1,88 @@
 # Foundations for the Analysis of Surreal-Valued Genetic Functions
 
-**Alexander Berenbeim** · [Revised dissertation](main_v3.pdf) · [TeX sources](sections/main_v3.tex) · [Lean library](Lean/SurrealAnalysis.lean) · [License](LICENSE)
+[**Revised dissertation · 398 pages**](main_v3.pdf) · [TeX by section](sections/) · [Lean library](Lean/SurrealAnalysis.lean) · [Corrections](sections/00_frontmatter/erratum.tex) · [License](LICENSE)
 
-Which first-order truths survive when we cut off the surreal tree at an ordinal height? A function can take only the values 0 and 1 and still keep its first 1 out of reach of an entire tree. A bound on output birthdays answers a different question from a bound on the birthdays of witnesses.
+This is Alexander Berenbeim's revision of 18 December 2026 of a dissertation defended in October 2021. An appendix records 206 corrections, clarifications and revisions to the original. Language models helped find the errors and wrote most of the Lean code. The text is the author's own. The revision has not had independent expert review.
 
-The Foreword introduces this distinction. The appendix records the repairs to the accepted dissertation. The public edition keeps the proofs used in the text, including the direct proof of the surd product inequality. The stronger product inequality for birthdays and a general uniform witness estimate remain open.
+## Summary
 
-## Changes through Correction 206
+The surreal numbers $\mathbf{No}$ form an ordered binary tree with a level for every ordinal. The birthday $\iota(x)$ is the level of $x$. Write $\mathbf{No}(\alpha)$ for the set of numbers with birthday less than $\alpha$. Van den Dries and Ehrlich proved that whenever $\alpha$ is an epsilon number, the whole tree $\mathbf{No}(\alpha)$ is an elementary substructure of $\mathbf{No}$ for the restricted analytic functions and the exponential.
+
+The dissertation asks which heights $\alpha$ have this property when other *genetic functions* are added. These are functions defined by recursion on cuts, such as $\exp$ and $x\mapsto\omega^x$. The question has two parts.
+
+**Which trees are closed under the functions?** Let $\varphi_\alpha$ be the Veblen functions, with $\varphi_1(\gamma)=\epsilon_\gamma$. The Veblen rank $VR(f)$ is the least $\alpha$ such that $f$ maps $\mathbf{No}(\epsilon_\gamma)$ into $\mathbf{No}(\varphi_{\alpha+1}(\gamma))$ for every $\gamma$. The Berenbeim–Veblen rank $BVR(f)$, new in this revision, is the least $\alpha$ such that $f$ maps each tree $\mathbf{No}(\varphi_{\alpha+1}(\gamma))$ into itself. Proposition C compares them when they are ordinals.
+
+$$
+VR(f)\le BVR(f)\le VR(f)+1
+$$
+
+Corollary 11 gives one bound that works for every function in a set of genetic constructions of the specified kind. The trees at the corresponding heights are then closed under all of these functions and their finite compositions.
+
+**Which trees contain the witnesses?** Closure does not settle this. The revision constructs a genetic function $D$ that takes only the values $0$ and $1$ and has both ranks zero. It vanishes on all of $\mathbf{No}(\epsilon_0)$, and $D(\epsilon_0)=1$. The statement "$D$ is always zero" is therefore true in the first epsilon tree and false in the next.
+
+Now let $A=\mathbf{No}(\alpha)$ and $B=\mathbf{No}(\beta)$ with $A\subseteq B$, both closed under the chosen functions. Proposition J says that $A$ is an elementary substructure of $B$ exactly when every formula with parameters in $A$ that has a witness in $B$ has one born before $\alpha$. Whether the complexity of the functions and the formula bounds these birthdays is open in general.
+
+The revision also proves the following.
+
+- **Theorem 49.** Let $\rho(x)$ be the leading Cantor monomial of $\iota(x)$. Then $\rho(ab)\le\rho(a)\cdot_s\rho(b)$ for all surreal numbers $a$ and $b$, where $\cdot_s$ is the natural product of ordinals. The same inequality for $\iota$ itself remains open.
+- **Log-atomic maps.** The maps $\kappa$ and $\lambda$ of Berarducci and Mantova are genetic on all of $\mathbf{No}$, as Section 6.6 shows. The companion result labeled Proposition Z in the full edition classifies the trees closed under either map. Its Lean proof is linked below. The positive heights are exactly $\varphi_2(\gamma)$ and $\varphi_2(\gamma)+1$.
+- **Proposition BM1.** The Berarducci–Mantova derivative maps every epsilon tree into itself. Whether it is a genetic function remains open.
+
+Two claims of the original are withdrawn. A function of Veblen rank $\alpha\gt 0$ need not preserve the trees of height $\varphi_{\alpha+1}(\gamma)$, although $\varphi_{\alpha+2}(\gamma)$ suffices. An entire genetic function need not be strongly tame, and the unit step is a counterexample.
 
 The [Foreword](sections/00_frontmatter/foreword.tex#L230) on pages 9–10 explains what survives when a tree is truncated. The [branch argument](sections/07_conclusion_and_future_research/01_further_results_for_t_g_furtherresultstg.tex#L70) on pages 188–190 separates the persistence of one witness from a sign requirement on every new predecessor pair.
 
-## Reading the proofs
+## Reading the dissertation
 
-The [Lean 4 package](Lean) extends a pinned version of Mathlib. Each topic has an import file and a directory of the same name. The files retain their original declaration namespaces. This is an independent project. Inclusion in upstream Mathlib would require separate review and porting.
+Page and theorem numbers refer to the [PDF in this repository](main_v3.pdf).
 
-| Start with | What to inspect |
+| Where to start | What to look for |
 | --- | --- |
-| [First witnesses](Lean/SurrealAnalysis/FirstWitness/FirstWitnessHeight.lean) | Compare `finite_terms` with `projection`. Only the second asks when cutting down the possible answers preserves the parameters with an answer. |
-| [Games](Lean/SurrealAnalysis/Games.lean) and [compounds](Lean/SurrealAnalysis/Compounds.lean) | Compare equal game values with rules that depend on the options of their representatives. |
-| [Lurie's embedding argument](Lean/SurrealAnalysis/Embeddings/P2CuestaUniversal.lean) | `universal_embedding` extends an order-preserving and order-reflecting additive embedding of a subgroup into games. |
-| [Gonshor's sign rules](Lean/SurrealAnalysis/Runs/P2SignOmegaGrouped.lean) | `omega_grouped` derives the grouped word assuming the individual sign rule. |
-| [Products](Lean/SurrealAnalysis/Surds/SurdProduct.lean) | Theorem 49. See `surd_product` for arbitrary supports and `uniform_prefixes` for a single finite multiplier. |
-| [Ranks](Lean/SurrealAnalysis/Ranks.lean) and [recursion](Lean/SurrealAnalysis/RecursiveBounds.lean) | Veblen rank measures growth on fixed epsilon inputs. Berenbeim–Veblen rank controls preservation at a tail of levels. |
-| [Berarducci–Mantova paths](Lean/SurrealAnalysis/Paths/P2PathDescent.lean) | `native_summability` assumes atomic bases and the strict rank equation. The global derivation theorem remains a cited input. |
-| [Log-atomic maps](Lean/SurrealAnalysis/Atomic/P2AtomicAdmission.lean) | The two individual genetic adjunctions for κ and λ appear in `kappa_generated` and `lambda_generated`. |
-| [Derivative ranks](Lean/SurrealAnalysis/Paths/P2BMRanks.lean) | The rank proof `both_zero` takes separate hypotheses on hits and support. Genetic admission of the derivative remains open. |
-| [Strong tameness](Lean/SurrealAnalysis/Tameness/P2StrictSamples.lean) | After Theorem 54, count adjacent sample points crossing or touching a level. The Lean criterion assumes that the endpoint order separates lower cuts. |
-| [Branch extension](Lean/SurrealAnalysis/Transfer/P2BranchExtension.lean) and [limit branches](Lean/SurrealAnalysis/Transfer/P2BranchLimit.lean) | Compare a fixed predecessor witness with continuous Left terms that all fail at the first omitted ordinal. |
-| [Witnesses](Lean/SurrealAnalysis/Witnesses.lean) and [theories](Lean/SurrealAnalysis/Theories.lean) | Compare tests for a selected family of formulas with the criterion for elementarity. |
+| [Foreword](sections/00_frontmatter/foreword.tex), pp. 3–11 | The history of the project, the two questions above and the main changes |
+| [Section 3.1](sections/03_properties_of_genetic_functions/01_genetic_functions_geneticdefinable.tex), pp. 95–110 | The definition of a genetic function, and when a recursive rule gives the same value for every presentation of its argument |
+| [Section 4.2](sections/04_pseudo_absolute_values_and_descriptive_functions/02_the_surd_pseudo_absolute_value_surdpav.tex), p. 118, and [Section 9.8](sections/08_addendums/16_surd_product_proof.tex), p. 233 | Theorem 49 and its proof |
+| [Section 5](sections/05_veblen_hierarchy_and_rank/00_section.tex), pp. 123–144 | The two ranks, Proposition C (p. 134) and Corollary 11 (p. 136) |
+| [Section 6](sections/06_examples_of_genetic_functions/00_section.tex), pp. 145–171 | Ranks of $\exp$, $\log$, $\kappa$, $\lambda$ and the Berarducci–Mantova derivative |
+| [Section 7](sections/06_examples_of_genetic_functions/09_retained_revision_tg.tex), pp. 172–183 | Theories of genetic functions, and why truth in one tree need not pass to a larger one |
+| [Section 9.4](sections/08_addendums/10_witness_complexity.tex), pp. 219–226 | Proposition J (p. 220) and the function $D$ (p. 223) |
+| [Section 9.7](sections/08_addendums/15_preimage_heights.tex), pp. 231–233 | Propositions X and Y on surjections and preimage birthdays |
+| [Appendix](sections/00_frontmatter/erratum.tex), pp. 240–393 | Each correction, with the original wording and the reason for the change |
 
 Companion papers will treat simultaneous adjunction, compounds and natural-grid extensions, and the full classification of invariant heights for the log-atomic maps. The manuscript reserves proposition letters P, V, W and Z for these results. Their formal work remains available in this library.
 
-## Build
+## The Lean library
 
-From the repository root with a TeX distribution including latexmk and BibTeX, and with elan available for Lean, run
+The [library](Lean/) is written in Lean 4 over Mathlib's surreal numbers. It has 669 proof modules in 46 topic folders. Each folder has an import file of the same name.
 
-```sh
-latexmk -pdf -interaction=nonstopmode -halt-on-error sections/main_v3.tex
-cd Lean
-lake exe cache get
-lake build SurrealAnalysis
-```
+| Result | Declaration | What it assumes |
+| --- | --- | --- |
+| Theorem 49 | [`Dissertation.B052.surd_product`](Lean/SurrealAnalysis/Surds/SurdProduct.lean) | Nothing further |
+| Proposition C | [`Dissertation.SurdReview.bridge`](Lean/SurrealAnalysis/Ranks/Ranks.lean) | Nothing further |
+| Corollary 11 | [`Dissertation.Phase2.Signs.Admission.family_bound`](Lean/SurrealAnalysis/RecursiveBounds/P2SignAdmission.lean) | Each function is built by the formal version of the rules in Section 3.1 |
+| Proposition J | [`Dissertation.Phase2.Witness.criterion`](Lean/SurrealAnalysis/Witnesses/P2WitnessCriterion.lean) | Set-sized structures, with birthdays given by an ordinal-valued function |
+| The function $D$, p. 223 | [`Dissertation.Phase2.Witness.Delay.failed_transfer`](Lean/SurrealAnalysis/Transfer/P2WitnessCounterexample.lean) | Nothing further |
+| $\kappa$ and $\lambda$ are genetic, p. 160 | [`Dissertation.Phase2.AtomicAdmission.both_generated`](Lean/SurrealAnalysis/Atomic/P2AtomicAdmission.lean) | Nothing further |
+| Proposition Z | [`Dissertation.Phase2.Signs.Atomic.Concrete.spectrum`](Lean/SurrealAnalysis/Atomic/P2AtomicSpectrum.lean) | Laws of $\exp$ and $\log$, including closure of the epsilon trees under both |
+| Proposition BM1 | [`Dissertation.Phase2.Paths.both_zero`](Lean/SurrealAnalysis/Paths/P2BMRanks.lean) | A theorem of Berarducci and Mantova on nested truncation, and two bounds proved by hand in the text |
+| [Strong tameness](Lean/SurrealAnalysis/Tameness/P2StrictSamples.lean) | After Theorem 54, count adjacent sample points crossing or touching a level. The Lean criterion assumes that the endpoint order separates lower cuts. |
+| [Branch extension](Lean/SurrealAnalysis/Transfer/P2BranchExtension.lean) and [limit branches](Lean/SurrealAnalysis/Transfer/P2BranchLimit.lean) | Compare a fixed predecessor witness with continuous Left terms that all fail at the first omitted ordinal. |
 
-For a smaller build use `lake build SurrealAnalysis.FirstWitness` in the package directory. In a downstream Lean project with this package available, use `import SurrealAnalysis.FirstWitness` or import an individual module. The package pins Lean 4.13.0 and Mathlib `d7317655e2826dc1f1de9a0c138db2775c4bb841`.
+The folders follow the dissertation roughly as below.
 
-## What was verified
-
-The December 18, 2026 update through Correction 206 rebuilt 498 modules with warnings treated as errors and reused 218 unchanged modules from the earlier audit. The replay checked the full public library over its external imports, verified each required name in its defining module and collected the axioms used. These checks used local pinned dependencies. The public TeX sources built a 398-page PDF with all references and citations resolved.
-
-| Scope | Result |
+| Part of the dissertation | Folders in [Lean/SurrealAnalysis](Lean/SurrealAnalysis/) |
 | --- | --- |
-| Proof modules | 669 |
-| Import files | 46 topics and one root |
-| Safe declarations replayed | 13,420 |
-| Required names checked | 4,336 |
-| Axioms used | `propext`, `Classical.choice`, `Quot.sound` |
+| Games, trees, cuts and limits (1–2.4) | `Games`, `Embeddings`, `Trees`, `Cuts`, `LocalCuts`, `Gaps`, `Limits`, `Initial` |
+| Normal forms, fields and model theory (2.3, 2.7, 2.8, 9.2) | `NormalForms`, `Nested`, `NestedRank`, `Fields`, `BirthdayFields`, `RealAlgebra`, `Marker`, `Existential` |
+| Sign sequences and reduction (2.5, 9.1) | `Runs`, `Reduction`, `Passing`, `Translation` |
+| Genetic functions (3) | `Adjunction`, `Uniformity`, `Compounds`, `Ancestors` |
+| Product bounds (4, 9.6, 9.8) | `Majorants`, `Packing`, `Pairs`, `Prefixes`, `Surds` |
+| Ranks (5, 9.3, 9.5) | `Hierarchy`, `Ranks`, `RecursiveBounds`, `Tameness` |
+| Examples (6) | `Exponential`, `Ordinals`, `Inverses`, `Atomic`, `AtomicHeights`, `Paths` |
+| Theories and witnesses (7, 8, 9.4, 9.7, 9.9) | `FirstWitness`, `Witnesses`, `Hulls`, `Theories`, `Transfer`, `Preimages`, `ExponentTheory` |
 
-A checked implication keeps every hypothesis in its statement. The mathematical review accepted published results and local hand arguments. The initial review covered 302 core items in the full edition. It recorded 29 conditional items, four partial items and eight cited inputs. These counts include the companion material and exclude other prose. They do not measure the proportion of the dissertation proved in Lean.
+On 18 December 2026 the public library audit rebuilt 498 modules and reused 218 unchanged modules. It replayed 13,420 safe declarations and checked 4,336 required names. The replay used only the axioms `propext`, `Classical.choice` and `Quot.sound`.
+
+A Lean proof establishes its statement under the hypotheses written there. The library does not cover the whole dissertation. Of the 304 definitions and results in the full review edition’s inventory, 43 still depend on an added hypothesis, a cited theorem or a step argued by hand. The surrounding prose is not counted. The cited inputs include Gonshor's rules for sign sequences, Stengle's theorem in real algebra, Ehrlich's results on universal models, and the closure of epsilon trees under $\exp$ and $\log$ due to van den Dries and Ehrlich.
 
 <details>
 <summary>The 41 qualifications recorded at the close of that review</summary>
@@ -106,3 +132,50 @@ A checked implication keeps every hypothesis in its statement. The mathematical 
 | Proposition Z (companion paper) | conditional | Two epsilon-tree closures for the concrete spectrum |
 
 </details>
+
+## Build
+
+### Dissertation
+
+With a full TeX Live installed, run the following command in the repository root.
+
+```sh
+latexmk -pdf -interaction=nonstopmode -halt-on-error sections/main_v3.tex
+```
+
+### Lean
+
+Install [elan](https://github.com/leanprover/elan), which fetches Lean 4.13.0 for this project. Then download the compiled Mathlib files and build the library.
+
+```sh
+cd Lean
+lake exe cache get
+lake build
+```
+
+On recent versions of macOS the second command can stop with the message `__DATA_CONST segment missing SG_READ_ONLY flag`. Run the same tool through the Lean interpreter instead.
+
+```sh
+lake env lean --run .lake/packages/mathlib/Cache/Main.lean get
+```
+
+To build a single topic, name its import file, as in `lake build SurrealAnalysis.Surds`.
+
+## Using the library
+
+Save a file such as `Example.lean` in the `Lean` directory.
+
+```lean
+import SurrealAnalysis.Surds
+import SurrealAnalysis.Ranks
+
+#check @Dissertation.B052.surd_product
+#print axioms Dissertation.B052.surd_product
+#check @Dissertation.SurdReview.bridge
+```
+
+After the two topics are built, run `lake env lean Example.lean` there. Lean prints each statement with its hypotheses, and the axioms used by the first. Module names follow the folders. Declaration names keep the older namespaces shown in the table above.
+
+## Corrections
+
+[Open an issue](https://github.com/logostheorist/foundations_for_surreal_analysis/issues) with the page or theorem number, or the Lean declaration, and the step in question. Please include the commit hash.
