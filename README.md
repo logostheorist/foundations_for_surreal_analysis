@@ -1,8 +1,17 @@
 # Foundations for the Analysis of Surreal-Valued Genetic Functions
 
-[**Revised dissertation · 398 pages**](main_v3.pdf) · [TeX by section](sections/) · [Lean library](Lean/SurrealAnalysis.lean) · [Corrections](sections/00_frontmatter/erratum.tex) · [License](LICENSE)
+[**Revised dissertation · 399 pages**](main_v3.pdf) · [TeX by section](sections/) · [Lean library](Lean/SurrealAnalysis.lean) · [Corrections](sections/00_frontmatter/erratum.tex) · [License](LICENSE)
 
-This is Alexander Berenbeim's revision of 18 December 2026 of a dissertation defended in October 2021. An appendix records 206 corrections, clarifications and revisions to the original. Language models helped find the errors and wrote most of the Lean code. The text is the author's own. The revision has not had independent expert review.
+This is Alexander Berenbeim's revision of his dissertation, which was defended in October 2021.
+The revision and formalization of the manuscript began in earnest back in 2022; this project was put on hold in 2024 due to personal and professional reasons requiring attention, in addition to the scope and complexity of the task.
+
+Starting in 2025, I began to task large language models with helping to find the errors (brainos, described in the Foreword); starting in 2026, I determined that Lean4's MathLib had superior support for the project, and began tasking agents with formalizing the materials in the dissertation. I found that Anthropic models more consistently struggled with the formalization task, as they more consistently changed the statements. OpenAI models similarly would struggle, particularly around set/Class distinctions in the text.
+Many results were rewritten after inspection.
+
+Nonetheless, ChatGPT Astra 6.3 wrote most of the present Lean code, replacing the initial efforts to produce verification in Rocq, and earlier Opus and Fable efforts.
+An appendix records 206 corrections, clarifications and revisions to the original.
+The text is the author's own.
+The revision has not had independent expert review at this time.
 
 ## Summary
 
@@ -28,9 +37,9 @@ The revision also proves the following.
 - **Log-atomic maps.** The maps $\kappa$ and $\lambda$ of Berarducci and Mantova are genetic on all of $\mathbf{No}$, as Section 6.6 shows. The companion result labeled Proposition Z in the full edition classifies the trees closed under either map. Its Lean proof is linked below. The positive heights are exactly $\varphi_2(\gamma)$ and $\varphi_2(\gamma)+1$.
 - **Proposition BM1.** The Berarducci–Mantova derivative maps every epsilon tree into itself. Whether it is a genetic function remains open.
 
-Two claims of the original are withdrawn. A function of Veblen rank $\alpha\gt 0$ need not preserve the trees of height $\varphi_{\alpha+1}(\gamma)$, although $\varphi_{\alpha+2}(\gamma)$ suffices. An entire genetic function need not be strongly tame, and the unit step is a counterexample.
+Two substantial claims of the original are withdrawn. A function of Veblen rank $\alpha\gt 0$ need not preserve the trees of height $\varphi_{\alpha+1}(\gamma)$, although $\varphi_{\alpha+2}(\gamma)$ suffices. An entire genetic function need not be strongly tame, and the unit step is a counterexample.
 
-The [Foreword](sections/00_frontmatter/foreword.tex#L230) on pages 9–10 explains what survives when a tree is truncated. The [branch argument](sections/07_conclusion_and_future_research/01_further_results_for_t_g_furtherresultstg.tex#L70) on pages 188–190 separates the persistence of one witness from a sign requirement on every new predecessor pair.
+The [Foreword](sections/00_frontmatter/foreword.tex#L231) on pages 9–10 explains what survives when a tree is truncated. The [branch argument](sections/07_conclusion_and_future_research/01_further_results_for_t_g_furtherresultstg.tex#L70) on pages 188–190 separates the persistence of one witness from a sign requirement on every new predecessor pair.
 
 ## Reading the dissertation
 
@@ -38,15 +47,15 @@ Page and theorem numbers refer to the [PDF in this repository](main_v3.pdf).
 
 | Where to start | What to look for |
 | --- | --- |
-| [Foreword](sections/00_frontmatter/foreword.tex), pp. 3–11 | The history of the project, the two questions above and the main changes |
-| [Section 3.1](sections/03_properties_of_genetic_functions/01_genetic_functions_geneticdefinable.tex), pp. 95–110 | The definition of a genetic function, and when a recursive rule gives the same value for every presentation of its argument |
-| [Section 4.2](sections/04_pseudo_absolute_values_and_descriptive_functions/02_the_surd_pseudo_absolute_value_surdpav.tex), p. 118, and [Section 9.8](sections/08_addendums/16_surd_product_proof.tex), p. 233 | Theorem 49 and its proof |
-| [Section 5](sections/05_veblen_hierarchy_and_rank/00_section.tex), pp. 123–144 | The two ranks, Proposition C (p. 134) and Corollary 11 (p. 136) |
-| [Section 6](sections/06_examples_of_genetic_functions/00_section.tex), pp. 145–171 | Ranks of $\exp$, $\log$, $\kappa$, $\lambda$ and the Berarducci–Mantova derivative |
-| [Section 7](sections/06_examples_of_genetic_functions/09_retained_revision_tg.tex), pp. 172–183 | Theories of genetic functions, and why truth in one tree need not pass to a larger one |
-| [Section 9.4](sections/08_addendums/10_witness_complexity.tex), pp. 219–226 | Proposition J (p. 220) and the function $D$ (p. 223) |
-| [Section 9.7](sections/08_addendums/15_preimage_heights.tex), pp. 231–233 | Propositions X and Y on surjections and preimage birthdays |
-| [Appendix](sections/00_frontmatter/erratum.tex), pp. 240–393 | Each correction, with the original wording and the reason for the change |
+| [Foreword](sections/00_frontmatter/foreword.tex), pp. 3–12 | The history of the project, the two questions above and the main changes |
+| [Section 3.1](sections/03_properties_of_genetic_functions/01_genetic_functions_geneticdefinable.tex), pp. 96–111 | The definition of a genetic function, and when a recursive rule gives the same value for every presentation of its argument |
+| [Section 4.2](sections/04_pseudo_absolute_values_and_descriptive_functions/02_the_surd_pseudo_absolute_value_surdpav.tex), p. 119, and [Section 9.8](sections/08_addendums/16_surd_product_proof.tex), p. 234 | Theorem 49 and its proof |
+| [Section 5](sections/05_veblen_hierarchy_and_rank/00_section.tex), pp. 124–145 | The two ranks, Proposition C (p. 135) and Corollary 11 (p. 137) |
+| [Section 6](sections/06_examples_of_genetic_functions/00_section.tex), pp. 146–172 | Ranks of $\exp$, $\log$, $\kappa$, $\lambda$ and the Berarducci–Mantova derivative |
+| [Section 7](sections/06_examples_of_genetic_functions/09_retained_revision_tg.tex), pp. 173–184 | Theories of genetic functions, and why truth in one tree need not pass to a larger one |
+| [Section 9.4](sections/08_addendums/10_witness_complexity.tex), pp. 220–227 | Proposition J (p. 221) and the function $D$ (p. 224) |
+| [Section 9.7](sections/08_addendums/15_preimage_heights.tex), pp. 232–234 | Propositions X and Y on surjections and preimage birthdays |
+| [Appendix](sections/00_frontmatter/erratum.tex), pp. 241–394 | Each correction, with the original wording and the reason for the change |
 
 Companion papers will treat simultaneous adjunction, compounds and natural-grid extensions, and the full classification of invariant heights for the log-atomic maps. The manuscript reserves proposition letters P, V, W and Z for these results. Their formal work remains available in this library.
 
@@ -60,8 +69,8 @@ The [library](Lean/) is written in Lean 4 over Mathlib's surreal numbers. It has
 | Proposition C | [`Dissertation.SurdReview.bridge`](Lean/SurrealAnalysis/Ranks/Ranks.lean) | Nothing further |
 | Corollary 11 | [`Dissertation.Phase2.Signs.Admission.family_bound`](Lean/SurrealAnalysis/RecursiveBounds/P2SignAdmission.lean) | Each function is built by the formal version of the rules in Section 3.1 |
 | Proposition J | [`Dissertation.Phase2.Witness.criterion`](Lean/SurrealAnalysis/Witnesses/P2WitnessCriterion.lean) | Set-sized structures, with birthdays given by an ordinal-valued function |
-| The function $D$, p. 223 | [`Dissertation.Phase2.Witness.Delay.failed_transfer`](Lean/SurrealAnalysis/Transfer/P2WitnessCounterexample.lean) | Nothing further |
-| $\kappa$ and $\lambda$ are genetic, p. 160 | [`Dissertation.Phase2.AtomicAdmission.both_generated`](Lean/SurrealAnalysis/Atomic/P2AtomicAdmission.lean) | Nothing further |
+| The function $D$, p. 224 | [`Dissertation.Phase2.Witness.Delay.failed_transfer`](Lean/SurrealAnalysis/Transfer/P2WitnessCounterexample.lean) | Nothing further |
+| $\kappa$ and $\lambda$ are genetic, p. 161 | [`Dissertation.Phase2.AtomicAdmission.both_generated`](Lean/SurrealAnalysis/Atomic/P2AtomicAdmission.lean) | Nothing further |
 | Proposition Z | [`Dissertation.Phase2.Signs.Atomic.Concrete.spectrum`](Lean/SurrealAnalysis/Atomic/P2AtomicSpectrum.lean) | Laws of $\exp$ and $\log$, including closure of the epsilon trees under both |
 | Proposition BM1 | [`Dissertation.Phase2.Paths.both_zero`](Lean/SurrealAnalysis/Paths/P2BMRanks.lean) | A theorem of Berarducci and Mantova on nested truncation, and two bounds proved by hand in the text |
 | [Strong tameness](Lean/SurrealAnalysis/Tameness/P2StrictSamples.lean) | After Theorem 54, count adjacent sample points crossing or touching a level. The Lean criterion assumes that the endpoint order separates lower cuts. |

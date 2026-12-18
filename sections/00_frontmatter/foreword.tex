@@ -11,15 +11,16 @@ It is the \emph{sprawl} of the project that led to the difficulty faced by my co
 After spending several months during the COVID lockdown trying to tie up thematic loose ends of the dissertation, given the size and scope of the project, I determined to limit the major body of the work to the material concerning the foundations of analysis for surreal valued genetic functions.
 The main thrust of this theme is that one can remain agnostic regarding the set theory needed to study the analysis of genetic functions given that they are always properly bounded in complexity such that one can suitably cut off the binary tree of the surreal numbers with the simplicity partial order at an ordinal determined by that genetic functions \emph{Veblen Rank}.
 In the paper, I defined Veblen rank, and will discuss this in greater detail below.
-The dissertation was submitted for review at the end of 2020, and over more than a year of reviews came and went with the occasional comment or request from my committee.
+The dissertation was submitted for review in the summer of 2020, and over more than a year of reviews came and went with the occasional comment or request from my committee.
 Three talks were prepared to cover the various background details in the dissertation, and the materials were successfully defended in October 2021.
 
 Despite my successful dissertation defense, I knew I was not done with this project.
 In one respect, it was because I had always intended to formally verify this work, as I had also intended for my Masters work at the University of Waterloo.
 Indeed, my motivation to seek out a research problem involving the surreal numbers grew out of my Masters work, which was concerned with producing a formal verification of the proof of the Weil Conjectures with the homotopy type theory fork of the Coq proof assistant.
 What do the Weil conjectures, which are a set of four conjectures concerning the zeta function of a smooth projective variety over a finite field (proven by Pierre Deligne in 1974) have to do with the surreal numbers?
-Well, in both the Homotopy Type Theory book and the fork for Coq, the surreal numbers are initially investigated and given some formal treatment as a natural inductive type, and my Masters work concerned the then in vogue exploration of HoTT and univalent foundations, locking onto the Weil conjectures as a suitably fertile problem to organize the development of a HoTT-fork modules to replace base Coq's MathComp (a library of mathematical theorems).
-This project itself was too ambitious for a Masters Thesis, given that more than half the paper was spent elaborating on how replacing setoids with higher inductive types would allow for one to reasonably produce a valid proof object witnessing the Weil conjectures, and there is a gargantuan amount of background material one needs to have available in a proof assistant, particularly one that was actively being built, that were simply lacking.
+Well, in both the Homotopy Type Theory book and the fork for Coq, the surreal numbers are initially investigated and given some formal treatment as a natural inductive type, and my Masters work concerned the then in vogue exploration of HoTT and univalent foundations, locking onto the Weil conjectures as a suitably fertile problem to organize the development of HoTT-fork modules to replace base Coq's MathComp (a library of mathematical theorems).
+This project itself was too ambitious for an ordinary Masters thesis and academic calendar.
+More than half the thesis was spent elaborating on how replacing setoids with higher inductive types would allow for one to reasonably produce a valid proof object witnessing the Weil conjectures, and independent of the paper, there was and remains a gargantuan amount of background material one needs to have available in a proof assistant, particularly one that was actively being built, that were simply lacking.
 In comparison, the surreal numbers, built via recursion, were comparably less of a lift than the Weil conjectures, as they were already in the library.
 
 My initial exposure to the surreal numbers in this context prepared me to enjoy Knuth's book \emph{Surreal Numbers}, after which I then read Conway's book \emph{On Numbers and Games}, establishing my serious first contact with combinatorial game theory.
@@ -274,40 +275,49 @@ They are zero, and the derivative, though it fails even to be tame, is uniformly
 
 \newpage
 \begin{center}
-  {\large\bfseries Surreal numbers and transseries since the defense\par}
+  {\large\bfseries Surreal numbers and transseries since the dissertationdefense\par}
 \end{center}
 
 \noindent
-The derivative brings me back to the two subjects I began studying together with Dave Marker.
-In 2022 Bournez and Guilmant gave sufficient conditions for a surreal field to be closed under exponentiation, logarithms, differentiation and antidifferentiation \cite{BournezGuilmant2022}.
+The Berarducci-Mantova derivative brings me back to the two subjects I began studying together with Dave Marker.
+In 2022, Bournez and Guilmant gave sufficient conditions for a surreal field to be closed under exponentiation, logarithms, differentiation and antidifferentiation \cite{BournezGuilmant2022}.
 We use one of their estimates here. Even after bounding the birthday of each path contribution, we must still bound the order type of the support.
 
-If we can go on taking leading exponents indefinitely, when do we reach a generalized epsilon number?
+Naturally, one should ask if we can go on taking leading exponents indefinitely, when will we reach a generalized epsilon number?
 In Theorem~\ref{finitetower} we use a fixed point criterion from Bagayoko and van der Hoeven's \emph{Surreal substructures}, published in 2024 \cite{BagayokoVdH24}.
 Their 2023 preprint \emph{Surreal numbers as hyperseries} gives a unique hyperserial description of \emph{every} surreal number, with a surreal parameter for each infinite path in the expansion \cite[Theorem~1.3, p.~8]{BagayokoVdHHyperseries2023}.
 
 In 2024 Rolin, Servi and Speissegger represented certain fields of germs of definable functions at $+\infty$ by transseries \cite[Main Theorem, p.~13]{RolinServiSpeissegger2024}.
 Cut off such a series and we still have the series of a germ in the same field.
-I wanted to do much the same thing with sign sequences.
+I wanted to do much the same thing with sign sequences in the dissertation, and to ensure that the results can be transported across representations.
 
 In 2021 Ehrlich and Kaplan asked whether every model of the theory of the real exponential field has an initial copy in $\sur$ \cite[p.~25]{Ehr-Kaplan2021}.
 In October 2024 Pietro Freni treated elementary extensions of the real exponential field \cite[Corollary~5.14, p.~33]{Freni2024v2}.
-Consider what this leaves out. A countable elementary submodel satisfies the same theory and cannot even contain a copy of $\R$.
-Freni's 2026 revision covers every model \cite[(C2), p.~4, and \S5.1]{Freni2026v5}.
+
+Now consider what this leaves out -- a countable elementary submodel satisfies the same theory and cannot even contain a copy of $\R$.
+This omission \emph{consistently} tripped up every agent in review, even after explicitly coding it into the \texttt{AGENTS.md} file once more than 100k were used in conversation sessions.
+Importantly, Freni's 2026 revision covers every model \cite[(C2), p.~4, and \S5.1]{Freni2026v5}.
 He credits Mantova with suggesting how to apply the work of Ehrlich and Kaplan.
 
-How did we come upon Freni's proof?
-An OpenAI agent had recommended that I withdraw the assertion in the Introduction about initial embeddings of models of the theory of $\R_{\exp}$.
-In its eagerness to find fault it invented the further claim that every such model was isomorphic to a \emph{whole} truncation of $\sur$.
+The story of how I came upon Freni's proof is illustrative of the dynamic needed to use LLMs for autoformalization.
+An OpenAI agent had mistakenly recommended that I withdraw the assertion in the Introduction about initial embeddings of models of the theory of $\R_{\exp}$.
+In its eagerness to find fault with the text, it had hallucinated the claim that every such model was isomorphic to a \emph{whole} truncation of $\sur$ was made in the text.
 I pointed out that the real numbers alone would make this absurd.
 A full tree omitting $\omega$ consists of finite sign sequences and is at most countable. One containing $\omega$ is non-Archimedean.
 I asked the agent to find where I had said such a thing and, if I had, to correct it.
-It could find no such passage. On pages~247--248 of the dissertation I had asked for an isomorphism onto an initial subtree $B$ \emph{of} $\sur(\alpha)$.
+It could find no such passage. What was in the text that could raise a related question is found on pages~247--248 of the dissertation, where I had asked for an isomorphism onto an initial subtree $B$ \emph{of} $\sur(\alpha)$.
 
-I could have approved a perfectly sound refutation of something I had never said.
+Had I not already had intimate familiarity with the subject, the mechanics of my papers argument, and the limitations of agents, it is entirely possible that I could have approved a perfectly sound refutation of something I had never said, never argued, and would have facially rejected given rudimentary mathematics education.
 This is why I want a human in the loop who knows the mathematics well enough to notice when the question has changed.
-I asked the agent to look for a proof that the image could be made initial.
-That search turned up Freni's preprint.
-In the Introduction we determine the least epsilon height of a tree containing a given initial copy.
+
+
+These tools work best when you can task them with specific search and repair queries. Many mistakes identified in the paper were downstream of typos, omissions, and transcription errors. These mistakes persisted as misclassification and improper internal representations of the document. It was only after initial repair and an ongoing dialogue that agents gradually were able to correctly repair profound mistakes actually present in the text, and most fortunately, produce stronger results than those which were initially proven.
+
+In many cases, this also relied on the increased competence that agents have come to possess in terms of tool use matched to specfici queries. Regarding the Freni pre-print, I had asked the agent to look for a proof that the image could be made initial.
+That search turned up Freni's preprint, and in the Introduction we determine the least epsilon height of a tree containing a given initial copy.
+
+In all, I am grateful that I can close this chapter of my life, repairing what I knew to be broken, and leaving a solid foundation for others.
+I also am excited for the future of mathematical research, not because I believe these tools will \emph{democratize} knowledge production, or other meaningless tripe, but because these tools are in fact quite capable of performing certain combinatorial calculations that at large scales are simply exhausting for ordinary mathematicians.
+Rather than assume these systems will replace humans at this activity, I suspect, and indeed hope, they will be used closer to Hilbert's dream.
 
 \clearpage
