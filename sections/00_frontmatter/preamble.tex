@@ -1,0 +1,118 @@
+\documentclass[12pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{geometry}
+\geometry{legalpaper, textwidth=5.5 in, textheight=9 in}
+%\usepackage{graphicx}
+\usepackage{xcolor}
+%\newcommand{\bmmax}{0}
+%\newcommand{\hmmax}{0}
+%\usepackage{amsmath}
+%\usepackage{amssymb}
+%\usepackage{amsfonts}
+\usepackage{amsthm}
+\usepackage{mathrsfs}
+\usepackage{fdsymbol}
+\usepackage{mathdots} % Restored from main.tex:17 for published lambda proof.
+\usepackage{grffile}
+%\usepackage{longtable}
+\usepackage{wrapfig}
+\usepackage{rotating}
+\usepackage[normalem]{ulem}
+\usepackage{textcomp}
+\usepackage{capt-of}
+\usepackage{hyperref}
+\usepackage{cite}
+%\usepackage{mathabx}
+%\usepackage{fdsymbol}
+\usepackage{mathdots} % Restored from main.tex:17 for published lambda proof.
+\usepackage{sections/berentypestyle}
+\usepackage{imakeidx}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\usepackage{todonotes}
+\newcommand{\james}[1]{\todo{\textbf{J:} #1}}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}{Corollary}
+\newtheorem{conj}{Conjecture}
+\newtheorem{prop}{Proposition}
+% Results added in the revision have a separate lettered sequence.
+\newtheorem{revisionprop}{Proposition}
+\renewcommand{\therevisionprop}{\Alph{revisionprop}}
+\newtheorem{revisioncorollary}{Corollary}
+\renewcommand{\therevisioncorollary}{\Alph{revisioncorollary}}
+\newtheorem{lem}{Lemma}
+\newtheorem*{claim}{Claim}
+\newtheorem*{defn}{Definition}
+\newtheorem{fact}{Fact}
+\newtheorem*{rem}{Remark}
+\newtheorem{exmp}{Example}
+\newtheorem*{nota}{Notation}
+\newtheorem*{readerNote}{NOTE TO READER}
+% Supplementary results on simplicity keep the earlier sequences intact.
+\newtheorem{cutprop}{Proposition}
+\renewcommand{\thecutprop}{S\arabic{cutprop}}
+\newtheorem{cutthm}{Theorem}
+\renewcommand{\thecutthm}{S\arabic{cutthm}}
+\newtheorem{cutcor}{Corollary}
+\renewcommand{\thecutcor}{S\arabic{cutcor}}
+\newtheorem{embeddingprop}{Proposition}
+\renewcommand{\theembeddingprop}{H\arabic{embeddingprop}}
+\newtheorem{question}{Question}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\newcommand{\name}[2]{\langle #1,{#2}\rangle}
+\newcommand{\namech}[2]{\langle \check{#1},#2\rangle}
+\newcommand{\poset}{\mathbb{P}}
+\newcommand{\powb}[2]{\mathcal{P}_{#1}(#2)}
+\newcommand{\clubf}[2]{\mathcal{C}(#1,#2)}
+\newcommand{\setof}[2]{\{#1\mid #2\}}
+\newcommand{\Oz}{\textsc{Oz}}
+\newcommand{\logpreceq}{\preceq^{\mathbb{L}}}
+\newcommand{\logprec}{\prec^{\mathbb{L}}}
+\newcommand{\logasymp}{\asymp^{\mathbb{L}}}
+\newcommand{\kpreceq}{\preceq^\kappa}
+\newcommand{\kprec}{\prec^\kappa}
+\newcommand{\kasymp}{\asymp^{\kappa}}
+\newcommand{\mex}[1]{\mbox{mex}\left\{ #1\right\}}
+\newcommand{\forkindep}[1]{\mathrel{\mathop{\vcenter{\hbox{\oalign{\suralign{\kern-.3ex}\hfil$\vert$\hfil\cr\suralign{\kern-.7ex}$\smile$\cr\suralign{\kern-.3ex}}}}}\displaylimits_{#1}}}
+\newcommand{\nrk}{\underset{-}{\blacktriangleleft}}
+\newcommand{\D}{\mathbb{D}}
+\newcommand{\reducedrel}[2]{#1 \backpropto #2}
+\newcommand{\reducedone}[2]{#1\backpropto_1 #2}
+\newcommand{\reducedtwo}[2]{#1\backpropto_2 #2}
+\newcommand{\pair}[2]{\langle\alpha_{#1}(#2),\beta_{#1}(#2)\rangle}
+\newcommand{\pppair}[2]{\langle \alpha_{#1}(#2),0\rangle}
+\newcommand{\nppair}[2]{\langle 0,\beta_{#1}(#2)\rangle}
+\newcommand{\omegapair}[2]{\langle \omega^{\gamma_{#1}(#2)},\omega^{\gamma_{#1}(#2)+1}\beta_{#1}(#2)\rangle}
+\newcommand{\sfnL}[2]{\bigcup\limits_{x\in(#1,#2)}\bigcap\limits_{y\in[x,#2)}}
+\newcommand{\sfnR}[2]{\bigcup\limits_{x\in(#1,#2)}\bigcap\limits_{y\in(#1,x]}}
+\newcommand{\sfnlimit}[4]{\left(
+\begin{matrix}
+\left.\left\{p\colon p<\sup\left(\sfnL{#1}{#2}\mathfrak{L}_{{#4}(y)}\cap\sfnR{#2}{#3}\mathfrak{L}_{{#4}(y)}\right)\right\}\hspace{3mm} \right\vert\\
+\left\{q\colon q>\inf\left(\sfnL{#1}{#2}\mathfrak{R}_{{#4}(y)}\cap\sfnR{#2}{#3}\mathfrak{R}_{{#4}(y)}\right)\right\}
+\end{matrix}\right)}
+\newcommand{\leftsfnlimit}[3]{\left(
+\begin{matrix}
+\left.\left\{p\colon p<\sup\left(\sfnL{#1}{#2}\mathfrak{L}_{{#3}(y)}\right)\right\}\hspace{3mm} \right\vert
+\left\{q\colon q>\inf\left(\sfnL{#1}{#2}\mathfrak{R}_{{#3}(y)}\right)\right\}
+\end{matrix}\right)}
+\newcommand{\rightsfnlimit}[3]{\left(
+\begin{matrix}
+\left.\left\{p\colon p<\sup\left(\sfnR{#1}{#2}\mathfrak{L}_{{#3}(y)}\right)\right\}\hspace{3mm} \right\vert
+\left\{q\colon q>\inf\left(\sfnR{#1}{#2}\mathfrak{R}_{{#3}(y)}\right)\right\}
+\end{matrix} \right)}
+\newcommand{\off}{\cat{Off}}
+\newcommand{\initialtree}[2]{\mathfrak{T}(S_{#1})[#2]}
+\newcommand{\geneset}{\mathcal{G}}
+\newcommand{\genering}[2]{\mathcal{F}(#1;#2)}
+\newcommand{\treefunc}[2]{\mathscr{T}(#1;#2)}
+\newcommand{\rinf}{r.\inf}
+\newcommand{\rsup}{r.\sup}
+\author{Alexander Berenbeim}
+\date{\today}
+\title{Foundations for the Analysis of Surreal-Valued Genetic Functions}%alttitle:\title{s-hierarchical Embeddings and Model Complete Theories}
+%\title{When an s-hierarchical Embedding Guarantees Model Complete Theories}
+%\title{Model Complete Theories  Classifying Surreal Substructures With A Pseudo-absolute Value Map}
+
+% Restored macro from main.tex:95 for accepted Definition 66.
+\newcommand{\nrgene}[2]{\unlhd^{#1}_{#2}}

@@ -1,0 +1,397 @@
+% Originally relocated intact 2026-12-08 from section5; accepted account is read first.
+\subsection*{Retained revision treatment of $T_{\mathcal G}$}
+\noindent The following alternative starts with truths of a fixed base model.
+The preimage construction for the selected scheme in Theorem~\ref{thm:scheme-union} covers the designated equations.
+It gives no upward transfer of all the base model's $\forall\exists$ sentences.
+\begin{defn}
+Use the ordered-ring language with the interpreted symbols of $\mathcal G^*$, expanding term names by their definitions.
+Write $A_\gamma=\sur(\vartheta_\gamma)$ with the induced structure.
+For a unary supply let $\alpha$ be the VR supremum of the actual unary terms including named constants.
+Use
+\[
+ \vartheta_\gamma=\begin{cases}
+ \epsilon_\gamma & \alpha=0,\\
+ \varphi_{\alpha+2}(\gamma)& \alpha>0.
+ \end{cases}
+\]
+This suffices by the bridge and term closure.
+For mixed arities use $\vartheta_\gamma=\varphi_{m+1}(\gamma)$ for a common preservation level $m$ as in Corollary~\ref{genebounds}.
+Include nullary symbols and check the corresponding Cartesian powers.
+At a nonzero limit $\alpha$ one may instead choose $\varphi_\alpha(\gamma)$ with an independent proof of preservation there for the whole family.
+Fix the choice of heights before forming the theory.
+
+Call $A_0$ the \textbf{base model}\index{base model}.
+In this treatment the $\mathcal G$-\textbf{constructible inductive theory}%
+\index{G-constructible theory} is
+\[
+ T_{\rm AE}(\mathcal G,A_0)=\operatorname{Th}_{\forall\exists}(A_0),
+\]
+the set of true sentences with universal then existential blocks and quantifier-free matrix.
+Allow empty blocks.
+Write $T_\mathcal G$ for this theory here only.
+Its identification with the preceding selected scheme would require a comparison in the same language.
+\end{defn}
+
+The former limit clause tested the outputs only on epsilon inputs.
+Proposition~\ref{prop:witness-limit} shows why that test can fail.
+Even invariant trees need not satisfy the same sentences.
+The former assertion $\sur\models T_\mathcal G$ for every such family fails by the sentence $\forall x\exists y\,(y=0\land D(x)=0)$ preceding that proposition.
+Its failure already between two set structures avoids any need for Class satisfaction.
+
+\begin{prop}\label{sursatstg}
+A nonempty directed union of a set of models of $T_\mathcal G$ under substructure inclusions in this language is again a model.
+\end{prop}
+\begin{proof}
+Each finite parameter tuple occurs together in one stage.
+Take the witnesses there.
+Terms have the same values in the union, relations are induced and Boolean combinations preserve agreement.
+Thus the matrix remains true there.
+This uses satisfaction at every stage.
+\end{proof}
+
+\paragraph{The attempted initial representation.}
+The earlier proof sought to cover the surreals by an increasing chain of such models.
+It applied the initial representation of real closed fields to the reduct and tried to transport the genetic operations by induction on their generations.
+Even on the surreal side the formula for $\bar b$ with coordinate cuts $\mathcal D$ is
+\[
+ g(\bar b)=
+ \game{\bigcup_{t\in L_g}E_t(\mathcal D;\bar b)}
+      {\bigcup_{t\in R_g}E_t(\mathcal D;\bar b)}.
+\]
+Each term uses only its own slots.
+Neither the corresponding recursion in an arbitrary model nor the preservation of simplest separators follows from an ordered-field isomorphism.
+
+In fact take $A$ and $P$ from Proposition~\ref{prop:witness-naturals}.
+Add to $\operatorname{Th}(A)$ a fresh constant $c$ with
+\[
+ P(c)=1,\qquad c>\underline n\quad(n<\omega).
+\]
+Every finite part is realized in $A$ by a sufficiently large natural number.
+By compactness some set model realizes the whole type and its reduct to the original language satisfies $T_\mathcal G$.
+No embedding into the intended surreal expansion is possible.
+It would fix each numeral, whereas every point marked by $P$ in that expansion is a numeral.
+This obstruction concerns arbitrary models, even before requiring initial images.
+
+There is a useful restricted transport argument.
+Let $\eta:K\to L$ be an ordered-field embedding of real closed fields.
+Suppose each extra operation has a common ordered-field graph definition with parameters $\bar d$ in $K$ and $\eta(\bar d)$ in $L$.
+Quantifier elimination makes $\eta$ elementary in the reduct.
+Applying this to the graph at $(\bar a,g^K(\bar a))$ and using uniqueness in $L$ gives $\eta(g^K(\bar a))=g^L(\eta(\bar a))$.
+This gives an expanded embedding.
+In diagram terms, interpreting each $c_a$ by $\eta(a)$ realizes the atomic diagram of the expansion.
+If graphs are given by predicates the same argument transfers both signs of their instances.
+Initiality and preservation of simplicity, where defined, require separate arguments.
+
+\paragraph{Realizing the right cuts.}
+Upward L\"owenheim--Skolem controls cardinality.
+For example the real algebraic numbers are elementary in $\R$ as ordered fields, and both are initial in $\sur$.
+Neither realizes $n<x$ for all $n<\omega$, although each finite part has a solution.
+The dual example uses $x<-n$.
+A missing side of the canonical cut for $\omega$ or $-\omega$ gives no endpoint of the smaller field.
+
+\begin{embeddingprop}[Prescribed cuts]\label{prop:prescribed-cuts}
+Let $M$ be a set structure in a set language expanding a dense linear order without endpoints.
+In one elementary extension of $M$ we can realize any set of individually specified strict cuts $L_i<R_i$ over $M$, with no further constraints between the new points.
+\end{embeddingprop}
+\begin{proof}
+Use the elementary diagram of the whole expansion and a fresh constant $d_i$ for each request.
+Include $c_l<d_i$ for $l\in L_i$ and $d_i<c_r$ for $r\in R_i$, where $c_a$ names $a$.
+In a finite fragment take a point between the largest lower and smallest upper bound, above the largest lower bound or below the smallest upper bound if only one side occurs, and anywhere if neither occurs.
+The choices are independent.
+Apply compactness and the elementary diagram lemma \cite[pp.~56--57]{Doets1996}.
+\end{proof}
+
+\paragraph{Large initial fields can still omit the cut.}
+Put $E=\epsilon_0$.
+For each epsilon number $\lambda>E$ take
+\[
+ \Gamma_\lambda=\{x\in\sur(\lambda): |x|<\beta
+                 \text{ for some ordinal }\beta<E\},\qquad
+ K_\lambda=\R((\tau^{\Gamma_\lambda})).
+\]
+Here the Hahn field allows every reverse well-ordered set of exponents in $\Gamma_\lambda$, with no length bound.
+The group is additive since the natural sum of two ordinal bounds below $E$ is below $E$.
+It is divisible by the field property of $\sur(\lambda)$.
+If $x<\beta$, a prefix greater than $\beta$ would extend the all-plus string for $\beta$ by a plus sign, forcing $x>\beta$ as well.
+Use negation for the other side.
+Equality with a bound is harmless since $\beta+1<E$.
+Thus $\Gamma_\lambda$ is initial.
+
+By van den Dries and Ehrlich \cite[Lemma~4.6 and Propositions~4.7, 6.1, pp.~182--183, 187]{vdDEhr00}, read with \cite[p.~295]{vdDEhr01Erratum}, these are increasing initial real closed subfields containing $\sur(E)$.
+Indeed every exponent in a normal form from $\sur(E)$ has birthday below $E$ and hence belongs to $\Gamma_\lambda$.
+In Lemma~4.6 take an uncountable regular cardinal above $|\Gamma_\lambda|$ as the epsilon bound on support lengths.
+This bound is vacuous.
+The ordinal part of $\Gamma_\lambda$ is $E$, so the ordinal part of $K_\lambda$ is $\omega^E=E$ and is cofinal there.
+There are arbitrarily many different exponents already among strings of length below $\lambda$ beginning with one plus followed only by minuses.
+Thus these elementary extensions in the ordered-field language have unbounded cardinalities, yet all omit the request $\beta<x$ for every $\beta<E$.
+One may start with $\sur(E)$ and take unions at set limits without losing this omission.
+
+\begin{embeddingprop}[Exhaustion]\label{prop:initial-exhaustion}
+Let $(M_\alpha,j_{\alpha\beta})$ be an ordinal-indexed Class chain of set structures with coherent embeddings in the fixed expanded language.
+Suppose $e_\alpha:M_\alpha\to\sur$ are embeddings for one fixed interpretation of every symbol, $e_\beta j_{\alpha\beta}=e_\alpha$ for $\alpha\le\beta$, and each image $S_\alpha$ is initial for simplicity.
+Whenever $S_\alpha$ contains every proper prefix of $x$, suppose some $S_\beta$, $\beta\ge\alpha$, contains a separator of its canonical sides.
+Then the images exhaust $\sur$.
+\end{embeddingprop}
+\begin{proof}
+Suppose $x$ is missing with least birthday.
+Its proper prefixes form a set.
+For each take the least stage containing it.
+Class replacement bounds all these indices by one ordinal, their supremum, with empty supremum zero.
+Compatibility puts the entire set in that stage.
+Every separator of the canonical sides extends $x$ \cite[Theorem~2]{Ehr01}.
+Initiality of the later image now puts $x$ there too.
+\end{proof}
+
+Proposition~\ref{prop:prescribed-cuts} supplies no extension of the maps $e_\alpha$.
+Even when these maps exist, the exhaustion argument needs the separator hypothesis.
+There is another approach if the goal is to find whole trees satisfying given sentences.
+
+\begin{embeddingprop}[Whole trees for specified sentences]\label{prop:ae-heights}
+Fix a set of $\forall\exists$ sentences with quantifier-free matrices in a set language with joint Class evaluation of the finitary operations and relations on $\sur$.
+Assume separation and replacement with these Class parameters.
+The intended interpretation satisfies all the sentences if and only if arbitrarily high epsilon trees are closed under the operations and satisfy them with the induced structure.
+\end{embeddingprop}
+\begin{proof}
+Use satisfaction here only for the displayed blocks, evaluating quantifier-free matrices by finite syntax.
+This extends the construction in Proposition~\ref{prop:onto-heights}.
+In the forward direction, for each ordinal $t$ consider all parameter tuples of maximum birthday below $t$, with empty maximum zero.
+Let $C(t)$ be the supremum of the successors of the output birthdays of all operations on such tuples and of the least possible maximum birthdays of simultaneous witness tuples for each sentence at each such instance.
+Include the constants.
+Each minimum exists by the hypothesis and well ordering, restricting first to birthdays no larger than that of any one solution.
+The inputs and codes at this step form sets, so replacement applies.
+
+Start above any prescribed ordinal and take
+\[
+ t_{n+1}=\max\{t_n+1,C(t_n),\omega^{t_n}\},\qquad
+ \vartheta=\sup_{n<\omega} t_n .
+\]
+Normality gives $\omega^\vartheta=\vartheta$.
+A finite tuple below $\vartheta$ lies below some $t_n$.
+The operation values and suitable witnesses lie below $t_{n+1}$.
+Quantifier-free agreement gives the sentences in $\sur(\vartheta)$.
+Conversely take a qualifying tree containing the given parameters.
+Its witnesses work in the Class interpretation by the same agreement.
+\end{proof}
+
+Thus one still has to establish truth of the chosen sentences.
+The earlier $D$ example rules this out in general for the true fragment of a smaller base.
+The construction gives no uniform Veblen estimate.
+Reflection for every quantifier-free matrix with parameters is a further requirement, and for elementarity between set structures use Proposition~\ref{prop:witness-criterion}.
+
+\begin{prop}\label{gstaristg}
+For the true fragment, the terms occurring in its sentences, after expanding abbreviations, exhaust $\mathcal G^*$ up to choice of variables.
+Consequently the supremum of the ranks of the occurring terms equals that of the term family for any common defined rank assignment.
+In particular this gives the original syntactic VR equality wherever those ranks are defined.
+\end{prop}
+\begin{proof}
+Expand every term name by simultaneous substitution.
+Conversely each term $t(\bar x)$ occurs in the true sentence $\forall\bar x\exists y\,(y=t(\bar x))$.
+Taking suprema proves the assertion.
+For unary VR compare the unary parts on both sides.
+No tuple rank or truth of the fragment in the entire surreal Class is assumed.
+The occurrence argument does not apply to an arbitrary selected list of axioms.
+\end{proof}
+\begin{lem}\label{definableground}
+Let $\mathcal G$ contain the unit-step function $U$ of Section \ref{primitivecharacteristicfunctions}.
+Assume that $\mathcal G^*$ contains the unary functions interpreted by all finite well-typed terms in its function symbols and the ordered-ring operations.
+Fix named parameters whose constant functions belong to $\mathcal G^*$.
+If $E=\{x\in\sur:\phi(x)\}$ for a quantifier-free formula $\phi$ in this language with these parameters, then $\chi_E\in\mathcal G^*$.
+\end{lem}
+\begin{proof}
+Recall that $U(z)=0$ for $z<0$ and $U(z)=1$ for $z\ge0$.
+For atomic formulas, with terms $s,t$, the characteristic functions are
+\[
+ \chi_{s=t}=U(-(s-t)^2),\qquad
+ \chi_{s<t}=1-U(s-t).
+\]
+These are in $\mathcal G^*$ by the term-closure hypothesis.
+Induction on Boolean combinations uses
+\[
+ \chi_{\neg\phi}=1-\chi_\phi,\qquad
+ \chi_{\phi\wedge\psi}=\chi_\phi\chi_\psi,\qquad
+ \chi_{\phi\vee\psi}=\chi_\phi+\chi_\psi-\chi_\phi\chi_\psi.
+\]
+Thus every quantifier-free formula has its characteristic function in $\mathcal G^*$, without adjoining a new genetic function.
+
+For the special case $E=\{x:t(x)=0\}$, the corrected cut in the original proof is
+\[
+ \chi_E(x)=\game{\cfrac{-t(x)^2}{1+t(x)^2}}{}=U(-t(x)^2).
+\]
+Indeed, its Left side is a singleton set and its Right side is empty.
+Its denominator is positive; at $t(x)=0$ the cut is $\game{0}{}=1$, and otherwise its Left option is negative and the cut is $0$.
+The displayed equality with $U(-t(x)^2)$ follows from these values, not from literal substitution into the defining cut for $U$.
+\end{proof}
+\begin{rem}
+The original further assertions about the cutoff $E_0=\{x\in E:\iota x<\varphi_{\alpha+1}(0)\}$ (where $\alpha=VR(\mathcal G^*)$), extrema and isolated points are withdrawn in their original generality; additional hypotheses are needed for a replacement.
+The characteristic-function lemma supplies no endpoint or isolated-point conclusion for the base structure $A_0$.
+The typed term definition now supplies the term closure in this lemma.
+Whether the former cutoff agrees with the chosen base still requires checking.
+No endpoint conclusion follows from that choice.
+\end{rem}
+
+\begin{cutprop}\label{prop:cut-endpoints}
+Let $A\subseteq B$ be linearly ordered sets with the induced order on $A$, and let $X\subseteq B$.
+Suppose $s=\sup_B X$ belongs to $A$.
+Then $s=\sup_A(X\cap A)$ if and only if for every $t\in A$,
+\[
+ (\exists x\in X\ (t<x))\ \Longrightarrow\
+ (\exists x\in X\cap A\ (t<x)).
+\]
+The dual assertion holds for infima.
+If $u,v\in A$ and $X\cap(u,v)=\{b\}$ in $B$, then $b\in A$ whenever existence in this interval reflects to $X\cap A$.
+\end{cutprop}
+\begin{proof}
+The element $s$ bounds the trace.
+Each $t\in A$ below $s$ fails to bound $X$, and the displayed condition says precisely that each such $t$ fails to bound the trace.
+Reverse the order for the infimum.
+In the last assertion the reflected witness must be $b$ by uniqueness in $B$.
+\end{proof}
+For a definable $X$, identify its interpretation in $A$ with the trace only after checking agreement for its defining formula, with all parameters in $A$.
+Section~\ref{sec:cut-witnesses} illustrates the particular witness tests above.
+Elementarity requires the full criterion of Proposition~\ref{prop:witness-criterion}.
+
+\paragraph{Which diagrams can be combined?}
+Work with set models and ordinary embeddings of the full language.
+In an amalgam the two embeddings must agree on the specified base.
+In a strong amalgam their images must also intersect exactly in the image of that base.
+Joint embedding has no specified base.
+We use the \hyperref[par:genetic-diagrams]{atomic diagram convention} of Section~\ref{TGtheories} throughout.
+
+\begin{lem}\label{tgjep}
+Every set of models of $T_{\rm AE}(\mathcal G,A_0)$ embeds jointly in a model of $\operatorname{Th}(A_0)$.
+\end{lem}
+\begin{proof}
+Use disjoint fresh names for the elements of the different models, retaining the original symbols, including constants.
+Combine their atomic and negated atomic diagrams with $\operatorname{Th}(A_0)$ in the original language.
+Each finite conjunction from one diagram is realized in $A_0$.
+Otherwise, replacing the fresh names by variables and universally closing the negation gives a universal truth of $A_0$ false in that model.
+The existential block may be empty.
+Make these finite choices independently in $A_0$.
+Compactness gives the result.
+Only the universal truths of $A_0$ are needed as hypotheses on the given models.
+There is no claim of initial images.
+\end{proof}
+
+\begin{lem}\label{tgstrongamalgamation}
+For models $A\subseteq B,C$ of a common first-order theory, if $A$ is existentially closed in $B$, the span has a strong amalgam in which the embedding of $C$ is elementary.
+\end{lem}
+\begin{proof}
+Use the elementary diagram of $C$ and the atomic and negated atomic diagram of $B$, identifying exactly the fresh names from $A$.
+Include $c_b\ne c_c$ for $b\in B\setminus A$ and $c\in C\setminus A$.
+In any finite part the conjunction from $B$ is realized over $A$ in $A$ by existential reflection, including the negated atoms.
+Assign any other new $B$-names in this part values in $A$ too.
+In $C$ these choices automatically satisfy the cross-inequalities.
+Apply compactness.
+This argument refines the diagram method of \cite[pp.~56--57]{Doets1996}.
+In particular it works over models of every model-complete theory.
+\end{proof}
+
+\begin{embeddingprop}[Two incompatible extensions]\label{prop:marked-span}
+For the family of Proposition~\ref{prop:witness-naturals} and $A=A_0=\sur(\epsilon_0)$, even ordinary amalgamation fails for both $T_{\rm AE}(\mathcal G,A)$ and $\operatorname{Th}(A)$.
+\end{embeddingprop}
+\begin{proof}
+Write $U=U_0$ and $P=\chi_{\mathbb N}$, with $0\in\mathbb N$.
+Use the ordered-ring language with $U,P$ and their indicated dependencies.
+Additional term names have their defining equations.
+Real parameters are allowed.
+There is no original name for $\omega$.
+For any nonempty open interval $I=(a,b)\subseteq(0,1)$ with rational endpoints we claim that there is an embedding $i:A\to B$ with $B\equiv A$ and
+\[
+ B\models\exists p\ (P(p)=1\land a<p-i(\omega)<b).
+\]
+Rational inequalities abbreviate inequalities with denominators cleared.
+
+Use the diagram construction of Proposition~\ref{prop:witness-naturals}, replacing its last existential sentence by this one with $c_\omega$ in place of $i(\omega)$.
+The atomic diagram includes $P(c_\omega)=c_0$ and $P(c_n)=c_1$ for each natural $n$.
+It does not require a new mark to have an old name.
+The names $c_x$ are fresh.
+Keep $\operatorname{Th}(A)$ in the original language only.
+In each finite diagram fragment also require $c_\omega>t$ in the auxiliary ordered-field system, even if the name was unused.
+For each real $t>0$ the original tuple still solves that system.
+After flattening terms, positive $P$-arguments are fixed at their standard integers.
+Arguments giving zero stay negative, between consecutive integers, or above $t$ as appropriate.
+
+As in Proposition~\ref{prop:witness-naturals}, real closed field transfer and semialgebraic selection give real functions $w(t)>t$ for $c_\omega$ and $z_j(t)>t$ for the finitely many unlimited $P$-arguments.
+On a common tail each fiber $z_j(t)=m$ is finite.
+Indeed the semialgebraic set of points of local constancy cannot contain a ray since $z_j(t)>t$.
+It is bounded, and beyond it each fiber is semialgebraic without an interval.
+Let $D$ be the countable union of the bad fibers for $m\in\mathbb N$ on this tail, possibly empty.
+
+The image of the tail under $w$ is unbounded and semialgebraic, so contains a ray.
+Take an integer $N$ so large that $(N-b,N-a)$ is in that ray.
+Choose a value in this interval outside the countable set $w(D)$ and take a preimage on the tail.
+All recorded $P$-evaluations are correct and $p=N$ works.
+Compactness proves the claim.
+An elementary diagram of $A$ would prevent this construction.
+
+Use $I=(0,1/4)$ and $I=(1/4,1/2)$ to obtain the two legs over $A$.
+In any amalgam the common image $w$ of $\omega$ would give marks $p,q$ satisfying
+\[
+ 0<p-w<1/4<q-w<1/2,\qquad P(p)=P(q)=1 .
+\]
+Thus $0<q-p<1/2$.
+Distinct marks in $A$ are at distance at least one.
+This universal sentence belongs to both theories.
+\end{proof}
+
+\paragraph{A separate selection in the accepted scheme.}
+\label{sec:marked-scheme}
+Use the formulation of Section~\ref{TGtheories} with $S=\varnothing$, identity, $U$ and $P$ as above.
+Take just rational parameters.
+Here $Q_{\mathcal G}=\Q$ since all the operations preserve rational inputs.
+Use the identity equation, the comparisons from Section~\ref{primitivecharacteristicfunctions} and Proposition~\ref{prop:witness-naturals}, and the ordered-field diagram of $\Q$.
+We may include monotonicity of $U$ and the usual identity properties.
+For the homomorphism clause choose $g=\mathrm{id}$, the binary term $k(x,y)=0$ and
+\[
+ h(x,y)=P(x)P(y)(y-x)\,U(1-4(y-x)^2),\qquad
+ g(h(x,y))=k(g(x),g(y)).
+\]
+Use term abbreviations throughout and no other structural requirements.
+This identity is valid on the intended surreals.
+If both inputs are marked they are either equal or at least one apart.
+The base satisfies this scheme, and so do the two extensions above with the uniquely determined rational names.
+In any model, $U(t)>t/(1+t^2)$ gives $U(t)>0$ for $t>0$.
+For the displayed $p,q$ the product $h(p,q)$ would therefore be positive.
+This same span has no amalgam even for this selection.
+
+Joint embedding also fails for this selection.
+In a second copy of $A$ replace $P$ by $2P$, interpreting derived terms accordingly.
+Every Left comparison still holds, there are no Right comparisons for $P$, and the identity remains true.
+The two structures force different values $1,2$ at the shared term $P(0)$.
+This example does not assert failure for every selection in Definition~83.
+
+\begin{theorem}[Scope of the homogeneous universal model argument]
+\label{thm:historical-universal}
+For $T_{\rm AE}(\mathcal G,A_0)$ with infinite base, the J\'onsson condition reduces to ordinary amalgamation.
+In the example of Proposition~\ref{prop:marked-span} no model can be both universal for the set models and homogeneous for isomorphisms between set submodels.
+\end{theorem}
+\begin{proof}
+In Ehrlich's terminology a J\'onsson theory is a $\forall\exists$ theory with an infinite model, joint embedding and ordinary amalgamation for set models \cite[pp.~40--42]{Ehrlich1989}.
+The true fragment has the required form, an infinite base and joint embedding by Lemma~\ref{tgjep}.
+Thus the remaining test is ordinary amalgamation.
+Proposition~\ref{prop:marked-span} shows it can fail.
+The selected example fails both embedding tests.
+In \cat{NBG} with Global Choice and a set language, Ehrlich's Theorem~1 supplies existence and uniqueness under his hypotheses.
+Identifying a proposed Class model still requires verifying its theory and the extension property of his Corollary~1.
+
+Indeed, if both legs embedded in a universal model, homogeneity for isomorphisms of set submodels would align the two copies of $A$ by an automorphism.
+This gives the same forbidden pair of marks even in a Class model.
+\end{proof}
+
+We withdraw the general identification of $\sur$ as the unique absolutely homogeneous universal model.
+Homogeneity alone has a different answer here.
+With just the rational names and indicated terms, an isomorphism of set subfields in the intended expansion extends as an ordered-field map to an automorphism of $\sur$ \cite[p.~44]{Ehrlich1989}.
+Such an automorphism fixes the numerals, so preserves $P$ and the order-defined $U$.
+Yet the model with a mark above every numeral constructed before Proposition~\ref{prop:prescribed-cuts} cannot embed there.
+
+\begin{corollary}[Set-sized scope]\label{cor:set-diagrams}
+For a set language and given set structures the true fragment, the diagrams above and the compactness constructions can be treated in \cat{ZFC}.
+\end{corollary}
+\begin{proof}
+The formulas and the added names form sets.
+Satisfaction for a set structure is defined by recursion, and the diagram arguments use first-order compactness for sets of sentences.
+\end{proof}
+We withdraw the earlier inference that a Veblen rank supplies a level $V_\alpha$ defining every genetic family.
+A bound on output birthdays gives no such coding or Class satisfaction theorem.
+
+\pagebreak

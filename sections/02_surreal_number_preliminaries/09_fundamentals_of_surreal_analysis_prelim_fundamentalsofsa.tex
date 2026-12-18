@@ -1,0 +1,379 @@
+\subsubsection{Fundamentals of Surreal Analysis}\label{prelim:fundamentalsofsa}
+The intermediate value theorem depends on what we mean by an open class.
+We use two conventions for the same linear order.
+In both, a basic interval has endpoints in $\sur\cup\{\cat{Off},\ord\}$ and excludes its endpoints.
+
+\medskip
+\noindent\textbf{The unrestricted order topology.}
+A class is open if each of its points lies in a basic interval contained in the class.
+Any two numbers $a<b$ can be separated by an analytic gap.
+Indeed the order isomorphism
+\[
+ t\longmapsto a+(b-a)\frac{t}{1+t},\qquad t>0,
+\]
+carries the gap $\infty$ of the positive ray into $(a,b)$.
+Extend its sides outward to partition $\sur$.
+Neither side has an endpoint at the cut, so both are open by the local criterion.
+Intersecting them with any class containing $a,b$ separates that class.
+This is total disconnectedness.
+
+\medskip
+\noindent\textbf{The topology of Rubinstein-Salzedo and Swaminathan.}
+In the RSS topology a class is open if it is a union of a \emph{set} of basic intervals, allowing the empty union \cite[Definitions~7 and~10, arXiv version~3]{R-SS}.
+These open classes are closed under finite intersections and set-indexed unions.
+Read the convention schematically as in Correction~92.
+On a subclass $A$ use intersections with $A$.
+Continuity means that the inverse image of every open class is open in the domain.
+We use this convention for Theorem~\ref{RSSanalysis}.
+
+\begin{readerNote}
+Consider the two sides of $\infty$ (Example~8 of the same paper).
+The lower side
+\[
+ U=(\cat{Off},\infty)=\bigcup_{n<\omega}(\cat{Off},n)
+\]
+is open in both senses.
+The upper side $V=(\infty,\ord)$ is locally open, since $r-1$ is still positive infinite for each $r\in V$.
+Suppose a set of basic intervals covered $V$ exactly.
+Each nonempty interval would have a positive infinite Left endpoint.
+If $E$ is the set of these endpoints, then $\{n:n<\omega\}\mid E$ is positive infinite and lies below every interval in the cover.
+Thus $V$ is not RSS-open.
+The two sides of this gap do not separate $\sur$ in the RSS topology.
+\end{readerNote}
+For comparison we recall the sequence results of Rubinstein-Salzedo and Swaminathan \cite{R-SS} in their conventions (arXiv version~3, Lemmas~26--27 and Theorem~28, pp.~18--20).
+\begin{lem}
+If an $\ord$-length sequence of surreal numbers approaches an analytic gap of Type~II, it is not Cauchy.
+If it is Cauchy and approaches a Type~I gap $\sum_{i\in\ord}\omega^{y_i}r_i$, then the exponents tend to $\cat{Off}$.
+A Cauchy sequence of this length that does not approach such a Type~Ia gap converges to a surreal number.
+\end{lem}
+Given the redefinition of Dedekind sections relative to the one given in \cite{R-SS}, the following is an adjusted definition of the limit of a surreal-valued function at a point \(a\in\sur\).
+\begin{defn}
+Let $a,b,c\in\sur$ such that $b<a<c$,  and let $\mathcal{I}=(b,a)\cup(a,c)$.
+For a function $f:\mathcal{I}\to\sur$, we define the limit of $f(x)$ as $x\to a$ with the following Conway cuts:
+\[\mathscr{L}(f)[a]:=\sfnlimit{b}{a}{c}{f}\]
+Finally, we can describe the limits from the left and right of $a$ as follows:
+\[\mathscr{L}(f)[a^-]:=\leftsfnlimit{b}{a}{f}\]
+and
+\[\mathscr{L}(f)[a^+]:=\rightsfnlimit{a}{c}{f}.\]
+For these displays retain the proposed invariance test on the \emph{presenting pair} $P$ on each right-hand side.
+Require separation and $P=J(\pi(P^{\mathfrak D}))$, and read the resulting limit as $\pi(P^{\mathfrak D})$.
+Equality here compares the two sides.
+Idempotence on values alone would give no test of existence.
+In the displays the extrema are taken in the analytic completion, with external endpoints allowed.
+\end{defn}
+\begin{rem}
+Our two-sided definition requires each eventual bound to hold on both sides of $a$.
+The function $f(x)=1/x$ illustrates why we also require invariance of the presenting pair.
+As $x$ approaches zero from the left, $1/x$ falls below every surreal number.
+From the right it exceeds every surreal number.
+Thus there is neither an eventual lower bound nor an eventual upper bound on a punctured neighborhood of zero.
+The presenting pair is $P=(\varnothing,\varnothing)$.
+Every surreal number realizes these empty constraints, and the simplest realization is zero.
+But the Dedekind presentation of zero is
+\[J(0)=(\mathfrak L_0\mid\mathfrak R_0)\ne P.\]
+Hence the pair fails the invariance test and the two-sided limit does not exist.
+\end{rem}
+\begin{lem}\label{infsup}
+For all $a,b,c,d,e\in \sur$ such that $a<b<c<d<e$ and any surreal valued function defined on $(a,e)$ or $(a,c)\cup(c,e)$, let $g:=f\upharpoonright (b,c)\cup(c,d)$.
+Then $\mathscr{L}(f)[c]=\mathscr{L}(g)[c]$.
+\end{lem}
+\begin{proof}
+This proof is nearly identical to the proof of Lemma 21 from \cite{R-SS}.
+The main differences are instead of considering sequences of $\ord$-length, we're evaluating the monotonicity properties of the $\sup$ and $\inf$ operations on image of Class-sized intervals under the function $f$.\\
+To prove this we need to show that
+\begin{enumerate}
+    \item $\sup\left(\bigcup\limits_{x\in (a,c)}\bigcap\limits_{y\in [x,c)}\mathfrak{L}_{f(y)}\right)=\sup\left(\bigcup\limits_{x\in (b,c)}\bigcap\limits_{y\in [x,c)}\mathfrak{L}_{f(y)}\right)$
+    \item $\sup\left(\bigcup\limits_{x\in (c,e)}\bigcap\limits_{y\in (c,x]}\mathfrak{L}_{f(y)}\right)=\sup\left(\bigcup\limits_{x\in (c,d)}\bigcap\limits_{y\in (c,x]}\mathfrak{L}_{f(y)}\right)$
+    \item$\inf\left(\bigcup\limits_{x\in (a,c)}\bigcap\limits_{y\in [x,c)}\mathfrak{R}_{f(y)}\right)=\inf\left(\bigcup\limits_{x\in (b,c)}\bigcap\limits_{y\in [x,c)}\mathfrak{R}_{f(y)}\right)$
+    \item $\inf\left(\bigcup\limits_{x\in (c,e)}\bigcap\limits_{y\in (c,x]}\mathfrak{R}_{f(y)}\right)=\inf\left(\bigcup\limits_{x\in (c,d)}\bigcap\limits_{y\in (c,x]}\mathfrak{R}_{f(y)}\right)$
+\end{enumerate}
+It will suffice to prove (1), since the proofs for (2)-(4) are nearly identical.
+Let $M=\left(\bigcup\limits_{x\in (a,c)}\bigcap\limits_{y\in [x,c)}\mathfrak{L}_{f(y)}\right)$ and $N=\left(\bigcup\limits_{x\in (b,c)}\bigcap\limits_{y\in [x,c)}\mathfrak{L}_{f(y)}\right)$.
+Since for all $a<x\le z<c$, we have $\bigcap\limits_{y\in [x,c)}\mathfrak{L}_{f(y)}\subseteq \bigcap\limits_{y\in[z,c)}\mathfrak{L}_{f(y)}$, it follows that $P=\left(\bigcup\limits_{x\in(a,b]}\bigcap\limits_{y\in[x,c)}\mathfrak{L}_{f(y)}\right)\subseteq N$.
+However, $P\cup N=M$, and so $N=M$.
+Finally, it follows that $\sup M=\sup N$.\\
+Next, by (1)-(4), it will suffice to set 
+\[M_1=\sfnL{a}{c}\mathfrak{L}_{f(y)}\]
+\[M_2=\sfnR{c}{e}\mathfrak{L}_{f(y)}\]
+\[S_1=\sfnL{a}{c}\mathfrak{R}_{f(y)}\]
+\[S_2=\sfnR{c}{e}\mathfrak{R}_{f(y)}\]
+and let $M=M_1\cap M_2$ and $S=S_1\cap S_2$.
+Further, it is immediate that $\sup M=\min\{\sup M_1,\sup M_2\}$ and $\inf S=\max \{\inf S_1,\inf S_2\}$, from which we find
+\[\mathscr{L}(f)[c]=\left(\game{p\colon p<\sup M}{q\colon q>\inf S}\right)^\mathfrak{D}=\mathscr{L}(g)[c].\]
+%Hence $\mathfrak{L}(f)[c]=\mathfrak{L}(g)[c]$. 
+\end{proof}
+\begin{lem}\label{leftrightagrees}
+For $a,b,c\in\sur$ such that $b<a<c$, and $f:(b,a)\cup(a,c)\to\sur$,
+\begin{enumerate}
+    \item $\mathscr{L}(f)[a^-]=\mathfrak{l}\in\sur$ if and only if for \[M_1=\sfnL{b}{a}\mathfrak{L}_{f(y)}\] and \[S_1=\sfnL{b}{a}\mathfrak{R}_{f(y)},\] we have $\sup M_1=\inf S_1\in\sur$;
+    \item Similarly, $\mathscr{L}(f)[a^+]\in\sur$, if and only if for \[M_2=\sfnR{a}{c}\mathfrak{L}_{f(y)}\] and \[S_2=\sfnR{a}{c}\mathfrak{R}_{f(y)},\] we have $\sup M_2=\inf S_2\in\sur$.
+    \item $\mathscr{L}(f)[a]\in\sur$ if and only if $\mathscr{L}(f)[a^-]=\mathscr{L}(f)[a^+]\in\sur$.
+    \end{enumerate}  
+\end{lem}
+\begin{proof}
+It will suffice to prove (1), since the proof for (2) is identical.
+First, since $f$ is surreal valued on $(b,a)\cup(a,c)$, it follows for all $y\in(b,a)\cup(a,c)$ that we have \[\mathfrak{L}_{f(y)}\cup\mathfrak{R}_{f(y)}=\sur\backslash\{f(y)\}.\]\\
+Now, in the converse direction, if $\sup M_1=\inf S_1=\mathfrak{l}\in \sur$, then by straightforward application of the definitions, we have $\mathscr{L}(f)[a^-]=(\mathfrak{L}_{\mathfrak{l}}|\mathfrak{R}_{\mathfrak{l}})^{\mathfrak{D}}=\mathfrak{l}$.\\
+So now, for the forward direction, we'll prove the contrapositive statement.
+If we first suppose that $\sup M_1\ne \inf S_1$, then by the linear ordering of $\sur$, it follows either that $\sup M_1> \inf S_1$ or $\sup M_1<\inf S_1$.
+If the former, then we have an immediate contradiction, since then the function would be fuzzy on some subinterval $(x,a)\subset (b,a)$, contradicting that $f$ is surreal-valued on $(b,a)$.
+Specifically, the function must be fuzzy on some subinterval as some of the Right options of the function would be less than some of the Left options of the function\\
+So we now suppose that $\sup M_1<\inf S_1$.
+Then it follows immediately that we do not have a Cuesta-Dutari cut, and so the limit will be undefined.\\
+Finally, for (3), we note that by definition, since $M=M_1\cap M_2$ and $S=S_1\cap S_2$, if the limit is defined, then $\sup M=\inf S$, and so $\min \{\sup M_1,\sup M_2\}=\max \{\inf S_1,\inf S_2\}$.
+It is straightforward case check to show that $\sup M_1=\inf S_1=\sup M_2=\inf S_2$.
+One case check is as follows (the rest are nearly identical).
+Suppose that $\min\{\sup M_1,\sup M_2\}=\sup M_1$.
+Then $\sup M_1\le \sup M_2$.
+Since $\sup M_1\le \inf S_1$ and $\sup M_2\le \inf S_2$, we must have that $\sup M_1\le \inf S_1\le \inf S_2$, so $\inf S_2=\max\{\inf S_1,\inf S_2\}$, whence $\inf S_1=\inf S_2=\sup M_1=\sup M_2$.\\
+The result is immediate in the converse direction.
+\end{proof}
+\begin{theorem}\label{deltaep}
+Let $f$ be a surreal-valued function defined on $(b,a)\cup(a,c)$.
+If $\mathscr{L}(f)[a]=\mathfrak{l}\in \sur$, then for every surreal $\epsilon>0$, there exists a $\delta>0$ such that whenever $0<|y-a|<\delta$, we have $|f(y)-\mathfrak{l}|<\epsilon$.
+Conversely, if $\mathfrak{l}\in \sur$ is a such that for every surreal $\epsilon>0$, there is a $\delta>0$ such that whenever $0<|y-a|<\delta$, we have $|f(y)-\mathfrak{l}|<\epsilon$, then $\mathscr{L}(f)[a]=\mathfrak{l}$.
+\end{theorem}
+\begin{proof}
+Compare Rubinstein-Salzedo and Swaminathan \cite[Theorem~30, p.~21, arXiv version~3]{R-SS}.
+We give a direct proof for our two-sided definition.
+
+Write $I=(b,a)\cup(a,c)$ with $b<a<c$.
+A condition holds \emph{eventually} if it holds for all $x\in I$ with $0<|x-a|<\delta$ for some surreal $\delta>0$.
+This is equivalent to its holding on both $[u,a)$ and $(a,v]$ for some $b<u<a<v<c$.
+Indeed, choose $u,v$ strictly inside the given neighborhood, or conversely take $\delta=\min\{a-u,v-a\}$.
+
+Let $L_*$ consist of the numbers $m$ for which $m<f(x)$ eventually, and $R_*$ of the numbers $s$ for which $f(x)<s$ eventually.
+For any $m\in L_*$ and $s\in R_*$, taking the smaller of the two radii gives a nonempty punctured neighborhood on which $m<f(x)<s$.
+In particular, $m<s$.
+
+Suppose $\mathscr L(f)[a]=\mathfrak l\in\sur$.
+By invariance the presenting pair is $J(\mathfrak l)$.
+Thus for every $\epsilon>0$, $\mathfrak l-\epsilon$ lies below $\sup L_*$ and $\mathfrak l+\epsilon$ lies above $\inf R_*$.
+Choose $m\in L_*$ and $s\in R_*$ with $\mathfrak l-\epsilon<m$ and $s<\mathfrak l+\epsilon$.
+Eventually
+\[
+ \mathfrak l-\epsilon<m<f(x)<s<\mathfrak l+\epsilon,
+\]
+as required.
+
+Conversely, suppose $|f(x)-\mathfrak l|<\epsilon$ eventually for each $\epsilon>0$.
+For $m<\mathfrak l$ take $\epsilon=\mathfrak l-m$ to obtain $m\in L_*$.
+For $s>\mathfrak l$ take $\epsilon=s-\mathfrak l$ to obtain $s\in R_*$.
+Since each member of $L_*$ is below each member of $R_*$, no number above $\mathfrak l$ belongs to $L_*$ and no number below $\mathfrak l$ belongs to $R_*$.
+Hence
+\[
+ \sup L_*=\mathfrak l=\inf R_*.
+\]
+Taking the strict sides gives exactly $J(\mathfrak l)$, so the presenting pair is invariant and $\mathscr L(f)[a]=\mathfrak l$.
+\end{proof}
+
+\begin{readerNote}
+Theorem~\ref{deltaep} assumes a numerical limit.
+For an analytic gap $G=(L\mid R)$, comparison on both sides of the gap still makes sense.
+Write $I=(b,a)\cup(a,c)$ with $b<a<c$, and say that a condition holds eventually if it holds for all $x\in I$ with $0<|x-a|<\delta$ for some surreal $\delta>0$.
+Then $\mathscr L(f)[a]=G$ is equivalent to
+\[
+ \text{for each }l\in L,\ r\in R,\qquad l<f(x)<r
+ \quad\text{eventually}.
+\]
+Indeed let $M$ and $S$ be the classes of eventual strict lower and upper bounds of $f$ in the defining display.
+Its two sides are the numbers below $\sup M$ and above $\inf S$.
+If they are $L$ and $R$, each $l\in L$ is exceeded by a member of $M$ and each $r\in R$ exceeds a member of $S$.
+Conversely the displayed test gives $L\subseteq M$ and $R\subseteq S$.
+Since $M$ and $S$ are disjoint and $L,R$ exhaust $\sur$, equality holds on both sides.
+Neither side has a cut point, so forming the strict sides recovers $G$.
+\end{readerNote}
+
+Call $f:I\to\sur$ \textbf{Cauchy at $a$} if for every surreal $\epsilon>0$ there is a surreal $\delta>0$ such that
+\[
+ x,y\in I,\quad |x-a|,|y-a|<\delta
+ \quad\Longrightarrow\quad |f(x)-f(y)|<\epsilon .
+\]
+For a function tending to $G$ this is equivalent to
+\begin{equation}\tag{$\ast$}\label{eq:gap-brackets}
+ \forall\epsilon>0\ \exists l\in L\ \exists r\in R
+ \quad r-l<\epsilon .
+\end{equation}
+Indeed a bracket of this width eventually contains all the values.
+Conversely take a punctured neighborhood on which the differences are less than $\epsilon/3$ and fix one value $v$ there.
+Then $v-\epsilon/3\in M=L$ and $v+\epsilon/3\in S=R$.
+All the differences used here are differences of surreal numbers.
+
+\begin{prop}\label{limsfsarenottypeii}
+If $f$ is Cauchy at $a$ and its limit is an analytic gap, the gap cannot be of Type~II.
+\end{prop}
+\begin{proof}
+Translation and reflection preserve the widths of brackets.
+By the Type~II normal form it therefore suffices to treat $\omega^\Theta$.
+A gap with both sides nonempty and no cut point excludes $\Theta=\ord$ and $\Theta=\cat{Off}$.
+Choose a number $d<\Theta$.
+Every positive number below $\omega^\Theta$ has leading exponent below $\Theta$, and every number above it has leading exponent above $\Theta$, by the defining monomial cut.
+Thus for $l<\omega^\Theta<r$, adding $\omega^d$ to $l$ leaves it below the cut.
+For $l>0$ the leading exponent is at most the larger of $d$ and that of $l$, and for $l\le0$ use $l+\omega^d\le\omega^d$.
+Hence $r-l>\omega^d$, contrary to \eqref{eq:gap-brackets}.
+\end{proof}
+
+\begin{prop}\label{gaplimsfaretypeia}
+If $f$ is Cauchy at $a$ and its limit is an analytic gap, then the gap has Type~Ia.
+In its normal form $\sum_{i\in\ord}\omega^{y_i}r_i$ the exponents tend to $\cat{Off}$.
+\end{prop}
+\begin{proof}
+Proposition~\ref{limsfsarenottypeii} leaves Type~I.
+If the decreasing exponents were bounded below, choose $d$ strictly below them all.
+Every surreal $l$ has a set of terms in normal form.
+Its comparison with the gap is therefore decided at a first different term, possibly when the terms of $l$ run out.
+The deciding exponent is at least the exponent of the gap at that index and hence exceeds $d$.
+Adding $\omega^d$ leaves that comparison unchanged.
+Again every bracket has width greater than $\omega^d$, contradicting \eqref{eq:gap-brackets}.
+The exponents are thus unbounded below and, being decreasing, tend to $\cat{Off}$.
+\end{proof}
+
+\begin{rem}
+The gap $\infty$ illustrates why we must distinguish approach in order, the Cauchy condition and continuity.
+Consider the entire genetic function $f(x)=\omega^{x^2}$.
+Each value at $x\ne0$ exceeds every natural number.
+For any positive infinite $r$ its leading exponent $z$ is positive.
+Whenever $0<|x|<\min\{1,z\}$ we have $x^2<z$ and $f(x)<r$.
+Thus the limit at zero is the Type~II gap $\infty=\omega^{1/\ord}$.
+Here $1/\ord$ denotes the original section in the exponent of Conway's gap.
+Projecting that exponent first would change the cut.
+
+Every bracket around $\infty$ has width greater than $1$.
+Indeed for each $x>0$, the monomials at $x$ and $x/2$ have distinct leading exponents, so
+\[
+ f(x)>2f(x/2),\qquad f(x)-f(x/2)>f(x/2)>n\quad(n<\omega).
+\]
+This directly contradicts the Cauchy condition at zero.
+
+Finally $f(0)=1$.
+For the open class $U=(\cat{Off},\infty)$ discussed above we have $f^{-1}(U)=\{0\}$.
+This singleton contains no neighborhood of zero in either topology.
+Even on $[0,1]$ the function is discontinuous at zero and misses $2$ between $f(0)=1$ and $f(1)=\omega$.
+The obstruction to applying Theorem~\ref{RSSanalysis} is now explicit.
+\end{rem}
+The definition of limit requires that the Left and Right options are drawn from both intervals to the left and right.
+We now see that limits from the left and right behave as we expect them to behave.
+Furthermore, the limit laws are satisfied by this definition:
+\begin{theorem}\label{limitlaws}
+For functions $f,g:(b,a)\cup(a,c)\to\sur$ such that $\mathscr{L}(f)[a]=\mathfrak{l}$ and $\mathscr{L}(g)[a]=\mathfrak{g}$, with $\mathfrak{l},\mathfrak{g}\in\sur$, we have
+\begin{itemize}
+    \item[\underline{Addition}]$\mathscr{L}(f+g)[a]=\mathscr{L}(f)[a]+\mathscr{L}(g)[a]$; 
+    \item[\underline{Multiplication}]$\mathscr{L}(fg)[a]=\mathscr{L}(f)[a]\mathscr{L}(g)[a]$.
+    \item[\underline{Scalar}] for $k\in \sur$, for $\mathscr{L}(f)[a]=\mathfrak{l}\in\sur^\mathfrak{D}$, then $\mathscr{L}(kf)[a]=k\mathfrak{l}$.
+    \item[\underline{Difference}]$\mathscr{L}(f-g)[a]=\mathscr{L}(f)[a]-\mathscr{L}(g)[a]$.
+    \item[\underline{Reciprocal}]If $\mathscr{L}(f)[a]\in \sur^\times$, then $\mathscr{L}(1/f)[a]\in \sur^\times$.
+    \item[\underline{Quotient}] If $\mathscr{L}(f)[a],\mathscr{L}(g)[a]\in \sur$ and $\mathscr{L}(g)[a]\ne 0$, then $\mathscr{L}(f/g)[a]=\mathscr{L}(f)[a]/\mathscr{L}(g)[a]$.
+    \item[\underline{Composition}] If $\mathscr{L}(g)[a]=\mathfrak{g}\in\sur$, and $\mathscr{L}(f)[\mathfrak{g}]=f(\mathfrak{g})$, then $\mathscr{L}(f\circ g)[a]=f(\mathfrak{g})$.
+\end{itemize}
+\end{theorem}
+\begin{proof}
+Suppose that $f,g$ and $b<a<c$ are as in the statement of the theorem.
+Further suppose that $\mathscr{L}(f)[a]=\mathfrak{l}$ and $\mathscr{L}(g)[a]=\mathfrak{g}$ where both limits are defined. %It will suffice to show for our desired result that
+%\[(f+g)(y)=f(y)+g(y)\]
+%\[(fg)(y)=f(y)g(y).\]
+We use the triangle inequality and Theorem \ref{deltaep} as in the standard proof found for elementary real analysis.
+Specifically, we fix a surreal $\epsilon_0>0$, and let $\epsilon_1=\frac{\epsilon_0}{2}.$
+By Theorem \ref{deltaep}, we have that there exists $\delta_1,\delta_2>0$ such that
+\[0<|x-a|<\delta_1\Rightarrow |f(x)-\mathfrak{l}|<\epsilon_1\]
+and
+\[0<|x-a|<\delta_2\Rightarrow |g(x)-\mathfrak{g}|<\epsilon_1.\]
+Setting $\delta_0=\min \{\delta_1,\delta_2\}$, it follows that
+\[0<|x-a|<\delta_0\Rightarrow |f(x)-\mathfrak{l}|<\epsilon_1\land |g(x)-\mathfrak{g}|<\epsilon_1\]
+So \[|f(x)-\mathfrak{l}|+|g(x)-\mathfrak{g}|<\epsilon_0.\]
+Thus by the triangle inequality
+\[|(f(x)+g(x))-(\mathfrak{l}+\mathfrak{g})|<\epsilon_0.\]
+Since our choices of $a,b,c$, $f,g$, and $\epsilon_0>0$ was arbitrary, we find that
+\[\mathscr{L}(f+g)[a]=\mathfrak{l}+\mathfrak{g}=\mathscr{L}(f)[a]+\mathscr{L}(g)[a].\]
+For multiplication, given $\epsilon>0$, set
+\[
+ \epsilon_1=\sqrt{\frac{\epsilon}{3}},\qquad
+ \epsilon_2=\frac{\epsilon}{3(1+|\mathfrak g|)},\qquad
+ \epsilon_3=\frac{\epsilon}{3(1+|\mathfrak l|)}.
+\]
+Apply Theorem~\ref{deltaep} to $f$ with tolerances $\epsilon_1$ and $\epsilon_2$, and to $g$ with tolerances $\epsilon_3$ and $\epsilon_1$.
+Let $\delta$ be the least of the four resulting positive radii.
+Then for $0<|x-a|<\delta$ we have
+\[
+ |f(x)-\mathfrak l|<\min\{\epsilon_1,\epsilon_2\},\qquad
+ |g(x)-\mathfrak g|<\min\{\epsilon_3,\epsilon_1\}.
+\]
+Since
+\[|f(x)g(x)-\mathfrak{l}\mathfrak{g}|=|\mathfrak{l}(g(x)-\mathfrak{g})+\mathfrak{g}(f(x)-\mathfrak{l})+(f(x)-\mathfrak{l})(g(x)-\mathfrak{g})|\]
+by the triangle inequality we have
+\[|f(x)g(x)-\mathfrak{l}\mathfrak{g}|\le |\mathfrak{l}||g(x)-\mathfrak{g}|+|\mathfrak{g}||f(x)-\mathfrak{l}|+|f(x)-\mathfrak{l}||g(x)-\mathfrak{g}|.\]
+The first two terms are bounded above by $|\mathfrak l|\epsilon_3$ and $|\mathfrak g|\epsilon_2$, respectively, each strictly less than $\epsilon/3$.
+The last term is strictly less than $\epsilon_1^2=\epsilon/3$.
+Hence $|f(x)g(x)-\mathfrak l\mathfrak g|<\epsilon$.
+By Theorem~\ref{deltaep},
+\[
+ \mathscr L(fg)[a]=\mathfrak l\mathfrak g
+                 =\mathscr L(f)[a]\mathscr L(g)[a].
+\]
+The proof for scalar multiplication follows by the proof of multiplication, where we can treat the scalar as a constant function.
+The proof of the difference follows by the scalar result.\\
+For the reciprocal law, suppose $\mathscr L(f)[a]=\mathfrak l\ne0$.
+Given $\epsilon>0$, set $\epsilon_1=|\mathfrak l|/2$ and $\epsilon_2=\mathfrak l^2\epsilon/2$.
+Let $\delta$ be the smaller of the two positive radii supplied by Theorem~\ref{deltaep} for these tolerances.
+For $0<|x-a|<\delta$, the triangle inequality gives
+\[
+ |f(x)|\ge |\mathfrak l|-|f(x)-\mathfrak l|>|\mathfrak l|/2>0.
+\]
+Thus $1/f(x)$ is defined there and
+\[
+ \left|\frac{1}{f(x)}-\frac{1}{\mathfrak l}\right|
+ =\frac{1}{|\mathfrak l|}\frac{1}{|f(x)|}|f(x)-\mathfrak l|
+ <\frac{1}{|\mathfrak l|}\frac{2}{|\mathfrak l|}\epsilon_2
+ =\epsilon.
+\]
+As a direct result of the product and reciprocal law, we get the quotient law.\\
+Finally, for composition, let $\epsilon>0$.
+Since $\mathscr L(f)[\mathfrak g]=f(\mathfrak g)$, choose $\delta_1>0$ so that $f$ is defined for $|y-\mathfrak g|<\delta_1$ and
+\[
+ 0<|y-\mathfrak g|<\delta_1
+ \quad\Longrightarrow\quad |f(y)-f(\mathfrak g)|<\epsilon.
+\]
+Choose $\delta_2>0$ so that $0<|x-a|<\delta_2$ implies $|g(x)-\mathfrak g|<\delta_1$.
+For such $x$, if $g(x)=\mathfrak g$, then $|f(g(x))-f(\mathfrak g)|=0<\epsilon$.
+Otherwise the displayed estimate applies with $y=g(x)$.
+Hence $\mathscr L(f\circ g)[a]=f(\mathfrak g)$.
+\end{proof}
+We now give the connectedness argument underlying the intermediate value theorem of Rubinstein-Salzedo and Swaminathan \cite[Lemmas~35--36 and Theorem~37, arXiv version~3]{R-SS}.
+A separation is a partition into two nonempty relatively open classes.
+A class is connected if it admits no separation.
+\begin{theorem}\label{RSSanalysis}
+In the RSS topology every convex subclass of $\sur$ is connected.
+If $f:[a,b]\to\sur$ is continuous, its image is connected and every $u$ between $f(a)$ and $f(b)$ equals $f(p)$ for some $p\in[a,b]$.
+\end{theorem}
+\begin{proof}
+A separation of a convex class would restrict to one of $[s,t]$ with $s<t$ in different parts $A,B$, respectively.
+Let $D$ consist of the upper bounds of $A$ in $[s,t]$.
+Relative openness at $t$ gives an upper bound below $t$.
+There can be no least member $d$ of $D$.
+Indeed $d>s$ by openness at $s$.
+If $d\in A$, openness gives a larger member of $A$.
+If $d\in B$, an interval about $d$ in $B$ gives a smaller upper bound.
+
+Write each part as the trace of a set of basic intervals, discarding intervals with empty trace.
+Take the Right endpoints of the intervals for $A$ as a set $F$.
+Each such endpoint lies in $[s,t]$ and is at most every member of $D$, by density.
+Since $D$ has no least member, every element of $F$ lies strictly below all of $D$.
+For the intervals for $B$ meeting $D$, take their Left endpoints as a set $H$.
+Each belongs to $D$, since no member of $A$ can lie between that endpoint and an upper bound in the interval.
+Thus $F<H$.
+The number $F\mid H$ lies above $s$ and below $t$.
+It exceeds every member of $A$, hence belongs to $D$ and therefore to $B$.
+But it lies below every interval for $B$ meeting $D$, a contradiction.
+
+A separation of the image would pull back by continuity to a separation of $[a,b]$.
+If a strictly intermediate $u$ were omitted, the rays below and above $u$ would separate the image.
+Endpoint values are attained directly.
+\end{proof}
+
+\begin{readerNote}
+The discussion following the IVT in \cite{R-SS} concerns zeros at gaps.
+A gap is outside the domain of a function on numbers.
+If $l<G<r$ and $f(l),f(r)$ have opposite signs, continuity on $[l,r]$ gives a numerical zero inside that bracket.
+If every bracket about $G$ contains such a pair, every bracket contains a zero.
+To require brackets of arbitrarily small width one must also check \eqref{eq:gap-brackets}.
+Even the identically zero function cannot supply such brackets at $\infty$.
+\end{readerNote}

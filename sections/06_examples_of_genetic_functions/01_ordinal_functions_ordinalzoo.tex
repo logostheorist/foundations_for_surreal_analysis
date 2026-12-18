@@ -1,0 +1,12 @@
+\subsection{Ordinal functions}\label{ordinalzoo}
+Two very important maps that will appear throughout this dissertation are the $\omega$ maps and the $\epsilon$ maps:
+\begin{defn}
+For any $a\in \sur$
+\[\omega(a):=\game{0,\omega(a^L)\cdot n}{\cfrac{\omega(a^R)}{2^n}}\]
+We set $\omega_0(a)=a$ and $\omega_{n+1}(a)=\omega(\omega_n(a))$.
+Then we can define
+\[\epsilon(a):=\game{\omega_n(1),\omega_n(\epsilon(a^L)+1)}{\omega_n(\epsilon(a^R)-1)},\qquad n\in\N_{>0}.\]
+\end{defn}
+These are $\Phi_0$ and $\Phi_1$ in Gonshor's hierarchy.
+The \hyperref[proof:gonshor-veblen]{application in Section~\ref*{Veblen}} compares the two cuts for $\Phi_1$ and proves ordinal agreement and the birthday estimate for every $\Phi_\alpha$.
+Theorem~\ref{Veblenfunctionveblenranks} and Corollary~\ref{cor:bvr-veblen-calibration} therefore give $VR(\Phi_\alpha)=BVR(\Phi_\alpha)=\alpha$.

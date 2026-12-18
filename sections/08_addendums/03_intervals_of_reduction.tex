@@ -1,0 +1,223 @@
+\subsubsection{Intervals of Reduction}
+When exponents are translated in forming a product, two exponents that shared an initial segment through a minus may cease to do so.
+We determine exactly which translations have this effect.
+The accumulation problem in Theorem~\ref{surdiotapav} is resolved by Section~\ref{addendum:surd-proof}.
+%We have as a consequence of the passing theorems the following result characterizing intervals on which reduction occurs.
+\begin{theorem}[Interval of Reduction]\label{redinterval} 
+\begin{enumerate}
+    \item Given $a\in \sur\backslash \ord$, if
+    \begin{enumerate}
+        \item $a>0$, then $\reducedone{b}{a}$ if and only if $b\in \bigcap\limits_{\alpha\in \alpha_0(a)}(\alpha,a)$
+        \item $a<0$, then $b<a\iff \reducedone{b}{a}$
+    \end{enumerate}
+\item Given $a\in\ord$, $r\in\R\backslash\D$ and $s\in\R^\times$, we have \[\reducedrel{(b,s)}{(a,r)}\quad\Longleftrightarrow\quad b<a\ \land\ (\forall\delta<a)\,\delta<b,\] where $\delta$ ranges over ordinals.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+For 1.a, suppose that $\reducedone{b}{a}$.
+Then $b<a$ and $\alpha_0(a)=\alpha_0(b)$.
+Thus $\alpha<b$ for all $\alpha\in \alpha_0(b)$ by the lexicographical ordering $<$ on $\sur$, whence \[b\in \bigcap\limits_{\alpha\in \alpha_0(b)}(\alpha,a)=\bigcap\limits_{\alpha\in \alpha_0(a)}(\alpha,a)\] as desired. \\
+On the other hand, suppose that $b\in \bigcap\limits_{\alpha\in \alpha_0(a)}(\alpha,a)$.
+Then $b<a$, and $\alpha_0(b)>\alpha$ for all $\alpha\in \alpha_0(a)$.
+Since $b<a\le\alpha_0(a)$, it follows that $\alpha_0(b)=\alpha_0(a)$ and further, that $\beta_0(b)\ge \beta_0(a)$.
+But then $\reducedone{b}{a}$.\\
+For 1.b, this is immediate, as $b<a<0$ entails that $\alpha_0(a)=\alpha_0(b)=0$ and $\beta_0(a)\le \beta_0(b)$.\\
+For item~2 the ordinal $a$ has no minus sign.
+Since $r$ is nondyadic, reduction holds precisely when the word of $b$ begins with the $a$ plus signs of $a$ followed by a minus.
+Equivalently, $b<a$ and every ordinal below $a$ is below $b$.
+For $a=0$ this says exactly $b<0$.
+\end{proof}
+For first reduction the relevant boundary is an ordinal, including either endpoint of a translated interval.
+In the following statements we read first reduction as the sign condition of the definition: the smaller and larger words agree through a common minus sign.
+Consequently it fails if either word is an ordinal.
+
+\begin{corollary}\label{addredintervalsuccesscor}
+Let $b<a$ and $c\in\sur$.
+Put $x=b+c$ and $y=a+c$.
+Then
+\[
+ \reducedone{x}{y}\quad\Longleftrightarrow\quad y<\alpha_0(x).
+\]
+\end{corollary}
+\begin{proof}
+A shared initial segment through a minus gives the same initial plus run, followed by a minus in each word.
+Thus $y<\alpha_0(y)=\alpha_0(x)$.
+Conversely, $x<y<\alpha_0(x)$ implies $\alpha_0(y)=\alpha_0(x)$ by Theorem~\ref{alphanulldef}.
+Both words continue past this run with a minus.
+This includes the case of a run of length zero.
+\end{proof}
+
+\begin{corollary}\label{addredintervalfailurecor}
+For $b<a$ and $c\in\sur$, first reduction of $b+c$ relative to $a+c$ fails precisely when $[b+c,a+c]$ contains an ordinal.
+\end{corollary}
+\begin{proof}
+The least ordinal majorizing $b+c$ belongs to this interval exactly when it is at most $a+c$.
+Apply Corollary~\ref{addredintervalsuccesscor}.
+\end{proof}
+
+\begin{theorem}\label{addredintervalfailure}
+Let $b<a$.
+The Class of translations $c$ for which $b+c\not\backpropto_1 a+c$ is
+\[
+ \bigcup_{\delta\in\ord}[\delta-a,\delta-b].
+\]
+The union abbreviates existence of an ordinal witness, and the subtractions are surreal.
+\end{theorem}
+\begin{proof}
+For an ordinal $\delta$, the inequalities $b+c\le\delta\le a+c$ are equivalent to $\delta-a\le c\le\delta-b$.
+Apply Corollary~\ref{addredintervalfailurecor}.
+For example, $a=3/4$, $b=1/2$ and $c=1/4$ give the ordinal $1$ at the upper endpoint.
+Increasing $a$ by $\omega^{-1}$ puts $1$ in the interior without changing the two leading real coefficients.
+\end{proof}
+
+\begin{corollary}\label{addredintervalfailurecortwo}
+If $\reducedtwo{(b,s)}{(a,r)}$, then $b+c\not\backpropto_1 a+c$ precisely when $\delta-a\le c\le\delta-b$ for some ordinal $\delta$.
+\end{corollary}
+\begin{proof}
+Second reduction entails $b<a$, which suffices for Theorem~\ref{addredintervalfailure}.
+The conclusion concerns first reduction after translation.
+\end{proof}
+
+\begin{corollary}\label{addredintervalsuccess}
+If $\reducedone{b}{a}$, the translations preserving first reduction are precisely those $c$ such that for every ordinal $\delta$,
+\[
+ c<\delta-a\quad\text{or}\quad \delta-b<c.
+\]
+\end{corollary}
+\begin{proof}
+Take the complement of the failure Class in Theorem~\ref{addredintervalfailure}.
+\end{proof}
+The criterion concerns the shared minus sign alone.
+Any use of the full relation must also account for the coefficient condition in second reduction.
+
+\begin{theorem}[Full reduction under translation]\label{a>b>0>c}
+Let $b<a$ and put $x=b+c$, $y=a+c$.
+Suppose $(x,s),(y,r)\in(\sur\times\R^\times)\setminus(\ord\times\D)$.
+Then
+\[
+ (x,s)\not\backpropto(y,r)
+ \quad\Longleftrightarrow\quad \alpha_0(x)<y
+ \quad\Longleftrightarrow\quad [x,y)\cap\ord\ne\varnothing.
+\]
+Equivalently, full reduction fails precisely when $\delta-a<c\le\delta-b$ for some ordinal $\delta$.
+\end{theorem}
+\begin{proof}
+By Corollary~\ref{addredintervalsuccesscor}, first reduction holds precisely when $y<\alpha_0(x)$.
+Suppose it fails.
+If the second rule applies, the word of $x$ begins with the word of $y$ followed by a minus, and $r$ is nondyadic.
+Any minus in $y$ would therefore be shared, contrary to our assumption.
+Thus $y$ is an ordinal and the first minus of $x$ occurs at $y$, so $y=\alpha_0(x)$.
+Conversely, if $y=\alpha_0(x)$, then $x<y$ forces a minus immediately after the initial $y$ pluses of $x$.
+Since $y$ is an ordinal, admissibility gives $r\notin\D$, so the second rule applies.
+Hence full reduction fails exactly when $\alpha_0(x)<y$.
+As $\alpha_0(x)$ is the least ordinal majorizing $x$, this is equivalent to $x\le\delta<y$ for some ordinal $\delta$.
+Solving for $c$ gives the stated inequalities.
+\end{proof}
+
+\begin{corollary}\label{a>b>0>ctwo}
+Suppose $a>b>0>c$ and $\reducedtwo{(b,s)}{(a,r)}$ for $r,s\in\R$.
+Then $b+c\not\backpropto_1 a+c$ if and only if
+\[
+-a\le c\le-b\qquad\text{or}\qquad -b<c<0\ \text{ and }\ \alpha_0(b+c)\le a+c.
+\]
+\end{corollary}
+\begin{proof}
+By Corollary~\ref{addredintervalfailurecortwo} we ask whether $[b+c,a+c]$ contains an ordinal.
+If $c<-a$ both endpoints are negative.
+If $-a\le c\le-b$ the interval contains zero, including at either boundary.
+For $-b<c<0$ the least possible ordinal is $\alpha_0(b+c)$.
+To compute it, collect the normal form of $x=b+c$ and apply Theorem~\ref{alphanulldef}.
+If $n_x=\nu x$, then $\alpha_0(x)=H_x=x$ and first reduction fails.
+Otherwise the first term after the head determines the correction to $H_x$.
+\end{proof}
+\begin{theorem}\label{c>0>a>b}
+Suppose $c>0$ and $0\ge a>b$.
+Then
+\[
+ \reducedone{b+c}{a+c}
+ \quad\Longleftrightarrow\quad
+ 0<c<-a
+ \quad\text{or}\quad
+ \bigl(-b<c\ \text{ and }\ a+c<\alpha_0(b+c)\bigr).
+\]
+\end{theorem}
+\begin{proof}
+By Corollary~\ref{addredintervalfailurecor}, first reduction fails precisely when the closed interval $[b+c,a+c]$ contains an ordinal.
+We consider three cases.
+
+If $0<c<-a$, both translated exponents are negative.
+The interval contains no ordinal, so first reduction holds.
+
+If $-a\le c\le-b$, the interval contains zero.
+First reduction therefore fails, including at both endpoints.
+
+If $-b<c$, both translated exponents are positive.
+The least ordinal majorizing $b+c$ is $\alpha_0(b+c)$.
+Thus the interval contains no ordinal precisely when $a+c<\alpha_0(b+c)$.
+To compute $\alpha_0(b+c)$, collect the normal form of $b+c$ and apply Theorem~\ref{alphanulldef}.
+\end{proof}
+
+We obtain the following immediate corollary.
+\begin{corollary}\label{c>0>a>btwo}
+Suppose $c>0>b$ and $r,s\in\R$ satisfy $\reducedtwo{(b,s)}{(0,r)}$.
+Then
+\[
+ b+c\not\backpropto_1 c
+ \quad\Longleftrightarrow\quad
+ 0<c\le-b
+ \quad\text{or}\quad
+ \bigl(-b<c\ \text{ and }\ \alpha_0(b+c)\le c\bigr).
+\]
+\end{corollary}
+\begin{proof}
+Put $a=0$ in Theorem~\ref{c>0>a>b} and negate the equivalence.
+\end{proof}
+Finally, 
+\begin{theorem}\label{0>a>b,c}
+$\reducedone{b+c}{a+c}$ for all negative surreal numbers $a>b$ and $c$. 
+\end{theorem}
+\begin{proof}
+This follows immediately from condition 1 defining $\backpropto$.
+\end{proof}
+One use of reduction of the first type is that we can study the behavior of the $\omega$ map.
+Precisely,
+\begin{lem}\label{iotaomegared}
+Suppose $\reducedone{b}{a}$ and let $z=b^oa$ be the first reduction of $b$ by $a$.
+Then
+\[
+ \iota(z)\le\iota(b),\qquad \iota(\omega^z)\le\iota(\omega^b).
+\]
+Equality in the first comparison implies equality in the second.
+\end{lem}
+\begin{proof}
+Rule~I deletes precisely those minus signs of $b$ through which $a$ and $b$ agree \cite[pp.~84--85]{Gonshor}.
+The retained positions in their original order give an increasing embedding of $\iota(z)$ into $\iota(b)$, proving the first inequality.
+Write $p_x(i)$ for the order type of the plus positions of $x$ strictly before $i$.
+By \cite[Theorem~5.11(a), p.~80]{Gonshor}, in ordinal arithmetic
+\[
+ \iota(\omega^x)=1+\sum_{i<\iota(x)}\omega^{p_x(i)+1}.
+\]
+Every retained sign has exactly the same preceding plus signs as before.
+Thus the sum for $z$ embeds in the sum for $b$ by keeping the corresponding blocks, proving the second inequality.
+Now suppose $\iota(z)=\iota(b)$ and compare the two words at the same index $i$.
+Every plus at a position $j<i$ in $b$ occurs in $z$ at a position at most $j$, and their order is preserved.
+Hence $p_b(i)\le p_z(i)$ for every $i$.
+Embedding each block into the block of the same index gives the reverse inequality, also for words of limit length.
+\end{proof}
+\begin{corollary}
+Under the same hypotheses, $\iota(\omega^z)<\iota(\omega^b)$ implies $\iota(z)<\iota(b)$.
+The converse fails.
+\end{corollary}
+\begin{proof}
+The implication follows by excluding equality in the first comparison of Lemma~\ref{iotaomegared}.
+For the converse take $a=(-+)$ and $b=(--++)$.
+The second sign gives $b<a$, and only the initial minus is shared.
+Thus $z=(-++)$ and $\iota(z)=3<4=\iota(b)$, whereas
+\[
+ \iota(\omega^z)=1+\omega+\omega+\omega^2
+ =\omega^2=1+\omega\cdot 2+\omega+\omega^2=\iota(\omega^b).
+\]
+\end{proof}
+\pagebreak
+
+\pagebreak

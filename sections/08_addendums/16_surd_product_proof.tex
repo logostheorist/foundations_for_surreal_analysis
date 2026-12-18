@@ -1,0 +1,227 @@
+\subsection{The unrestricted surd product inequality}
+\label{addendum:surd-proof}
+For a set $A$ of ordinal positions write $w(A)=S(\operatorname{otp}(A))$.
+The following proof establishes Theorem~\ref{surdiotapav} independently of the stronger birthday estimate.
+Products of ordinal bounds below are natural products, denoted $\otimes$.
+\subsubsection*{Why the limit step works}
+
+A \textbf{day} is an ordinal position in a sign sequence.
+If \(A\) is a set of days in an ordinal \(c\), put
+\[
+ m(A)=\operatorname{otp}(A,{<}),\qquad w(A)=S(m(A)).
+\]
+The order in this definition is inherited.
+A subset has no larger weight.
+A finite union has weight at most the maximum of the weights, even for interleaved sets.
+In fact the order type of a union of two sets is bounded by the natural sum of their order types, by the merge inequality for the scans of the sign and scale development.
+Also \(w(A)<P\) implies \(m(A)<P\) for any positive power \(P\) of \(\omega\).
+An infinite union can increase weight.
+Even \(\omega\) successive singleton sets do so.
+
+\subsubsection*{A comparison for ordered families}
+
+\texttt{packing} concerns three families \(X_e,Y_f,Z_d\) of days in ordinals \(a,b,c\), respectively, indexed by positive scales (canonical monomials).
+Within each family, every day at a larger scale precedes every day at a smaller scale.
+Empty groups are allowed.
+For a chosen set of output scales \(D\), assume that for each \(d\in D\) there exist \(e,f\) with
+\[
+ d=ef,\qquad w(Z_d)\le w(X_e)\otimes w(Y_f).
+\]
+Then
+\[
+ w\left(\bigcup_{d\in D} Z_d\right)\le S(a)\otimes S(b).
+\]
+This statement requires no bijection between output groups and input pairs.
+
+\textbf{Proof.}
+Induct on the two ordinals, with an induction hypothesis for decreasing either coordinate.
+If \(a=l+_o r\) with \(l,r<a\), restrict \(X_e\) to the first or second interval, translating the second to \(r\).
+For each comparison at least one restriction retains the full weight of \(X_e\), by the finite union inequality.
+The two sets of output groups thus covered satisfy the respective induction hypotheses.
+Merge the two resulting unions and use monotonicity.
+The same argument applies to \(b\).
+This is \texttt{bisectBill}.
+A zero input permits no nonempty output group.
+
+It remains to treat positive powers \(a,b\) of \(\omega\).
+Put \(P=a\otimes b\).
+Fix a nonempty group at \(d=ef\), and choose any day \(r\in X_e\) and \(s\in Y_f\).
+A comparison for an earlier group at \(d'=e'f'>d\) must have \(e'>e\) or \(f'>f\).
+In the first case its entire first input group lies below \(r\).
+In the second case its entire second input group lies below \(s\).
+Induction and finite union give for all the strictly earlier groups together the weight bound
+\[
+ \max\{S(r)\otimes b,\ a\otimes S(s)\}<P.
+\]
+Their \textbf{order type} is therefore less than \(P\).
+
+If the union has order type at most \(P\), we are done.
+Otherwise it has a day of index \(P\), counting from zero.
+Its group must be the last nonempty group, since a later one would have at least \(P\) days preceding it in strictly earlier groups.
+This last group has weight at most \(P\) by its comparison.
+Merge it with the earlier groups.
+This proves \texttt{principalBill} and closes the induction, even at limit support.
+
+\subsubsection*{Establishing the local comparisons}
+
+Write \(u\preceq v\) for sign prefix, including equality.
+A lower prefix of a positive scale \(d\) is a \(t\preceq d\) with \(t<d\) in the field order.
+Put
+\[
+ W(d)=w(\{\iota(t):t\preceq d,\ t<d\}).
+\]
+Zero is included, so \(W(d)>0\).
+Each nonzero lower prefix is infinitesimal relative to \(d\) by simplicity of the scale in its Archimedean class.
+
+\subsubsection*{Prefix intervals and dyadic coefficients}
+
+Steps and Routes give two comparisons.
+
+\begin{itemize}
+\item If \(u\preceq v\) and \(v-u\) has scale \(d\), the interval of days \([\iota(u),\iota(v))\) has weight at least \(W(d)\).
+Reflect signs to assume \(u<v\).
+Each lower prefix \(t\) of \(d\) is a prefix of \(v-u\).
+Indeed simplicity on \([t,d]\) extends to \([t,v-u]\), since any extra points beyond \(d\) have its scale.
+Translation inside the prefix interval puts \(u+t\) between \(u\) and \(v\) in prefix order and strictly below \(v\) in value.
+The order of lower prefixes by value agrees with their birthday order.
+This gives the embedding in \texttt{slotCost}.
+\item A single step along a constant sign from \(u=kR\) to \(v=u\pm R\), where \(R=d/2^n\) and \(k\) is an integer, has weight at most \(W(d)\).
+To see the issue, reflect to the increasing case and take an intermediate prefix \(y\), including \(u\) and excluding \(v\).
+Put \(t=y-u\).
+We need \(t\) to be a lower prefix of \(d\).
+For \(t>0\), let \(w\) be simplest in \([t,d]\).
+If \(w=d\), the sign and scale development's \texttt{trimmed} or \texttt{part\_interval} makes \(R\) simplest in \([t,2R-t]\), according as \(t\) has scale \(d\) or is smaller.
+Having no earlier point within a fixed closed radius is preserved under negation and addition.
+Indeed an earlier point near a sum would, by the Conway cut for the sum, give an earlier point near one summand (\texttt{Safe.add}).
+Applying this at radius \(R-t\) to \((k+1)R\) contradicts \(y\prec v\).
+Thus \(w<d\), so \(w\) is infinitesimal relative to \(d\).
+The gap at \(kR\) permits translation of the minimum on \([t,w]\).
+Consequently \(u+w\preceq y\) and \(y\le u+w<v\).
+Simplicity of \(y\) on \([y,v]\) forces \(w=t\).
+This embeds the step in the lower prefixes (\texttt{slotBack}, \texttt{stepBound}).
+Following the integer and midpoint paths of the sign and scale development and taking finite unions bounds the days from \(d\) to any positive dyadic multiple of \(d\) by \(W(d)\) (\texttt{gridPositive}).
+
+\end{itemize}
+\subsubsection*{Products and ancestors of scales}
+
+ScaleWeights uses two facts about limits.
+Infinitely many successive intervals of weight at least \(W(d)\) have combined order type at least \(W(d)\cdot_o\omega\), so their union has strictly greater weight (\texttt{growsWeight}).
+In the other direction, if the days preceding each selected day have weight strictly below a positive power \(Q\) of \(\omega\), there can be no selected day of index \(Q\).
+The whole order type is at most \(Q\) (\texttt{cofinalBound}).
+
+\begin{itemize}
+\item If \(d\prec e\) and \(d<e\), all the finite multiples \(nd\) are lower prefixes of \(e\).
+From \(0\) to \(d\) take the lower prefixes of \(d\), and between consecutive positive multiples take the constant-sign steps.
+Each contributes weight at least \(W(d)\).
+Hence \(W(d)<W(e)\) (\texttt{wStrict}).
+The lower prefixes of \(e\) before any particular positive multiple have weight at most \(W(d)\), by the finite dyadic path bound and the lower prefixes of \(d\) (\texttt{lowBound}).
+\item For \(D=ef\), one has \(W(D)\le W(e)\otimes W(f)\) (\texttt{wProduct}).
+Induct on the natural sum of the two scale birthdays.
+A nonzero lower prefix \(t\) of \(D\) has scale \(d\preceq t\) with \(d<D\).
+Since \(d\preceq D\), the convolution development's \texttt{lower\_cut} supplies, up to symmetry, a simpler scale \(g<e\) with \(d\le gf\).
+Take the simplest scale \(j\) in \([g,e]\), so \(j\prec e\), \(j<e\), and \(d\le jf\le D\).
+Simplicity on \([d,D]\) gives \(d\preceq jf\).
+Thus
+  \[
+   W(d)\le W(jf)\le W(j)\otimes W(f)<W(e)\otimes W(f).
+  \]
+  The middle inequality is induction.
+  A positive finite multiple of \(d\) exceeds \(t\) and is still a lower prefix of \(D\).
+  Apply \texttt{lowBound} to cover all earlier lower prefixes, then \texttt{cofinalBound}.
+  The prefix zero has no predecessors.
+\item Call \(d\) an upper ancestor of \(e\) if \(d\preceq e\) and \(e\le d\), allowing equality.
+Every upper ancestor \(d\) of \(ef\) is \(mn\) for upper ancestors \(m,n\) of \(e,f\) (\texttt{factorUp}).
+For strict inequality, the upper cut gives a simpler \(g>e\) with \(gf\le d\), up to symmetry.
+The simplest scale \(j\) in \([e,g]\) is an upper ancestor of \(e\) of smaller birthday.
+Since \(ef\le jf\le d\), the same \(d\) is an upper ancestor of \(jf\).
+Induct and compose prefixes.
+
+\end{itemize}
+\subsubsection*{Counting actual positions after reduction}
+
+Fix a surreal \(x\).
+At an active scale \(e\) put \(H=x_{>e}\), \(K=x_{\ge e}\).
+For a day \(i\) in \(\iota(H),\iota(K))\) let \(y\) be the prefix of \(x\) of length \(i\).
+The full family contains the entire term interval.
+The body family contains its days whose displacement is bounded by a finite multiple of the term scale.
+The high family groups the remaining days by displacement scale.
+These are formalized in [SignDays.
+
+
+the sign and scale development coverage gives \texttt{daySplit}.
+The first two families are ordered by decreasing \(e\).
+For the third, \texttt{At.cut} gives \(H=x_{\ge d}\).
+Consequently a given \(d\) can occur this way in only one term.
+Within a term, \texttt{At.ancestor} orders distinct larger displacement scales by prefix, and each is an upper ancestor of \(e\).
+These facts give \texttt{highSorted}.
+Within any one body or high group the map \(i\mapsto\iota(\lvert y-H\rvert)\) is strictly increasing by prefix reflection (\texttt{disp\_lt}).
+The displacement magnitude is a prefix of \(\lvert K-H\rvert\).
+
+Out supplies upper bounds.
+For a dyadic coefficient at \(e\), the body has weight at most \(W(e)\).
+Before the birthday of \(e\), displacement magnitudes are lower prefixes of \(e\).
+Thereafter their days lie on the path to the dyadic multiple \(\lvert K-H\rvert\).
+For a nondyadic coefficient, later dyadic bracketing prefixes give the same bound on the part preceding each selected day.
+Thus the body has weight at most any power \(Q>W(e)\) of \(\omega\).
+Likewise the high group at \(d\) has weight at most any such \(Q>W(d)\).
+For each of its days, the displacement is of scale \(d\), so some \(d/2^n\) is at most that displacement.
+The halves are prefixes of the much smaller final term magnitude.
+Prefix order therefore bounds the earlier displacement birthdays by the path from \(d\) to \(d/2^n\).
+Apply \texttt{cofinalBound}.
+Here \(n\) may vary with the day.
+
+In and \texttt{upperPays} in SurdProduct supply lower bounds.
+
+\begin{itemize}
+\item A full active interval has weight at least \(W(e)\) by \texttt{slotCost}.
+For a nondyadic coefficient, successive distinct dyadic bracketing prefixes yield infinitely many successive subintervals with differences of scale \(e\).
+This gives strict inequality (\texttt{nonDyadicPays}).
+\item If \(d>e\) is an upper ancestor of an active \(e\), either the full interval at \(d\) or the high group at \(d\) has weight strictly above \(W(d)\).
+For a nondyadic coefficient at \(d\) use the preceding point.
+Otherwise choose the largest active \(g<d\), which exists by reverse well-ordering.
+Then \(d\preceq g\) and \(x_{>g}=x_{\ge d}\).
+At this dyadic boundary, including coefficient zero, the sign and scale development's \texttt{gap\_grid} makes all sufficiently late signed translates of \(d/2^j\) by \(x_{>g}\) prefixes toward \(x_{\ge g}\), with sign chosen toward the term.
+Their intervening days stay at scale \(d\) by \texttt{At.ancestor}.
+Consecutive differences have scale \(d\), giving strict inequality by repetition (\texttt{upperDays}).
+This distinction handles the loss of signs at a nondyadic boundary.
+
+\end{itemize}
+\subsubsection*{Applying the comparison to the product}
+
+By the convolution development's finite convolution, the coefficient at \(d\) in \(xy\) is the sum of the products of coefficients over the finite fiber \(ef=d\).
+Only surviving scales need a comparison.
+
+\begin{itemize}
+\item For a dyadic output coefficient at an active \(d\), choose any contributing \(e,f\).
+The body has weight at most \(W(d)\le W(e)\otimes W(f)\), bounded in turn by the natural product of the full input weights.
+For a nondyadic output coefficient, some contributing pair has a nondyadic factor, since a finite sum of products of dyadics is dyadic.
+Choose that pair.
+Its full input weights give a product \textbf{strictly} above \(W(d)\), as needed for \texttt{bodyBound}.
+This proves \texttt{bodyPaid}.
+Apply \texttt{packing} once.
+\item For a nonempty high group at \(d\), take a contributing pair \(e,f\) for the underlying active output term of scale \(ef<d\).
+By \texttt{factorUp} write \(d=mn\) with \(m,n\) upper ancestors of \(e,f\).
+At least one is proper.
+Use the full group for an unchanged factor and the preceding strict input estimate for each proper ancestor.
+The product of the selected weights strictly exceeds \(W(m)\otimes W(n)\ge W(d)\), as required by \texttt{highBound}.
+This proves \texttt{highPaid}.
+The two possible input families in each coordinate give four applications of \texttt{packing}, followed by finite union (\texttt{highTotal}).
+
+\end{itemize}
+The body and high groups cover all product days.
+Their union has weight at most \(P\), proving \texttt{surd\_product}.
+If \(P=0\) the product birthday is zero.
+Otherwise it is strictly below \(P\cdot_o\omega\), so some single \(P\cdot_o N\) bounds it.
+Truncations have no greater birthday.
+the preceding prefix development's \texttt{prefix\_bound} identifies precisely the proper collected prefixes, proving \texttt{uniform\_prefixes}.
+
+Two formal consequences complete the connection to Theorem 49.
+\texttt{collected\_surd} applies the preceding prefix development's \texttt{term\_rho} to the product, giving the same bound on every collected term, including zero at a canceled fiber.
+\texttt{pseudo\_absolute\_value} combines the product result with the zero criterion and the strong sum inequality from \texttt{rho\_add}.
+Its codomain operations are natural multiplication and natural addition.
+
+The finite union argument discards finite coefficients and lower terms of order types.
+This is exactly where it stops short of the stronger birthday target.
+It supplies an arithmetic estimate for growth questions.
+The field closure used at epsilon heights retains its independent proof.
+Reflection of witnesses in genetic expansions remains a separate question.

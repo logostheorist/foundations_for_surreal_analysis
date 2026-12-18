@@ -1,0 +1,123 @@
+\subsubsection{$\backpropto$ is a strict order relation}
+  We immediately can see the following hold:
+\begin{theorem} $\backpropto$ is irreflexive.
+  \end{theorem}
+  \begin{proof} For any $(a,r)\in \sur^\times\times\R^\times$, since $>$ is irreflexive, we have that $\backpropto$ must be irreflexive.
+  \end{proof}
+  \begin{theorem}
+    $\backpropto$ is transitive.
+  \end{theorem}
+  \begin{proof} Suppose that $\reducedrel{(b,s)}{(a,r)}$ and $\reducedrel{(c,t)}{(b,s)}$.
+  Then we have
+  \begin{itemize}
+      \item $a>b>c$;
+      %\item $\sgn(r)=\sgn(t)=\sgn(s)$;
+      \item conditions 1 or 2 holding for $(a,b)$ and $(b,c)$.
+  \end{itemize}
+  We consider 4 cases now.\\
+  If condition 1 holds for both pairs, then $\exists x_{ba},x_{cb}$ such that $\forall y_1\le x_{ba},y_2\le x_{cb}$, we have that $b(y_1)=a(y_1)$, $c(y_2)=b(y_2)$,  $b(x_{ba})=a(x_{ba})=\ominus$, and $b(x_{cb})=c(x_{cb})=\ominus$.
+  But then for $x=\min \{x_{ba},x_{cb}\}$, we have that $a(x)=\ominus$, and for all $y\le x$, $c(x)=a(x)$.
+  Thus $\reducedrel{(c,t)}{(a,r)}$. \\
+  If condition 1 holds for the first pair, and condition two holds for the second pair, then because $b\sqsubsetneq c$, by condition 1 we have some $x\in \ord$ such that for all $y\le x$, $a(y)=b(y)=c(y)$ and $b(x)=c(x)=\ominus$, whence $\reducedrel{(c,t)}{(a,r)}.$\\
+  If condition 2 holds for the first pair, and condition 1 holds for the second pair, we have that $a\frown\ominus\sqsubseteq b$ and $\exists x \forall y\le x(b(y)=c(y))$.
+  In particular, either condition 1 holds for $(c,t)$ and $(a,r)$, or $a \frown \ominus \sqsubseteq c$ as well, since we can take $x$ to be the least such ordinal that $c(x)=\ominus$, and either $a(x)=\ominus$ by the conditions above, or $a$ is an ordinal and $x=\iota(a)$.
+  Thus $\reducedrel{(c,t)}{(a,r)}$.\\
+  Finally, if condition 2 holds for both pairs, then we have $a\frown\ominus \sqsubseteq b\frown \ominus \sqsubseteq c$, and $r,s\in \R\backslash \D$, whence $\reducedrel{(c,t)}{(a,r)}$.
+  In particular, we find that condition 1 is satisfied for $(c,t)$ and $(b,s)$ by setting $x=\iota(a)$.\footnote{This should be revisited in the future, since condition 2 for triples $a>b>c$ can only be applied to successor pairs, and not $a$ and $c$.}  \\
+  \end{proof}
+Consequently, we have that:
+  \begin{prop} $\backpropto$ is a strict order on $(\sur \times \R^\times)\backslash (\ord\times \D)$.
+  \end{prop}
+In fact, we can decompose $\backpropto$ into two disjoint order relations as follows:
+\begin{theorem}
+If $a\in \sur\backslash \ord$, then if $\reducedrel{(b,s)}{(a,r)}$ and condition 2 holds, then condition 1 must also hold.
+\end{theorem}
+\begin{proof}
+If $a\in \sur\backslash \ord$, then $\beta_0(a)\ne 0$, and if condition 2 holds, we must have $a\frown\ominus \sqsubseteq b$, so in particular, we must have $a(\alpha_0(a))=b(\alpha_0(a))=\ominus$, so condition 1 should also hold.
+\end{proof}
+Hence, we can decompose $\backpropto:=\backpropto_1\coprod \backpropto_2$, where $\backpropto_1$ is the component where condition one holds, and which partially orders $((\sur\backslash \ord)\times \R^\times)\times((\sur\backslash \ord)\times \R^\times)$.
+In particular, by the result above, we find that $\backpropto_1$ applies to $\sur\backslash \ord \times \R^\times$, and furthermore, since the satisfaction of condition 1 is independent of our choice of $r,s$, we can project $\backpropto_1$ down to a strict partial order on $\sur\backslash \ord$ without issue.\\
+On the other hand, we find that $\backpropto_2$ must be defined solely on $(\sur\backslash \ord\times \R^\times)\times (\ord\times \R\backslash \D)$.
+Consequently, maximal elements\footnote{Throughout this dissertation, we take an element to be maximal with respect to the ordinary linear ordering on the first component.} with respect to $\backpropto$ are those pairs that are the second component of $\backpropto_2$.
+We clarify this with the following theorem.
+\begin{theorem}\label{maxl}
+Let $\mathfrak C$ be a nonempty chain of admissible pairs under $\backpropto$.
+This includes an increasing chain $\langle(a_i,r_i)\mid i\in I\rangle$ with $a_i<a_j$ whenever $i<j$, where $I$ is a well-ordered set or a well-ordered proper Class in \textnormal{\cat{NBG}}.
+The first coordinates have a least ordinal upper bound given by
+\[
+ \Omega_{\mathfrak C}=\alpha_0(a)\qquad\text{for any }(a,r)\in\mathfrak C.
+\]
+The chain attains this bound if and only if no admissible pair can be appended above all its members.
+If attained, the pair over $\Omega_{\mathfrak C}$ is the unique greatest member.
+Otherwise, for any $r_*\in\R\setminus\D$, we may append $(\Omega_{\mathfrak C},r_*)$ above the entire chain, even if the chain already has a greatest member.
+For the empty chain the bound is $0$ and the same adjunction applies.
+\end{theorem}
+\begin{proof}
+For pairs in $(\sur\times\R^\times)\setminus(\ord\times\D)$ we have
+\[
+ \reducedrel{(b,s)}{(a,r)}
+ \quad\Longleftrightarrow\quad
+ b<a\ \land\ \alpha_0(b)=\alpha_0(a).
+\]
+Indeed, agreement through a minus forces the initial runs of plus signs to coincide.
+The same holds if $a\frown\ominus\sqsubseteq b$, including when $a$ is an ordinal.
+Conversely, suppose $b<a$ and the common initial run has length $\Omega$.
+If $a<\Omega$, both sequences have a minus at $\Omega$.
+If $a=\Omega$, then $a\frown\ominus\sqsubseteq b$ and admissibility gives $r\in\R\setminus\D$.
+These are the two conditions for reduction.
+
+Fix any member $(a,r)$ of the nonempty chain.
+Comparison with it gives the same initial run length $\alpha_0(a)$ for every member.
+This ordinal majorizes all the first coordinates, and every smaller ordinal is strictly below $a$.
+This proves leastness even for a proper Class chain.
+
+Distinct members have distinct first coordinates.
+Thus a member over $\Omega_{\mathfrak C}$ is the unique greatest member.
+If the bound is absent, each first coordinate is strictly below $\Omega_{\mathfrak C}$, and the second condition allows us to append $(\Omega_{\mathfrak C},r_*)$.
+For an indexed chain we may take the ordered sum of $I$ with a singleton.
+In either case any further member above the pair over $\Omega_{\mathfrak C}$ would have first coordinate greater than its own least ordinal majorant.
+The empty chain has least ordinal bound $0$ and admits $(0,r_*)$ as its first member.
+\end{proof}
+For example, $\{(1/2,1)\}$ has a greatest member.
+After appending $(1,1/3)$ we cannot extend the chain further at its upper end.
+It is still possible to insert $(3/4,1)$ between these two members, so the extended chain need not be maximal under inclusion.
+
+We now find that $\backpropto$ can be used to partially order $\sur$ by the following theorem.
+\begin{theorem}\label{iso}
+Define an equivalence relation $E$ on $\sur\backslash\ord\times \R^\times\coprod \ord\times \R\backslash \D$ such that $(a,r)E(b,s)$ if and only if \[a=b \land (a\in \ord\rightarrow r,s\in \R\backslash\D).\]
+Let $\mathfrak{M}:=(\sur\backslash\ord\times \R^\times\coprod \ord\times \R\backslash \D)/E$.
+Then $\mathfrak{M}\cong \sur$ and $\mathfrak{M}$ inherits a partial order from $\backpropto$.
+\end{theorem}
+\begin{proof}
+On admissible pairs, $E$ is equality of the first coordinates and hence is an equivalence relation.
+The map $[(a,r)]_E\mapsto a$ is a bijection from $\mathfrak M$ to $\sur$ with inverse $a\mapsto[(a,1/3)]_E$, since $1/3$ is nonzero and nondyadic.
+Consider $\backpropto_*$ the quotient of $\backpropto$ with respect to $E$.
+We check that it is a strict partial order on $\mathfrak{M}$ as follows:
+\begin{enumerate}
+    \item[\underline{Irreflexivity}] $(a,r)\not\backpropto(a,r)\iff [(a,r)]_E\not\backpropto_*[(a,r)]_E$;
+    \item[\underline{Anti-symmetry}] Suppose $(a,r)\backpropto(b,s)$.
+    Then either $(a,r)\backpropto_1(b,s)$ or $(a,r)\backpropto_2(b,s)$.
+    In either case, $a\ne b$, whence $[(b,s)]_E\not\backpropto_*[(a,r)]_E$.
+    \item[\underline{Transitivity}] Suppose that $(a,r)\backpropto(b,s)$ and $(b,s)\backpropto(c,t)$.
+    Then $[(a,r)]_E\backpropto_*[(c,t)]_E$ follows from $(a,r)\backpropto(c,t)$, as either $(a,r)\backpropto_1(c,t)$ or $(a,r)\backpropto_2(c,t)$.
+    If $(a,r)\backpropto_1(c,t)$, then condition 1 holds, and it is immediate that $[(a,r)]_E\backpropto_*[(c,t)]_E$.
+    If $(a,r)\backpropto_2(c,t)$, then $c\frown\ominus\sqsubseteq a$ and $t\in \R\backslash\D$, whence $[(a,r)]\backpropto_*[(c,t)]$ holds.
+\end{enumerate}
+Thus $\backpropto_*$ is a strict partial order on $\mathfrak{M}$, and in turn, we have induced a strict partial order on $\sur$, such that the maximal elements of the order are the ordinals by Theorem \ref{maxl}.
+\end{proof}
+The partial order that we have induced on $\sur$ is not well-behaved in the following sense:
+\begin{theorem}\label{badorder}
+Some chains ordered by $\backpropto_1$ form proper classes. 
+\end{theorem}
+\begin{proof}
+Consider arbitrary $(a,r)\in \sur\backslash\ord\times \R^\times$.
+Set $a_0=a$ and let $a_{i+1}:=(a_i)\frown\langle 1,1\rangle$, and for limit ordinals $\lambda$, let $a_\lambda=(a)\frown_{\lambda}\langle1,1\rangle$.
+Let $\mathfrak{C}:=\langle (a_i,r)\mid i\in\ord\rangle.$
+It is immediate that $\mathfrak{C}$ is a proper class, as it is the size of the ordinals.
+\end{proof}
+Theorem~\ref{maxl} applies also to the proper Class chains of Theorem~\ref{badorder}.
+If $\mathfrak C$ already contains a pair over $\Omega_{\mathfrak C}$, retain that pair.
+Otherwise append $(\Omega_{\mathfrak C},r_*)$ with $r_*\in\R\setminus\D$.
+The projection of the resulting chain into $\sur$ has the unique greatest element $\Omega_{\mathfrak C}$, independently of the choice of $r_*$.
+The tradeoff for uniqueness is that the reduction relationship ceases to have its original use: determining the sign sequence of a surreal number given its Conway normal form as we lose information about the coefficient of a monomial whose exponent is an ordinal number.
+Nonetheless, even though arbitrary chains can be very badly behaved, being that chains of arbitrary cardinality exist, we can prove several results that control the structure of reduction (see Section \ref{addendum:passingtheorems} for additional details).

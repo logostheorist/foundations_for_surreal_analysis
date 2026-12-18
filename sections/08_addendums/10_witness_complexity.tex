@@ -1,0 +1,356 @@
+\subsection{Witness complexity and elementary truncations}
+\label{addendum:witness-complexity}
+
+Corollary~5.5 of \cite[p.~187]{vdDEhr00}, read with \cite[p.~295]{vdDEhr01Erratum}, gives elementary whole trees at epsilon heights in the restricted analytic and exponential language.
+Which heights have this property after we specify genetic functions?
+The preceding growth profiles control values of operations.
+Even the equation $f(y)=x$ asks a further question.
+Given an output, how early does a preimage appear?
+
+Fix a set language and a set structure $B$ on $\sur(\beta)$, where $\sur(t)=\{x:\iota(x)<t\}$.
+Use ordinary satisfaction in $B$.
+At a height $0<\alpha\le \beta$ require that the actual operations, including constants, preserve $\sur(\alpha)$ and give it the induced relations.
+Write $A$ for this substructure.
+When comparing heights use coherent interpretations.
+For genetic presentations this requires a set of codes with joint evaluation, accounting for all the indicated arities, parameters and ancestors.
+Induction on terms gives identical values on tuples from $A$.
+The atomic formulas therefore agree, and Boolean induction gives quantifier-free agreement.
+
+\begin{defn}[Witness birthdays]
+For a finite tuple put $h(\bar a)=\max_i\iota(a_i)$, with $h(())=0$.
+For a formula $\psi(\bar x,\bar y)$ define
+\[
+ W_\psi^B(\bar a)=
+ \min\{h(\bar b): B\models\psi(\bar a,\bar b)\}
+\]
+only when the displayed set is nonempty.
+For a set $\Delta$ of such formulas with the indicated variable groups put
+\[
+ F_\Delta^B(t)=
+ \sup\{W_\psi^B(\bar a)+1:\psi\in\Delta,\ h(\bar a)<t,\
+                         W_\psi^B(\bar a)\text{ defined}\}.
+\]
+Use $\sup\varnothing=0$.
+These ordinals are computed externally.
+\end{defn}
+
+For $y=f(x)$ the minimum is $\iota(f(x))$.
+For $f(y)=x$ it measures the least birthday in a fiber.
+Several witnesses can attain the minimum.
+No definable choice of witnesses is presumed.
+For simultaneous solutions minimize the maximum over a \emph{single} satisfying tuple.
+Separate solutions of the conjuncts may be incompatible.
+
+For the \hyperref[par:genetic-diagrams]{atomic diagram} of $B$, these two minima search the same table in opposite directions.
+Fixing the input name $c_a$ selects one output in the row $f(c_a)=c_b$.
+Fixing $c_b$ instead asks for an input name in that column.
+All entries over $A$ can agree even though a column empty in $A$ acquires a witness in $B$.
+In that case $\neg\exists y\,(f(y)=c_b)$ belongs to the elementary diagram of $A$ and fails in $B$.
+
+\begin{revisionprop}[Witness criterion]\label{prop:witness-criterion}
+For all first-order matrices $\Delta$ with one witness variable,
+\[
+ A\preceq B\quad\Longleftrightarrow\quad F_\Delta^B(\alpha)\le \alpha.
+\]
+Here $\Delta$ denotes the entire collection, allowing matrices with quantifiers.
+Equivalently one may allow all finite witness tuples.
+For limit $\alpha$ the bound is equivalent to $F_\Delta^B(t)\le \alpha$ for every $t<\alpha$.
+\end{revisionprop}
+\begin{proof}
+Under elementarity transfer each inhabited instance to $A$, then transfer its realized matrix back to $B$.
+Conversely the bound places a minimizing witness in $A$ since its birthday is strictly below $\alpha$.
+This is the Tarski--Vaught test.
+A finite tuple belongs to the smaller tree coordinatewise exactly when its maximum birthday is below $\alpha$.
+Taking successors before the supremum allows these maxima to be cofinal in $\alpha$.
+At a limit retest each parameter tuple at $t=h(\bar a)+1<\alpha$ and use monotonicity for the reverse implication.
+\end{proof}
+
+For a proper initial subtree one must verify membership of a witness.
+For example the real algebraic numbers are initial since proper prefixes of real numbers have finite length.
+They contain nondyadic algebraic reals and omit transcendental reals of the same birthday $\omega$.
+
+\paragraph{A provisional Veblen profile for witnesses.}
+For $\varphi_b(\gamma)\le \beta$ investigate
+\begin{align*}
+ \theta_\Delta^B(a,b;\gamma)
+ &=\mathbf1\!\left[F_\Delta^B(\varphi_b(\gamma))
+                   \le\varphi_{a+b}(\gamma)\right],\\
+ V_\Delta^B(b,\gamma)
+ &=\min\{a:\theta_\Delta^B(a,b;\gamma)=1\}.
+\end{align*}
+Use ordinary ordinal addition in the displayed order.
+The minimum exists since $F_\Delta^B(t)\le \beta$ and the levels eventually exceed $\beta$.
+Indeed $\varphi_\xi(0)\ge\xi$ by induction, using strict increase of the initial values.
+The interesting bounds are independent of the ambient height.
+The case $b=1$ tests epsilon inputs.
+At $a=0$ we test the proposed tree itself.
+These relative profiles supplement the function profiles of Section~\ref{addendum:generalized-veblen-growth}.
+
+\begin{revisionprop}[A sufficient height]\label{prop:witness-veblen}
+Suppose for some ordinal $r$ and all $\epsilon_\delta\le \beta$ that
+\[
+ F_\Delta^B(\epsilon_\delta)\le\varphi_{r+1}(\delta).
+\]
+At every $\alpha=\varphi_{r+2}(\gamma)\le \beta$, each inhabited instance in $\Delta$ over $\sur(\alpha)$ has a witness tuple there, evaluated in $B$.
+With the operation and relation hypotheses above and all first-order matrices this gives $\sur(\alpha)\preceq B$.
+\end{revisionprop}
+\begin{proof}
+At $\delta=\alpha$ both fixed point identities apply, giving
+\[
+ F_\Delta^B(\alpha)=F_\Delta^B(\epsilon_\alpha)
+ \le\varphi_{r+1}(\alpha)=\alpha.
+\]
+Apply the minimum argument of Proposition~\ref{prop:witness-criterion}.
+\end{proof}
+
+The goal is to obtain such an $r$ uniformly across coherent larger set structures from hypotheses on the genetic presentations and formulas.
+A common preservation bound for a family of tuple functions whose outputs include a solution of every inhabited instance would suffice for reflection on each invariant tree.
+A different sufficient condition is a uniform definitional expansion of an elementary reduct using shared parameters, by translating formulas.
+Neither condition is assumed for general genetic operations.
+
+\begin{revisionprop}[Closure points in a fixed ambient model]
+\label{prop:witness-club}
+Suppose $\operatorname{cf}(\beta)>\omega$.
+Enlarge the supremum defining $F_\Delta^B(t)$ for all formulas to include $\iota(f^B(\bar a))+1$ for every operation and $h(\bar a)<t$.
+Call the result $F(t)$.
+If $F(t)<\beta$ for every $t<\beta$, a closed unbounded set of positive limit heights below $\beta$ gives elementary whole trees.
+\end{revisionprop}
+\begin{proof}
+Start above any prescribed height below $\beta$ and put
+\[
+ t_{n+1}=\max\{t_n+1,F(t_n)\},\qquad \alpha=\sup_{n<\omega}t_n<\beta.
+\]
+For $t<\alpha$ choose $n$ with $t<t_n$.
+Then $F(t)\le F(t_n)\le t_{n+1}<\alpha$.
+Every finite tuple occurs below some $t<\alpha$, which proves operation closure and the witness criterion.
+The positive limit heights satisfying $F(t)\le \alpha$ for all $t<\alpha$ are closed under taking limit points below $\beta$, by choosing an intermediate such height above each $t$.
+\end{proof}
+
+For example, under ordinary set choice the local bound follows from
+\[
+ \max\{\aleph_0,|\mathcal L|,|\sur(t)|\}<\operatorname{cf}(\beta)
+ \qquad(t<\beta)
+\]
+by counting formulas and finite tuples.
+If $\varphi_{m+1}$ maps $\beta$ into $\beta$, include $\varphi_{m+1}(t_n)$ in the maximum.
+Continuity and normality make the limit a fixed point, hence a height in its range.
+These size hypotheses need not hold at arbitrary epsilon heights.
+
+\paragraph{Quantifier depth and the inductive fragment.}
+For a quantifier-free $\theta$, suppose $B\models\forall\bar x\exists\bar y\,\theta$.
+If each parameter tuple in $A$ has a witness tuple in $A$ satisfying the matrix in $B$, quantifier-free agreement gives the sentence in $A$.
+Reflection for every inhabited quantifier-free matrix with parameters is existential closure in $B$.
+To go from agreement through quantifier depth $d$ to depth $d+1$, require reflection for all matrices through depth $d$.
+Apply agreement to the reflected witness and use negation for universal quantifiers.
+In $\exists y\forall z\,\theta$ the same $y$ must serve for every $z$.
+Separate bounds on solutions at individual $z$ do not suffice.
+This distinguishes syntactic depth, term growth, witness bounds and complexity minimized over equivalent definitions.
+
+In a nonempty directed union of set substructures satisfying an $\forall\exists$ theory, a finite parameter tuple lies in one stage.
+That stage supplies witnesses, and the quantifier-free matrix persists in the union.
+This argument requires the stages to be models.
+In contrast, model completeness asks for every embedding between models to be elementary.
+Existential closure for every such inclusion suffices by Robinson's test.
+Indeed, compactness embeds the larger model over the smaller into an elementary extension of the smaller, using the elementary diagram of the smaller and the atomic and negated atomic diagram of the larger.
+Existential closure gives finite satisfiability.
+Iterating alternately gives two interleaved elementary chains with the same union, proving elementarity of the original inclusion.
+
+Distinguish the selected scheme $T_{\rm ax}(\mathcal G,S)$ of Section~\ref{TGtheories} (revising accepted Definition~83, p.~220) from the retained $\operatorname{Th}_{\forall\exists}(A_0)$.
+If the base satisfies the scheme and each axiom is expressible in this fragment over their common background, the fragment implies the scheme.
+The reverse requires a separate proof.
+Lemma~\ref{veblenrankmodels} separates preservation of the actual operations and the named diagram from the preimage requirements for $S$.
+For a failure and a construction of suitable heights see Section~\ref{addendum:preimage-heights}.
+An ordered-field embedding alone supplies neither compatibility with the additional symbols nor preservation of simplicity.
+Realizing a specified cut requires a type-realization argument beyond upward L\"owenheim--Skolem.
+See Propositions~\ref{prop:prescribed-cuts}--%
+\ref{prop:ae-heights}.
+Lemma~\ref{tgstrongamalgamation} uses existential reflection over a common base to obtain strong amalgamation.
+Proposition~\ref{prop:marked-span} uses the example below to rule out even ordinary amalgamation in general.
+
+\paragraph{Future work on recovering the $\forall\exists$ fragment.}
+\label{addendum:exponent-totality}
+Write $T_0=T_{\exp,\omega}$ for the seventeen numbered axioms of Section~\ref{Texpomega}.
+The sentence $\tau$ requires a leading exponent for every nonzero input.
+For $x>0$ put
+\[
+ C(x,z,r)\ \equiv\ W(-r)<xW(z)<W(r),\qquad W(t)=\omega^t.
+\]
+For each such $x$, compare the two requirements
+\[
+ \begin{aligned}
+ \text{Item (12)} &\qquad \forall r>0\,\exists z\,C(x,z,r),\\
+ \text{Totality}  &\qquad \exists z\,\forall r>0\,C(x,z,r).
+ \end{aligned}
+\]
+On a whole epsilon-height tree the single shift $z=-\operatorname{ind}(x)$ works and satisfies $\iota(z)\le\iota(x)$.
+Each comparison at named $x,z,r$ is decided by the atomic diagram.
+The assertion that one $z$ works for every $r>0$ belongs, when true, to the elementary diagram.
+The question concerns arbitrary models.
+
+Does $T_0$ already imply $\tau$?
+More generally, is there a set $\Sigma$ of $\forall\exists$ sentences with quantifier-free matrices in the original language such that $T_0+\Sigma$ and $T_0+\tau$ have the same models?
+Naming the exponent by a new function symbol would let us state the comparisons universally in the expanded language.
+The question asks for a recovery without that extra symbol.
+
+Consider a chain of set models of $T_0+\tau$ under substructure inclusion.
+Fix a positive $x$ in one stage.
+Does its unique shift eventually stay the same as the chain grows?
+A shift in the union would occur in some stage and satisfy every comparison in each later stage.
+Conversely, a shift that works from some stage onward meets every positive tolerance in the union, since each tolerance appears in a stage.
+A chain in which the shift never stabilizes would therefore rule out the proposed recovery by the union argument above.
+
+\paragraph{Delayed witnesses and the shorter limit height.}
+Use the genetic unit step $U_0(t)=\mathbf1[t\ge0]$ of Section~\ref{primitivecharacteristicfunctions}.
+Set $E=\epsilon_0$, $H=\varphi_\omega(0)$ and define
+\[
+ J(x)=\game{\{-U_0(x-\xi):\xi<E\}}{\varnothing},
+ \qquad D(x)=1-J(x).
+\]
+All terms here use only the current argument and earlier symbols, with no predecessor slots.
+The Left values include zero if $x<\xi$ for some $\xi<E$, and otherwise all equal $-1$.
+Thus $D$ vanishes on $\sur(E)$ since $x\le\iota(x)<E$ there and $E$ is a limit.
+Yet $D(E)=1$.
+In $\sur(\epsilon_1)$ the least witness birthday for $D(y)=1$ is exactly $E$.
+Both ranks of $D$ are zero, and its chosen dependencies preserve every epsilon tree.
+The sentence
+\[
+ \forall x\exists y\ (y=0\land D(x)=0)
+\]
+belongs to the true fragment of the first tree and fails in the second, and also under the full surreal interpretation.
+This contradicts the unrestricted transfer assertion of the retained treatment.
+No such sentence has been assumed in the selected scheme.
+Replacing $E$ by any epsilon number delays the first witness correspondingly, with the same ranks of $D$ but a different coefficient supply.
+
+\begin{revisionprop}[Failure at a limit index]\label{prop:witness-limit}
+Even a generated family of growth rank $\omega$ passing the strict output test below $\varphi_\omega(\gamma)$ on every $\sur(\epsilon_\gamma)$ can fail to preserve $\sur(\varphi_\omega(0))$.
+\end{revisionprop}
+\begin{proof}
+For $b\le H$ adjoin
+\[
+ g_b(x)=\game{\{g_a(x)+D(x)-1:a<b\}}{\varnothing}.
+\]
+Induction gives $g_b=bD$.
+On success the Left values are all ordinals below $b$.
+On failure they are all $-1$, with the empty cut at zero.
+These are set-indexed, representation-independent presentations.
+Take $g_H$ and its indicated ancestors and finite term operations.
+The only ordinal literals required are below $E$.
+Neither $E$ nor $H$ is a coefficient.
+All operations preserve $\sur(E)$ by induction.
+For $\gamma>0$ the epsilon-height field at $\varphi_\omega(\gamma)$ contains the input tree, all literals and every possible output of the $g_b$, hence all term values on that tree.
+This proves the stated tests and gives the upper growth bound $\omega$.
+Since $E\in\sur(\epsilon_1)$ and $g_H(E)=H>\varphi_{n+1}(1)$ for every finite $n$, the rank is exact.
+But $E<H$ and $H\notin\sur(H)$.
+\end{proof}
+
+Thus the shorter limit branch of the retained definition requires an independent preservation proof.
+Retesting at $H$ gives only the ceiling $\varphi_\omega(H)>H$.
+The general sufficient height of Proposition~\ref{prop:witness-veblen} uses an additional fixed point.
+
+\begin{revisionprop}[Rank zero and real inputs]\label{prop:witness-naturals}
+For the retained base-model interpretation, the sufficient condition in Conjecture~\ref{mctheory1} fails.
+There is a rank-zero family preserving the reals for which even the complete theory of its designated base is not model-complete.
+\end{revisionprop}
+\begin{proof}
+Adjoin the characteristic function of the standard nonnegative integers by the cut
+\[
+ P(x)=\game{\{U_0(x-n)U_0(n-x)-1:n<\omega\}}{\varnothing}.
+\]
+Exactly at a natural number one Left term is zero.
+Otherwise all are $-1$.
+The presentation is uniform since no predecessor slots occur.
+Choose the unit step, identity, arithmetic and natural constants as dependencies.
+All preserve the reals and all epsilon trees.
+Use $A=\sur(\epsilon_0)$ with these interpretations.
+Every further symbol in the indicated generated family has a finite term definition over the ordered field, $U_0$ and $P$.
+In particular there is no original name for $\omega$.
+
+Add fresh names $c_a$ for $a\in A$.
+Combine $\operatorname{Th}(A)$ in the original language with the atomic and negated atomic diagram of $A$ and the sentence
+\[
+ \exists y\ (P(y)=1\land c_\omega<y).
+\]
+We claim that every finite diagram fragment can be realized in $A$ with its new names interpreted by reals.
+
+Expand derived symbols and introduce variables for the subterm values.
+Here we use semialgebraic sets in the Boolean sense of Section~\ref{rag}, with real parameters.
+The graph of $U_0$ is given by $(x<0\land y=0)\lor(x\ge0\land y=1)$.
+Thus a named $U_0$-entry reduces to a Boolean combination of field atoms.
+For $P$ we must preserve the finite list of answers actually used in the diagram.
+We have no such field definition of the infinite discrete set of marked points.
+Evaluate every occurrence of $P(z)$ at the original tuple.
+For a positive answer fix $z$ to its actual standard integer and the result to one.
+For a zero answer fix the result to zero.
+Keep $z<0$ if negative, or $n<z<n+1$ if bounded and nonnegative.
+The remaining arguments $z_1,\ldots,z_k$ exceed all standard integers.
+Impose $z_j>t$ for every $j$.
+
+For each real $t>0$ the resulting ordered-field system holds at the original tuple in $A$.
+Real closedness and quantifier elimination give a solution in $\mathbb R$.
+Choose a semialgebraic solution as a function of $t$.
+Project to one coordinate at a time, retaining $t$.
+These projections are semialgebraic by quantifier elimination.
+In each nonempty fiber take zero if present, otherwise use its positive part if nonempty, reflecting a negative fiber.
+Take the infimum if attained.
+Otherwise the fiber contains an interval immediately above the infimum.
+Use the midpoint up to the end of this first interval, or the infimum plus one if that interval is unbounded.
+These choices are first-order and hence semialgebraic.
+Repeat on the remaining coordinates.
+
+For each $j$ the set of local constancy points of $z_j(t)$ is semialgebraic.
+If unbounded it contains a ray, making $z_j$ constant there, contrary to $z_j(t)>t$.
+Beyond one common cutoff every fiber $z_j(t)=n$ therefore contains no interval and is finite.
+Avoid their countable union over all $j$ and standard naturals $n$.
+The resulting tuple respects every prescribed $P$ evaluation, including nested ones.
+If $k=0$ no avoidance is needed.
+
+The name $c_\omega$ now has a real value, chosen freely if unused.
+A larger standard integer witnesses the additional sentence.
+Compactness therefore yields an embedding $i:A\to B$ with $B\models\operatorname{Th}(A)$ and a $P$-point above $i(\omega)$.
+There is no such point above $\omega$ in $A$.
+This embedding fails existential reflection.
+Both structures also satisfy the true $\forall\exists$ fragment of $A$.
+\end{proof}
+
+The same pair works for any theory in this language satisfied by $A$.
+Applying this observation to a formulation of Definition~83 requires checking its language and axioms on $A$.
+This example leaves open the separate proposed necessary condition concerning eventual partial rank.
+
+\paragraph{A limitation of ordered-field definability.}
+On an epsilon tree the omega map takes values in the tree by \cite[p.~183, Remark~(2)]{vdDEhr00}.
+Its image is infinite and contains no interval.
+Between distinct monomials $m<n$ lies $2m$, which belongs to the Archimedean class of $m$ and is not its canonical representative.
+A definable graph would give a definable image, contradicting o-minimality of the ordered-field reduct.
+Polynomial interpolation on finite graphs gives no uniform degree or single ordered-field formula.
+An internal polynomial of nonstandard degree in an ultraproduct of suitable expansions need not describe a finite ordered-field term.
+In the expansion by $W$ the atomic diagram nevertheless gives $W(c_x)=c_b$ or its negation for every named pair.
+Returning to the reduct removes the symbol $W$.
+Having the entire table externally is compatible with the failure of definability there.
+
+\begin{revisionprop}[Least initial real closed hull]\label{prop:witness-hull}
+Let $\sur(\lambda)$ be an initial real closed field preserved by a specified set of finite-arity operations $\mathcal G$.
+For $X\subseteq\sur(\lambda)$ there is a least initial real closed subfield $H_{\mathcal G,\lambda}(X)$ containing $X$ and closed under $\mathcal G$.
+It is independent of the admissible ambient height under coherent inclusions.
+\end{revisionprop}
+\begin{proof}
+Intersect all eligible fields.
+The ambient field is eligible, and intersection preserves initiality, field operations and the specified functions.
+Any ambient root of a nonzero polynomial over the intersection is algebraic over each eligible field.
+A real closed field has no proper ordered algebraic extension, so every such root lies in the intersection.
+In particular positive elements have square roots and odd-degree polynomials have roots there.
+This proves real closedness and the construction gives leastness.
+
+For admissible $\lambda<\mu$ the smaller tree is eligible in the larger.
+Thus the larger ambient hull lies inside the smaller tree and is eligible there.
+Conversely the smaller ambient hull is initial and eligible in the larger tree.
+Minimality in each direction proves equality.
+\end{proof}
+
+Equivalently iterate adjoining constants, field operations with legal inverses, all real roots of nonzero polynomials over the current set, all prefixes and the chosen function values.
+The union at $\omega$ is closed since each rule has finitely many premises.
+Each stage lies in every eligible field.
+For the same family the empty hull contains the iterated field generated from the rationals.
+Its leastness concerns this realization.
+It implies neither primeness nor homogeneity, and does not identify definable closure.
+For $D$ with its own dependencies the empty hull lies inside $\sur(E)$, missing all witnesses to $D(y)=1$ in the next tree.
+The hull and the search for elementary whole trees therefore answer different questions.

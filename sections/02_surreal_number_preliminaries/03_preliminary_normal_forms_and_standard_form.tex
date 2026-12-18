@@ -1,0 +1,156 @@
+\subsection{Preliminary: Normal Forms and Standard Form}
+\label{surreal numbers as functions: normal and standard forms}
+ Every surreal number \(x\in \sur\) has a \textbf{Conway normal form}, which can be regarded as a formal sum consisting of real coefficients and monomials $\mathfrak{m}$ drawn from a Class of monomials $\mathfrak{M}$.
+ For every \(x\in\sur\), its Conway normal form has an ordinal length \(\nu(x)\), nonzero real coefficients \(r_\mu\), and strictly decreasing surreal exponents \(a_\mu\), with
+\[
+x=\sum\limits_{\mu<\nu(x)}\omega(a_\mu)r_\mu.
+\]
+Its \textbf{support} is the set of monomials
+\[
+S(x):=\{\omega(a_\mu):\mu<\nu(x)\}.
+\]
+For \(x=0\), the sum and support are empty.
+\begin{defn}
+Let \(x\in \sur\).
+If we express \(x=\sum\limits_\mathfrak{m} x_\mathfrak{m}\mathfrak{m}\), as above:
+\begin{enumerate}
+\item The \textbf{support} of \(x\) is the set \(S(x):=\{\mathfrak{m}\in \mathfrak{M}\mid x_\mathfrak{m}\ne 0\}\);
+\item The \textbf{terms} of \(x\) are the elements of the set \(\{x_\mathfrak{m}\mathfrak{m}\mid x_\mathfrak{m}\ne 0\}\subset\R^\times\mathfrak{M}\);
+\item The \textbf{coefficient} of \(\mathfrak{m}\) in \(x\) is \(x_\mathfrak{m}\);
+\item The \textbf{leading monomial} of \(x\) is the maximal monomial in \(S(x)\);
+\item The \textbf{leading term} of \(x\) is the leading monomial multiplied by its coefficient.
+\item Given \(\mathfrak{m}\in \mathfrak{M}\), the \textbf{truncation} of x at \(\mathfrak{m}\) is the number
+\[x\upharpoonright\mathfrak{m}:=\sum\limits_{\mathfrak{m}<\mathfrak{n}}x_\mathfrak{n}\mathfrak{n}\].
+\item If \(y\in \sur\) is a truncation of \(x\), we denote this by \(y\unlhd x\).
+\end{enumerate}
+\end{defn}
+
+\input{sections/02_surreal_number_preliminaries/03a_restored_hahn_subgroups.tex}
+Following \cite{BM01}, we have the following inductively defined map \(\Sigma:\R((\mathfrak{M}))\to \sur\):
+
+\begin{defn} Recall given a field $K$ and a set (or Class) of monomials $\mathfrak{M}$, we let $K((\mathfrak{M}))$ denote the field of \emph{formal Laurent series}.
+Let \(f\in \R((\mathfrak{M}))\).
+With \(f_\mathfrak{m}\in\R\) and \(\mathfrak{m}\in \mathfrak{M}\), and \(f\upharpoonright\mathfrak{m}\) denoting the truncation at \(\mathfrak{m}\), we define:
+\begin{enumerate}
+\item If \(S(f)=\emptyset\), then \(\Sigma f:=0\in \sur\);
+\item If \(S(f)\) contains a smallest monomial \(\mathfrak{n}\), define \[\Sigma
+   f:=\Sigma f\upharpoonright\mathfrak{n}+f_\mathfrak{n}\mathfrak{n}\]
+\item If \(S(f)\ne\emptyset\) and has no smallest monomial, with \(q^L,q^R\) arbitrary dyadic rationals such that
+   \[q^L<f_\mathfrak{m}<q^R\]
+   then
+   \[\Sigma
+   f:=\game{\Sigma f\upharpoonright\mathfrak{m}+q^L\mathfrak{m}}{\Sigma
+   f\upharpoonright \mathfrak{m}+q^R\mathfrak{m}}\]
+\end{enumerate}
+\end{defn}
+
+In particular, we recognize that 
+\[\sur=\R((\omega^{\sur}))=\R((\mathfrak{M}))\]
+
+Given that we may regard \(\omega^{\sur}\) as the complete system of representatives of Archimedean equivalence classes of \(\sur_{>0}\), and that we can take the map Ind from \cite{Gonshor} that sends each surreal number to the exponent \(a_0\) of its leading monomial in normal form, we may regard the surreal numbers as a valued field which is its own value group.
+Moreover, Ind can be identified with the natural Krull valuation $\ell$ of the real closed field \(\sur\), with \(Ind(\omega^a)=a\) for all \(a\in \sur\).
+We can further deduce that \(\sur\) is a \textbf{Hahn field of series} in the following sense of \cite{2012arXiv1203.4538K}, Proposition~2.5(2):
+
+\begin{theorem}
+\begin{enumerate}
+\item For any \(a\in \sur\), \(\omega(\omega(a))\) is the representative of minimal length among the positive infinitely large members of its comparability class.
+For positive infinitely large \(x,y\), define
+\[
+\forall x,y\in \sur_{>0}^{\gg 1},\quad
+x\sim_{comp}y\iff
+\exists n\in\N_{>0}\;\bigl(x^n\ge y\ge x^{1/n}\bigr).
+\]
+We set \(x\sim_{comp}\frac{1}{x}\). Minimality still refers only to positive infinitely large members. For example, when \(a=1\), the ordinal \(x=\omega^\omega\) has length \(\omega^\omega\), but \(1/x=\omega^{-\omega}\) has length \(1+\omega\cdot\omega=\omega^2<\omega^\omega\) by Theorem~\ref{signsequencetheorem}.
+\item Any \(a\in \sur\) can be uniquely written as
+\[a=\sum\limits_{i\in\lambda}\left(\prod\limits_{j\in\lambda_i}\left(\omega^{\omega(b_{i,j})}\right)^{s_{i,j}}\right)r_i\]
+where, for each \(i\in\lambda\), we identify the inner product with a single Conway monomial:
+\[
+\prod\limits_{j\in\lambda_i}
+\left(\omega^{\omega(b_{i,j})}\right)^{s_{i,j}}
+=\omega(a_i),
+\qquad
+a_i=\sum\limits_{j\in\lambda_i}\omega^{b_{i,j}}s_{i,j}.
+\]
+Here \((a_i)_{i\in\lambda}\) and, for each \(i\), \((b_{i,j})_{j\in\lambda_i}\) are strictly decreasing sequences of surreals, and \(s_{i,j},r_i\in\R^\times\).
+Thus the displayed sum of products is the Conway normal form
+\[
+a=\sum\limits_{i\in\lambda}\omega(a_i)r_i.
+\]
+\end{enumerate}
+
+In particular, using the definition of Hahn fields from \cite{2012arXiv1203.4538K}, we find \[\sur=\R\left(\left(\left(\omega^{\omega^\sur}\right)^\R\right)\right)\]
+\end{theorem}
+
+Let \(\mathbb J\subset\sur\) denote the non-unital Class ring of \textbf{purely infinite surreal numbers}, following \cite[Section~2.5, p.~12]{BM00}.
+These are precisely the surreal numbers all of whose support monomials are infinite:
+\[
+\mathbb J:=\{a\in\sur:\forall y\in S(a)\ \exists z>0\ (y=\omega(z))\}.
+\]
+In particular, \(0\in\mathbb J\), since its support is empty.
+Purely infinite numbers may have either sign; an infinite number need not be purely infinite, as \(\omega+1\) shows.
+It follows from the constructions above that
+\[\omega(\sur)=\exp(\mathbb{J})\]
+
+A very important substructure of the surreal numbers are the \textbf{omnific integers}.
+
+\begin{defn}
+The \textbf{omnific integers} are the numbers of the form \(x=\game{x-1}{x+1}\).
+The class of omnific integers, denoted \(\Oz\), has the direct sum decomposition \(\mathbb{J}\oplus \Z\).
+\end{defn}
+
+\begin{rem}
+We note that surreal numbers can be given a natural direct sum decomposition of
+\[\sur=\mathbb{J}\oplus \R\oplus o(1)\]
+where \(o(1)\) denotes the class of infinitesimal numbers.
+\end{rem}
+
+Every surreal number $a$ has a unique \textbf{Ressayre normal form} \cite[Section~3.2, p.~14]{BM00}:
+\[
+a=\sum_{\mu<\varrho a}\exp(y_\mu)r_\mu,
+\]
+where $\varrho a$ is an ordinal, the $y_\mu\in\mathbb J$ form a strictly decreasing sequence, and $r_\mu\in\R^\times$.
+For $a=0$, the sum is empty.
+
+\begin{defn}
+Given \(x\ne 0\) with Ressayre normal form \(\sum\limits_{a\in \mathbb{J}}r_a\exp(a)\), with \(r_a\ne 0\) if and only if \(\exp(a)\in S(x)\), we define \(\ell:\sur^\times \to \mathbb{J}\) by \(\ell(x)=\max \{a\in \mathbb{J}\mid r_a\ne 0\}\).
+Here the exponents $a$ with $r_a\ne0$ index the support monomials $\exp(a)$; $S(x)$ denotes the set of those monomials.
+\end{defn}
+
+\begin{rem}
+The map above can be regarded as the logarithm \(a\) of the largest monomial \(\mathfrak{m}=\exp(a)\) appearing in the Conway normal form of x.
+Further, \(-\ell\) defines a Krull valuation on \(\sur\), given that
+\begin{enumerate}
+\item \(\ell(x+y)\le \max\{\ell(x),\ell(y)\}\)
+\item \(\ell(xy)=\ell(x)+\ell(y)\).
+\end{enumerate}
+\end{rem}
+An almost immediate consequence of these two normal forms is that the surreal numbers can be understood as a valued field which is its own valued group.
+
+The following are facts about the normal form with respect to the simplicity hierarchy (see \cite{Ehr02} for more details):
+\begin{fact}
+\begin{enumerate}
+\item For all \(a,b\in \sur\), \(\omega(a)<_s\omega(b)\) if and only if \(a<_sb\).
+\item For \(x\in\sur\) and \(r,s\in\R\), if \(r<_ss\), then \(\omega(x)r<_s\omega(x)s\) by the sign expansion of a real multiple \cite[p.~85, Theorem~5.12(a,b)]{Gonshor}.
+\item \(\sum\limits_{i\in \mu}\omega(y_i)r_i<_s\sum\limits_{j\in \nu} \omega(y_j)r_j\) whenever \(\mu<_s\nu\)
+\item If \(\mu\) is a limit ordinal, then with \(\gamma\) ranging over \(\mu\), and
+\(n\) ranging over \(\omega\), we have \[\sum\limits_{i\in
+   \mu}:=\game{\sum\limits_{i\in\gamma}\omega(y_i)r_i+\omega(y_\gamma)(r_\gamma-\frac{1}{2^n})}{\sum\limits_{i\in\gamma}\omega(y_i)r_i+\omega(y_\gamma)(r_\gamma+\frac{1}{2^n})}\]
+\item If \(r\in \R\backslash \mathbb{D}\), or \(r\in \mathbb{D}\backslash \Z\) and there is no \(y^L\), then
+\[\omega(y)r=\game{\omega(y)r^L}{\omega(y)r^R}\]
+\item For all \(r^L,r^R\), \[\omega(y)r^L<_s\omega(y)r\] and \[\omega(y)r^R<_s\omega(y)r\]
+\item If \(r\in \mathbb{D}\backslash \Z\), and there exist \(y^L\), then
+\[\omega(y)r=\game{\omega(y)r^L+\omega(y^L)n}{\omega(y)r^R-\omega(y^L)n}\]
+\item \(\omega(y)r^L+\omega(y^L)n<_s \omega(y)r\).
+\item \(\omega(y)r^R-\omega(y^L)n<s\omega(y)r\).
+\item For all \(n\), \(\frac{1}{2^n}\omega(x^R)<_s\omega(x)\).
+\end{enumerate}
+\end{fact}
+Consequently, we have
+\begin{prop}
+If \(x\unlhd y\), then \(x\le_s y\); if additionally \(x\ne y\), then \(x<_s y\).
+Here \(x\le_s y\) means \(x=y\) or \(x<_s y\).
+\end{prop}
+
+Following Berarducci--Mantova \cite[Proposition~2.8, p.~11]{BM00}, truncation is a weakening of the simplicity \emph{partial order}: it is a subrelation of \(\le_s\), retaining fewer comparable pairs.
+The strict conclusion agrees with Ehrlich's Proposition~3.6(iii) \cite[p.~10]{Ehr02}.
+The converse fails, as \(1<_s2\) but \(1\not\unlhd2\).

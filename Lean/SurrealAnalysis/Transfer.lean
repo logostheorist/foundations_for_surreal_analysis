@@ -1,0 +1,25 @@
+-- Delayed witnesses and transfer
+-- Compare the gate at the limit index with the natural-number predicate and the independent obstruction to elementarity.
+
+import SurrealAnalysis.Transfer.Avoidance
+import SurrealAnalysis.Transfer.P2WitnessDelay
+import SurrealAnalysis.Transfer.P2WitnessGate
+import SurrealAnalysis.Transfer.P2WitnessLimit
+import SurrealAnalysis.Transfer.P2WitnessNaturals
+import SurrealAnalysis.Transfer.P2WitnessTerms
+import SurrealAnalysis.Transfer.P2WitnessLanguage
+import SurrealAnalysis.Transfer.P2WitnessModels
+import SurrealAnalysis.Transfer.P2WitnessCounterexample
+import SurrealAnalysis.Transfer.P2WitnessTrace
+import SurrealAnalysis.Transfer.P2WitnessSupport
+import SurrealAnalysis.Transfer.P2WitnessAvoid
+import SurrealAnalysis.Transfer.P2WitnessTransfer
+import SurrealAnalysis.Transfer.P2MarkedMoves
+import SurrealAnalysis.Transfer.P2MarkedSpan
+import SurrealAnalysis.Transfer.P2MarkedLaws
+import SurrealAnalysis.Transfer.P2NonEmbedding
+import SurrealAnalysis.Transfer.P2FieldGraph
+import SurrealAnalysis.Transfer.P2FieldSections
+import SurrealAnalysis.Transfer.P2FieldUnary
+import SurrealAnalysis.Transfer.P2FieldRays
+import SurrealAnalysis.Transfer.P2FieldApplications

@@ -1,0 +1,26 @@
+% Restoration R09, accepted p. 211. B125.
+\begin{theorem}\label{restored:log-atomic-closure}
+For every ordinal $\gamma$, put $\alpha=\varphi_2(\gamma)$ and $A_\gamma=\sur(\alpha)$.
+Then
+\[
+ \kappa[A_\gamma]\subseteq A_\gamma,\qquad
+ \lambda[A_\gamma]\subseteq A_\gamma .
+\]
+\end{theorem}
+\begin{proof}
+For either map $f$, Propositions~\ref{kappavr1} and~\ref{lambdavr1} give $\iota(f(x))\le\epsilon_{\iota(x)}<\epsilon_\alpha=\alpha$ whenever $\iota(x)<\alpha$.
+This checks preservation at the input height itself.
+The growth test $VR(f,\gamma)\le1$ only uses inputs of birthday below $\epsilon_\gamma$.
+\end{proof}
+
+Fix any $\gamma$.
+Every finite composition of $\kappa$ and $\lambda$ preserves this same $A_\gamma$.
+Indeed, starting with any branch $x$ of birthday below $\alpha$, the first value again has birthday below $\alpha$ and so is an admissible input for the next map.
+For example,
+\[
+ x\in A_\gamma\quad\Longrightarrow\quad
+ \lambda(x),\ \kappa(\lambda(x)),\ \lambda(\kappa(\lambda(x)))
+ \in A_\gamma .
+\]
+The choice of height is independent of the branch and the number of compositions.
+For the trace of an individual class at these heights see \hyperref[erratum:atomic-closure]{Correction~127}.

@@ -1,0 +1,94 @@
+\subsection{Preimage birthdays for the selected scheme}
+\label{addendum:preimage-heights}
+
+\begin{revisionprop}[An omitted target]\label{prop:missed-zero}
+There is an entire genetic surjection $F$ with $VR(F)=BVR(F)=0$ whose restriction to $\sur(\epsilon_0)$ misses zero.
+All the chosen dependencies preserve every epsilon tree.
+In $\sur(\epsilon_1)$ the restriction is onto and the least birthday of a preimage of zero is $\epsilon_0$.
+\end{revisionprop}
+\begin{proof}
+Put $E=\epsilon_0$.
+We give the permutation $p$ in the remark following Lemma~\ref{inversevr} a second genetic presentation.
+This time we must obtain its values without naming $E$ as a coefficient.
+
+Let $P=\chi_{\mathbb N}$, with $0\in\mathbb N$, and $Z=\chi_{\{0\}}$.
+Use $D$ and the functions $g_b$ of Proposition~\ref{prop:witness-limit} only through $b=E$.
+Thus $G=g_E$ has value $E$ when $D=1$ and zero otherwise.
+Put $t=x-G(x)$ and form the term
+\[
+ F(x)=x+P(x)-G(x)Z(t)-D(x)P(t-1).
+\]
+
+If $D(x)=0$, then $x<E$ and both subtractions vanish.
+If $D(x)=1$, then $t=x-E$, even when $x<E$.
+The first subtraction removes $E$ exactly at $x=E$.
+The second removes one exactly at $x=E+n+1$ for $n\in\mathbb N$.
+Since $D(E+n)=1$ for every $n\in\mathbb N$, we obtain
+\[
+ F(n)=n+1,\qquad F(E)=0,\qquad F(E+n+1)=E+n.
+\]
+Every other surreal is fixed.
+Thus $F=p$.
+
+The characteristic functions $P$ and $Z$ use only natural number parameters.
+The construction of $D$ uses the unit step and ordinals below $E$.
+On $\sur(E)$ we have $D(x)=0$, since $x\le\iota(x)<\iota(x)+1<E$.
+Hence every $g_b$ with $b\le E$ vanishes there.
+Each later epsilon tree contains all their possible values, zero and the ordinals $b\le E$.
+By field closure all intermediate terms preserve every epsilon tree.
+This gives $VR(F)=BVR(F)=0$.
+
+Only the natural numbers on the chain of $p$ belong to $\sur(E)$.
+Thus $F[\sur(E)]=\sur(E)\setminus\{0\}$.
+Every later epsilon tree contains the whole chain, so $F$ maps each such tree onto itself.
+The unique preimage of zero is $E$, of birthday $E$.
+\end{proof}
+
+For the smaller tree every named input gives the negative literal $F(c_a)\ne c_0$.
+The larger tree realizes that atomic diagram on the old names and adds $F(c_E)=c_0$.
+Thus the elementary diagrams disagree on $\exists y\,(F(y)=c_0)$.
+The field diagram in the selected scheme does not decide this preimage test by itself.
+
+\begin{revisionprop}[Heights with preimages]\label{prop:onto-heights}
+For the fixed set of codes and designated surjections of Section~\ref{TGtheories}, assume total joint evaluation on the surreals, the stated validity of the universal clauses, and separation and replacement with these Class parameters.
+Then arbitrarily high epsilon trees with the induced interpretations satisfy $T_{\rm ax}(\mathcal G,S)$.
+\end{revisionprop}
+\begin{proof}
+Take all the actual operations, including the dependencies and named constants.
+For a finite tuple put $h(\bar x)=\max_i\iota(x_i)$, with empty maximum zero.
+For $g\in S$ and any surreal $y$ put
+\[
+ w_g(y)=\min\{h(\bar x):g(\bar x)=y\}.
+\]
+To see that this minimum exists, take any one preimage of height $b$.
+Search the set of tuples in $\sur(b+1)^{n_g}$.
+Its minimum among the solutions is globally minimal since any better tuple would already belong to that set.
+The ordinal is uniquely determined.
+This argument requires no simultaneous selection of preimages.
+
+For $t>0$ set
+\[
+ \begin{aligned}
+ C(t)=\sup\bigl(&\{\iota(f(\bar x))+1:
+          f\text{ an operation},\ h(\bar x)<t\}\\
+       {}\cup{}&\{w_g(y)+1:g\in S,\ \iota(y)<t\}\bigr).
+ \end{aligned}
+\]
+All inputs at this step range over sets, so replacement gives an ordinal.
+Start at $t_0>0$ above any prescribed bound.
+By recursion on the natural numbers let
+\[
+ t_{j+1}=\max\{t_j+1,\ C(t_j),\ \omega^{t_j}\},
+ \qquad \alpha=\sup_{j<\omega}t_j .
+\]
+The sequence is strictly increasing.
+Continuity gives $\omega^\alpha=\sup_j\omega^{t_j}\le \alpha$, and $\alpha\le\omega^\alpha$ gives equality.
+Thus $\sur(\alpha)$ is a real closed field by \cite[Proposition~4.7(2), p.~183]{vdDEhr00}, read with \cite[p.~295]{vdDEhr01Erratum}.
+
+Every finite tuple below $\alpha$ lies below some $t_j$.
+Its operation values have birthdays below $t_{j+1}$, and each target below $t_j$ has, for each designated $g$, a preimage tuple of height below $t_{j+1}$.
+Apply Lemma~\ref{veblenrankmodels}.
+\end{proof}
+
+This construction bounds the particular witness problems chosen in $S$.
+It does not give a bound in terms of the ranks of the operations alone, or reflection for arbitrary matrices as in Proposition~\ref{prop:witness-criterion}.

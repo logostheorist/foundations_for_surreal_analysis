@@ -1,0 +1,177 @@
+\subsection{Preliminary: Model Theory with Classes}\label{prelim:mtwithclasses}
+
+When we call a model universal we must specify both the models that it receives and the maps by which it receives them.
+For homogeneity we must also say which maps are to be extended.
+We first give Marker's conventions for sets.
+We then compare them with Ehrlich's conventions for sets and for proper Classes.
+
+\medskip
+\noindent\textbf{Set models.}
+Work in \cat{ZFC}.
+For a set structure $\model M$ with universe $M$, satisfaction is defined by recursion on formulas.
+A map $f:A\to N$, where $A\subseteq M$, is \emph{partial elementary} from $\model M$ to $\model N$ if for every formula and every finite tuple $\bar a$ from $A$,
+\[
+ \model M\models\phi(\bar a)
+ \quad\Longleftrightarrow\quad
+ \model N\models\phi(f\bar a).
+\]
+This includes sentences.
+An elementary embedding has domain $M$.
+We write $\model M\preccurlyeq\model N$ when the inclusion is elementary.
+Write $S_n^{\model M}(A)$ for the complete $n$-types over $A$ consistent with the theory of $\model M$ with the elements of $A$ named.
+Equivalently these are the types of $n$-tuples in elementary extensions of $\model M$, by compactness.
+
+\begin{defn}[Marker]
+Let $T$ be a complete theory with infinite models in a countable language $\lang$, let $\model M\models T$, and let $\kappa$ be an infinite cardinal.
+\begin{enumerate}
+\item $\model M$ is \textbf{$\kappa$-universal} if every $\model N\models T$ of size $<\kappa$ admits an elementary embedding into $\model M$.
+\item $\model M$ is \textbf{$\kappa$-homogeneous} if every partial elementary self-map $f:A\to M$ with $|A|<\kappa$ extends, for each $a\in M$, to a partial elementary map on $A\cup\{a\}$.
+\item $\model M$ is \textbf{$\kappa$-saturated} if for every $A\subseteq M$ of size $<\kappa$ and every positive finite $n$, each $p\in S_n^{\model M}(A)$ is realized in $\model M$.
+\end{enumerate}
+Without an index, homogeneous and saturated use $\kappa=|M|$, whereas universal uses $\kappa=|M|^+$.
+\end{defn}
+See \cite[Definitions~4.2.12, 4.3.1 and~4.3.16, pp.~133, 138, 143]{Mar01}.
+
+\begin{theorem}\label{homgunivequivsat}
+Under these hypotheses the following are equivalent.
+\begin{enumerate}
+\item $\model M$ is $\kappa$-saturated.
+\item $\model M$ is $\kappa$-homogeneous and $\kappa^+$-universal.
+\end{enumerate}
+For $\kappa\ge\aleph_1$ they are also equivalent to
+\begin{enumerate}
+\item[3.]
+$\model M$ is $\kappa$-homogeneous and $\kappa$-universal.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+We follow \cite[Propositions~4.3.2--3, Lemma~4.3.17 and Theorem~4.3.18, pp.~138, 143--144]{Mar01}.
+Assume (1).
+Given a partial elementary map $f:A\to M$ from $\model N\models T$ with $|A|<\kappa$ and $b\in N$, transport the type of $b$ to $f[A]$.
+Its formulas are
+\[
+ \phi(x,f\bar a)\qquad
+ (\bar a\text{ from }A,\ \model N\models\phi(b,\bar a)).
+\]
+Every finite conjunction has a witness in $\model M$ by elementarity of $f$ applied to its existential closure in $x$.
+Saturation gives a simultaneous witness, hence an extension at $b$.
+Taking $\model N=\model M$ proves homogeneity.
+For $|N|\le\kappa$ enumerate $N$ in order type $|N|$.
+The empty map is partial elementary by completeness of $T$.
+Extend at each step and take unions at limits.
+Every formula involves only finitely many parameters, and every extension step has fewer than $\kappa$ predecessors, even for singular $\kappa$.
+This gives (2), which implies (3).
+
+Conversely, take $p\in S_n^{\model M}(A)$ with $|A|<\kappa$.
+Realize it by $\bar b$ in an elementary extension.
+By downward L\"owenheim--Skolem take an elementary submodel $\model N$ of that extension containing $A$ and $\bar b$ with
+\[
+ |N|\le\max(\aleph_0,|A|)\le\kappa .
+\]
+The bound is strictly below $\kappa$ when $\kappa$ is uncountable.
+Thus (2), or in that case (3), gives an elementary embedding $j:\model N\to\model M$.
+Both structures agree over $A$, so $j(a)\mapsto a$ on $j[A]$ is partial elementary in $\model M$.
+Extend it one coordinate at a time over $j\bar b$ by homogeneity.
+The resulting image realizes $p$ over the original $A$.
+\end{proof}
+
+For $(\N,<)$ every partial elementary self-map fixes its domain, since each number is defined by its finite number of predecessors.
+Yet the singleton isomorphism $0\mapsto1$ cannot extend to an automorphism.
+Also (3) holds at $\aleph_0$ since the theory has no finite models.
+The requirements that $x$ have at least $n$ predecessors, one for each $n<\omega$, are finitely satisfiable and extend to an omitted complete type over the empty set.
+
+\medskip
+\noindent\textbf{Ehrlich's conventions for sets.}
+For a theory $T$, Ehrlich's $\kappa$-universality tests \emph{embeddings} of all models of $T$ of size $\le\kappa$.
+His $\kappa$-homogeneity extends to automorphisms the isomorphisms between substructures of size $<\kappa$ that themselves model $T$ \cite[p.~39]{Ehrlich1989}.
+His saturation test uses one variable.
+Realizing complete one-types suffices for finite tuples.
+Realize the type of the first $n-1$ coordinates, then substitute this tuple in the last coordinate's requirements.
+Each finite collection is consistent by the existential formula in the first $n-1$ coordinates.
+Only finitely many parameters have been added.
+
+If $T$ is model complete, embeddings between its models are elementary.
+Thus Ehrlich's $\kappa$-universality then agrees with Marker's $\kappa^+$-universality.
+Isomorphisms between submodels of $T$ inside $\model M$ are now partial elementary in $\model M$.
+For arbitrary substructures, quantifier elimination would suffice for this last step, since isomorphisms preserve quantifier-free formulas.
+
+When $\kappa=|M|$, Marker's homogeneity extends any partial elementary self-map of size $<\kappa$ to an automorphism.
+Enumerate $M$ in order type $\kappa$ and alternately extend the map and its inverse to include the next element in domain and range.
+At stage $\alpha<\kappa$ at most two elements per earlier stage have been added to the original domain.
+The union is an elementary bijection \cite[Proposition~4.2.13, pp.~133--134]{Mar01}.
+Thus for model-complete $T$ this yields Ehrlich's homogeneity at $|M|$.
+
+In fact, under the hypotheses of Theorem~\ref{homgunivequivsat}, if $T$ is also model complete and $|M|=\kappa>\aleph_0$, then
+\[
+ \model M\text{ is saturated}
+ \quad\Longleftrightarrow\quad
+ \model M\text{ is homogeneous universal in Ehrlich's sense}.
+\]
+For the reverse implication put $A$ from the proof above inside $\model B\preccurlyeq\model M$ of size $<\kappa$.
+Take $\model N$ there to contain $B$ and $\bar b$, still of size $<\kappa$.
+Embed $\model N$ into $\model M$ by $j$.
+Ehrlich's homogeneity extends $j(b)\mapsto b$ on $j[B]$ to an automorphism because both substructures model $T$.
+It carries $j\bar b$ to a realization of $p$.
+This use of a small submodel would fail at $\aleph_0$.
+
+\medskip
+\noindent\textbf{Proper Classes.}
+We now work in Ehrlich's \cat{NBG} with Global Choice and a set-sized language.
+Here $\ord$ denotes the size of a proper Class in his terminology.
+It lies beyond all set cardinals.
+Code the domain and the interpretations by a single Class of tagged tuples, with a separate tag for the domain and a tag for each relation or function graph.
+This permits a set of symbols even when their interpretations are proper Classes.
+
+We need only specified fragments of satisfaction \cite[pp.~39--41]{Ehrlich1989}.
+Write the structure $\mathfrak A$ on $A$ as the union of an increasing chain of set substructures $(\mathfrak A_\beta)_{\beta\in\ord}$, given by a single Class relation.
+One may close successive initial sets of a global enumeration under the finitary operations.
+Quantifier-free truth agrees at every stage containing the parameters.
+In particular, for quantifier-free $\psi$,
+\[
+ \mathfrak A\models\forall\bar x\,\exists\bar y\,\psi
+ \quad\Longleftrightarrow\quad
+ \forall\bar a\in A^{|\bar x|}\ \exists\beta\in\ord\
+ \bigl(\bar a\in A_\beta^{|\bar x|}\ \land\
+ \mathfrak A_\beta\models\exists\bar y\,\psi(\bar a,\bar y)\bigr).
+\]
+Indeed a tuple and its witnesses occur together at some stage, and a witness there persists.
+For a model-complete theory one can use existential equivalents modulo the theory, also after naming a set of parameters.
+This supplies the type test below.
+We assume no general truth predicate for arbitrary Class structures \cite[p.~174]{vdDEhr00}.
+
+For a $\forall\exists$ theory $T$, a Class model is \emph{absolutely homogeneous universal} if all set and Class models of $T$ embed in it and every isomorphism between its \emph{set submodels} of $T$ extends to an automorphism.
+For a model-complete theory, \emph{absolute saturation} requires realization of every consistent one-type over each set of parameters, with consistency taken in the theory of the named structure.
+A J\'onsson theory here is a $\forall\exists$ theory with an infinite model, joint embedding and amalgamation for set models.
+
+\begin{theorem}[Ehrlich]\label{ehrlichmain}
+In this setting, up to isomorphism,
+\begin{enumerate}
+\item every J\'onsson theory has a unique absolutely homogeneous universal model,
+\item every complete model-complete theory with an infinite model has a unique absolutely saturated model.
+\end{enumerate}
+\end{theorem}
+These are Theorems~1 and~2 of \cite[p.~41]{Ehrlich1989}.
+For the first assertion, Corollary~1 on p.~42 gives an equivalent test for a Class model of $T$.
+Every extension $\model B\subseteq\model C$ of set models of $T$, with $\model B$ already a substructure of the proposed model, must embed there fixing $B$ pointwise.
+
+For the second assertion, Ehrlich's Corollary~2 on p.~43 makes the connection with Theorem~\ref{homgunivequivsat} explicit.
+Absolute saturation is equivalent to elementary universality for all models of $T$ together with either of the following conditions.
+\begin{enumerate}
+\item Every isomorphism between set submodels of $T$ extends to an automorphism.
+\item For set-indexed tuples $\bar a,\bar b$ of the same type and any $c$, some $d$ makes $(\bar a,c)$ and $(\bar b,d)$ have the same type.
+\end{enumerate}
+In the second condition equality of types means agreement on all formulas in finitely many coordinates.
+Enumerating the domain of a partial elementary map and its image in corresponding order recovers exactly the one-point condition.
+Under the hypotheses of Theorem~\ref{ehrlichmain}(2) all embeddings between models of $T$ are elementary.
+Hence for this same $T$ the absolutely homogeneous universal model and the absolutely saturated model coincide up to isomorphism \cite[Corollary~2 and Section~2, p.~43]{Ehrlich1989}.
+
+For example, $\sur$ is absolutely saturated as a real closed ordered field and absolutely homogeneous universal for ordered fields \cite[pp.~43--44]{Ehrlich1989}.
+In the latter assertion the set subfields need not be real closed.
+An order-preserving embedding of an ordered field into a real closed field extends uniquely to its ordered real closure.
+Thus an isomorphism of two set ordered subfields extends first to their relative real closures and then to an automorphism by the real closed case.
+This explains the change of theory.
+With additional genetic symbols, extension must respect every new interpretation.
+For the two theories considered below see Theorem~\ref{thm:historical-universal}.
+Even for the natural inclusion of two invariant trees, elementary agreement requires the witness test of Proposition~\ref{prop:witness-criterion}.
+\pagebreak

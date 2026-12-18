@@ -1,0 +1,160 @@
+\subsubsection{\(\partial_{BM}\)}\label{BMderivative}
+% Restoration R12: accepted p.211, before Definition 79.
+While the following lies outside the intended scope of this dissertation, as the derivative defined is not an entire genetic function as we have defined it in Chapter 3.1, given Theorem \ref{restored:log-atomic-closure}, it is nonetheless included for the benefit of interested readers.
+In \cite{BM00} Berarducci and Mantova provide a construction of a derivative \(\partial_{BM}\) such that \((\sur,+,\cdot,\exp,\partial_{BM})\) is a Hardy type series derivation.
+More precisely, \(\sur\) can be equipped with a derivation so that \(\sur\) is a Liouville closed H-field such that \(\partial_{BM}\) is surjective and sends infinitesimals to themselves.\\
+We provide the definitions of surreal pre-derivations \(D_\mathbb{L}\) and surreal derivations \(D\) in such a way to make \((\sur,D)\) an H-field, a generalized notion of a Hardy field.
+Afterwards, we will provide the definition of the Berarducci-Mantova derivative, and then explore some immediate facts and properties of the derivative. %Finally, in an additional subsection, we provide an overview of some transcendence results, applications to the theory of transseries, and integration.
+\begin{defn}
+A \textbf{(surreal) pre-derivation} is a map \(D_\mathbb{L}:\mathbb{L}\to \R_{>0}\mathfrak{M}\) such that 
+\begin{enumerate}
+\item \(\log(D_{\mathbb{L}}(\lambda))-\log(D_\mathbb{L}(\mu))\prec \max \{\lambda,\mu\}\).
+\item \(D_\mathbb{L}(\exp(\lambda))=\exp(\lambda)D_\mathbb{L}(\lambda)\) for all \(\lambda,\mu\in \mathbb{L}\).
+\end{enumerate}
+A \textbf{surreal derivation} is a function \(D:\sur\to \sur\) with the following properties:
+\begin{enumerate}
+\item (Leibniz rule): \(D(xy)=xD(y)+yD(x)\)
+\item (Strong Additivity): \(D(\sum\limits_{i\in I}x_i)=\sum\limits_{i\in I}D(x_{i})\) for all summable sequences \(\langle x_i\mid i\in I\rangle\)
+\item (Compatibility): \(D(\exp(x))=\exp(x)D(x)\)
+\item (Real constant field): \(\ker(D)=\R\)
+\item (H-field): if \(x>\N\), then \(D(x)>0\)
+\end{enumerate}
+\end{defn}
+The following facts are true for all surreal derivations \(D\):
+\begin{fact}
+\begin{enumerate}
+\item if \(1\not\asymp x\succ y\), then \(D(x)\succ D(y)\);
+\item if \(1\not\asymp x\sim y\), then \(D(x)\sim D(y)\);
+\item if \(1\not\asymp x \asymp y\), then \(D(x)\asymp D(y)\)
+\item For \(x,y\in \sur\), if \(x,y,x-y\) are all positive infinite, then
+\[\log(D(x))-\log(D(y))\prec x-y\preceq \max\{x,y\}\]
+\end{enumerate}
+\end{fact}
+Berarducci-Mantova define their derivation \(\partial_{BM}\) first by defining one on \(\mathbb{L}\to \sur_{>0}\), and then extending the definition to all of \(\sur\) by means of path-derivatives.
+\begin{defn}
+For \(\lambda\in \mathbb{L}\), with \(\alpha\) ranging over the ordinals, let
+\[\partial_\mathbb{L}:=\exp\left(-\sum\limits_{\lambda \kpreceq
+\kappa(-\alpha)}\sum\limits_{i=1}^\infty \log^{(i)}(\kappa(-\alpha))+\sum\limits_{i=1}^\infty\log^{(i)}(\lambda)\right)\]
+Since \(\langle\log^{(i)}\lambda\rangle\) is a strictly decreasing sequence of monomials, it is summable.
+Similarly, \(\langle \kappa(-\alpha) \rangle\) is decreasing, so \(\langle \log^{(i)}(\kappa(-\alpha)) \rangle\) will also be summable.
+Furthermore, if \(\lambda=\kappa(-\alpha)\) for some ordinal \(\alpha\), then the terms \(\log^{(i)} (\lambda)\) cancel out, and we find that
+\[\partial_\mathbb{L}(\lambda)=\exp\left(-\sum\limits_{\beta<\alpha}\sum\limits_{i=1}^\infty
+\log^{(i)}(\kappa(-\beta))\right)\] with \(\partial_\mathbb{L}(\omega)=\partial_\mathbb{L}(\kappa(0))=1\).
+\end{defn}
+We now define paths and path derivatives, before we define \(\partial_{BM}\) with respect to the pre-derivative \(\partial_\mathbb{L}\).
+\begin{defn}
+A \textbf{path} is a sequence \(P:\N\to \R^\times\mathfrak{M}\) such that for every \(n\in \N\), \(P(n+1)\) is a term of \(\ell(P(n))\).
+\(\mathcal{P}(x)\) is the set of paths such that \(P(0)\) is a term of \(x\).
+Given a path \(P\), the \textbf{path derivative} \(\partial(P)\in \R\mathfrak{M}\) is defined as follows:
+\begin{enumerate}
+\item if for some \(n\in \N\) such that \(P(n)\in \mathbb{L}\), set \(\partial(P)=\prod\limits_{i<n} P(i)\cdot \partial_L(P(n))\);
+\item if for all \(n\in \N\), \(P(n)\notin \mathbb{L}\), set \(\partial(P)=0\).
+\end{enumerate}
+We define the \textbf{Berarducci-Mantova} derivative \(\partial:\sur\to\sur\) by
+\[\partial(x):=\sum\limits_{P\in \mathcal{P}(x)}\partial(P)\]
+Given \(x\in \sur\backslash \R\), the \textbf{dominant path} of \(x\) is the path \(Q\in \mathcal{P}(x)\) such that \(Q(0)\) is the term of maximum non-zero \(\ell\) value of \(x\) and \(Q(i+1)\) is the leading term of \(\ell(Q(i))\) for all \(i\in \N\).
+\end{defn}
+We now state many facts about the pre-derivative, paths, and the Berarducci-Mantova derivative:
+\begin{fact}
+\begin{enumerate}
+\item For all \(\lambda,\mu\in\mathbb{L}\), \(\log(\partial_\mathbb{L}(\lambda))-\log(\partial_\mathbb{L}(\mu))\prec \max\{\lambda,\mu\}\)
+\item For all \(\lambda\in \mathbb{L}\), \(\partial_\mathbb{L}(\exp(\lambda))=\exp(\lambda)\partial_\mathbb{L}(\lambda)\)
+\item If \(P\) is a path, then \(1\prec P(i+1)\preceq \log(|P(i)|)\prec P(i)\) for all \(i>0\).
+\item If \(t\preceq u\) are both monomial terms, and \(v\) is a term of \(\ell(t)\) but not \(\ell(u)\), then \(v^n\prec \frac{u}{t}\) for all \(n\in \N\).
+\item If \(P,Q\) are two paths such that \(\partial(P),\partial(Q)\ne 0\), then if \(P(0)\preceq Q(0)\) and \(P(1)^n\prec \cfrac{Q(0)}{P(0)}\) for all \(n\in \N\), then \(\partial(P)\prec \partial(Q)\).
+\item Extending item~(5), let \(P,Q\) be two paths with nonzero path derivatives. If there exists an \(n\) such that for all \(m\le n\), \(P(m)\preceq Q(m)\), and \(P(n+1)^k\prec \cfrac{Q(n)}{P(n)}\) for all \(k\in \N\), then \(\partial(P)\prec \partial(Q)\).
+\item If P,Q are two paths with non-zero path derivative and there exists an \(n\in \N\) such that for all \(m\le n\), \(P(m)\preceq Q(m)\) and \(P(n+1)\) is not a term of \(\ell(Q(n))\), then \(\partial (P)\prec \partial(Q)\).
+\item Given \(P\in \mathcal{P}(x)\), \(NR(P(0))\le NR(x)\), and if \(NR(P(0))=NR(x)\), then the minimum \(\mathfrak{m}\) of \(S(x)\) is such that \(P(0)=r\mathfrak{m}\) for some \(r\in \R^\times\).
+\item Similarly, for all \(n\in \N\), \(NR(P(n+1))\le NR(P(n))\) and if equality holds, then there is a minimum \(\mathfrak{m}\) in \(S(\ell(P(n)))\) such that \(P(n+1)=r\mathfrak{m}\) for some \(r\in \R^\times\).
+\item For all \(x\in \sur\), there is at most one path \(P\in \mathcal{P}(x)\) such that \(NR(P(n))=NR(x)\) for all \(n\in \N\).
+\item If \(x\in \sur\backslash \R\) with dominant path \(Q\), then \(\partial(Q)\ne 0\) and \(\partial(Q)\) is the leading term of \(\partial(x)\).
+\item \(\ker\partial=\R\).
+\item If \(x>\N\), then \(\partial(x)>0\)
+\item \(\partial\) is strongly linear, and therefore strongly additive.
+\item For all \(\gamma\in \mathbb{J}\), \(\partial\)(\(\exp\)(\(\gamma\)))=\(\exp\)(\(\gamma\))\(\partial\)(\(\gamma\)).
+\item For all \(x,y\in \sur\), \(\partial(xy)=x\partial(y)+y\partial(x)\).
+\item For all \(x\in \sur\), \(\partial(\exp(x))=\exp(x)\partial(x)\).
+\end{enumerate}
+\end{fact}
+Using the facts above, we summarize the proof of summability from \cite[Proposition~6.20, pp.~34--35]{BM00}.
+\begin{theorem}
+For all \(x\in \sur\), the family \(\langle\partial(P)\mid P\in \mathcal{P}(x) \rangle\) is summable.
+\end{theorem}
+\begin{proof}
+Zero contributions have empty support and do not affect summability.
+Every nonzero contribution is a single term.
+It therefore suffices to exclude a sequence of pairwise distinct paths \(P_j\in\mathcal P(x)\) with
+\[
+ \partial(P_j)\ne0,\qquad \partial(P_j)\preceq\partial(P_{j+1})\quad(j\in\N).
+\]
+Indeed, failure of reverse well-ordering gives a strictly increasing sequence of support monomials, while infinite multiplicity gives a constant sequence of monomials on distinct paths.
+
+Suppose such a sequence exists. Let \(\alpha=NR(x)\) and let \(m\) be the first coordinate at which the paths do not all agree.
+We argue by induction on \((\alpha,m)\) in lexicographic order.
+Choose the term \(t=r\exp(\gamma)\) of maximum \(\ell\)-value among the \(P_j(0)\), using reverse well-ordering of the support of \(x\).
+The nested rank inequalities give \(NR(\gamma)=NR(\ell(t))\le NR(t)\le\alpha\).
+If \(NR(\gamma)=\alpha\), Fact~9(8) places \(t\) at the minimum of the support of \(x\).
+Thus every \(P_j(0)=t\) and \(m>0\). Keep the entire sequence in this case.
+If \(NR(\gamma)<\alpha\), start with an occurrence of \(t\) and repeatedly choose a term of maximum \(\ell\)-value in the remaining tail of the sequence.
+After reindexing, in either case
+\[
+ t=P_0(0)\succeq P_1(0)\succeq P_2(0)\succeq\cdots.
+\]
+If \(P_j(1)\) were not a term of \(\gamma=\ell(P_0(0))\), Fact~9(7) at \(n=0\) would give \(\partial(P_j)\prec\partial(P_0)\), a contradiction.
+Thus \(Q_j(n)=P_j(n+1)\) defines a path in \(\mathcal P(\gamma)\) for every \(j\).
+By the path derivative formula, \(\partial(P_j)=P_j(0)\partial(Q_j)\), using Fact~9(2) if the initial term is log-atomic.
+In particular \(\partial(Q_j)\ne0\), and division by the nonincreasing initial magnitudes in the domination order gives \(\partial(Q_j)\preceq\partial(Q_{j+1})\).
+
+The shifted paths are pairwise distinct. Indeed, if \(Q_j=Q_k\) with \(j<k\), then \(P_j(0)\ne P_k(0)\).
+Distinct terms of \(x\) have distinct monomials, so \(P_j(0)\succ P_k(0)\).
+Multiplying by the common nonzero shifted derivative gives \(\partial(P_j)\succ\partial(P_k)\), a contradiction.
+Let \(m'\) be the first coordinate at which the shifted paths do not all agree.
+Either \(NR(\gamma)<\alpha\), or \(NR(\gamma)=\alpha\) and \(m'=m-1\).
+In both cases the shifted sequence contradicts the induction hypothesis. This proves summability.
+\end{proof}
+
+\begin{theorem}
+\(\partial_{BM}\) extends \(\partial_\mathbb{L}\).
+\end{theorem}
+\begin{proof}
+By Fact~9(12)--(17), \(\partial_{BM}\) is a surreal derivation.
+Let \(\lambda\in\mathbb L\). Each iterated logarithm of \(\lambda\), including \(\lambda\) itself, is a monomial.
+Thus the only initial term is \(\lambda\), and at each step the logarithmic value is the next iterated logarithm, with just one term.
+Hence \(\mathcal P(\lambda)=\{P\}\), where \(P(n)=\log^{(n)}(\lambda)\) \cite[Remark~6.12]{BM00}.
+Since \(P(0)\in\mathbb L\), the empty product in the path derivative gives
+\[
+ \partial_{BM}(\lambda)=\partial(P)
+ =\left(\prod_{i<0}P(i)\right)\partial_{\mathbb L}(\lambda)
+ =\partial_{\mathbb L}(\lambda).
+\]
+\end{proof}
+\begin{rem}
+Following Berarducci and Mantova \cite[Remark~6.31 and Definition~8.1]{BM00}, let
+\(K=\R\langle\langle\mathbb L\rangle\rangle\) be the smallest subfield of \(\sur\) containing \(\R\cup\mathbb L\) and closed under exponentiation, logarithms of positive elements and sums of summable families.
+The logarithmic sums defining \(\partial_{\mathbb L}\) belong to \(K\), since their arguments \(\lambda\) and \(\kappa(-\alpha)\) are log-atomic.
+Exponentiation and Theorem~62 therefore give \(\partial_{BM}(\mathbb L)\subseteq K\).
+
+Write \(D=\partial_{BM}\) and put \(F=\{x\in K:D(x)\in K\}\).
+The field derivation laws make \(F\) a subfield, and it contains \(\R\cup\mathbb L\).
+The identities \(D(\exp x)=\exp(x)D(x)\) and \(D(\log y)=D(y)/y\) for \(y>0\) give closure under exponentiation and logarithms.
+For a summable family in \(F\), strong additivity makes the family of derivatives summable with sum equal to the derivative of the original sum.
+Both sums lie in \(K\), so the original sum lies in \(F\).
+Minimality now gives \(F=K\).
+Thus \(D\) restricts to a derivation on \(K\) with constants \(\R\).
+Elements greater than every real have positive derivative by Fact~9(13), and every finite element of \(K\) differs from its real constant term by an infinitesimal in \(K\).
+Hence \(K\) with this restriction is an H-field.
+\end{rem}
+\begin{corollary}
+Let \(d:\mathbb{L}\to \sur_{>0}\) be a map such that:
+\begin{enumerate}
+\item for all \(\lambda,\mu\in \mathbb{L}\), \(\log(d(\lambda))-\log(d(\mu))\prec \max\{\lambda,\mu\}\);
+\item for all \(\lambda\in\mathbb{L}\), \(\,d(\exp(\lambda))=\exp(\lambda)d(\lambda)\);
+\item \(d(\mathbb{L})\subset \R^\times\mathfrak{M}\).
+\end{enumerate}
+
+Then \(d\) extends to a surreal derivation \(D\) on \(\sur\) \cite[Theorem~6.32]{BM00}.
+\end{corollary}
+\begin{rem}
+It is a worthwhile exercise to check that the following are entire genetic functions: $+; -; \times; \omega; \e; \varphi_\alpha; \exp$. % and $\partial_{BM}$. 
+Furthermore, one can define the Krull valuation $\ell$ as a genetic function on all non-zero surreal numbers.
+\end{rem}

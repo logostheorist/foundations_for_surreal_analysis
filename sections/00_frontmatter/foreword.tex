@@ -1,0 +1,217 @@
+\section*{Foreword}
+\addcontentsline{toc}{section}{Foreword}
+I returned to my dissertation after more than a half decade after its 'completion'.
+The circumstances under which it was composed and it was reviewed are unusual enough to warrant some discussion.
+At UIC, my original advisor was  David E. Marker, and the germ of this project began as an independent study with him, where I would study the surreal numbers in parallel to ongoing work concerning transseries.
+David Marker was a wonderful advisor, and I am grateful for his guidance and support, but for bureaucratic reasons, he had retired in the middle of my studies, and his former student, James Freitag, became my official advisor.
+I am most especially grateful to James Freitag for his support and guidance, continuing as he did with Dave's laissez-faire approach.
+
+However, that laissez-faire approach also let this project grow beyond the scope of what ordinarily constitutes a doctoral dissertation. I recall below the various threads and research questions that drove my work.
+It is the \emph{sprawl} of the project that led to the difficulty faced by my committee in reviewing the materials.
+After spending several months during the COVID lockdown trying to tie up thematic loose ends of the dissertation, given the size and scope of the project, I determined to limit the major body of the work to the material concerning the foundations of analysis for surreal valued genetic functions.
+The main thrust of this theme is that one can remain agnostic regarding the set theory needed to study the analysis of genetic functions given that they are always properly bounded in complexity such that one can suitably cut off the binary tree of the surreal numbers with the simplicity partial order at an ordinal determined by that genetic functions \emph{Veblen Rank}.
+In the paper, I defined Veblen rank, and will discuss this in greater detail below.
+The dissertation was submitted for review at the end of 2020, and over more than a year of reviews came and went with the occasional comment or request from my committee.
+Three talks were prepared to cover the various background details in the dissertation, and the materials were successfully defended in October 2021.
+
+Despite my successful dissertation defense, I knew I was not done with this project.
+In one respect, it was because I had always intended to formally verify this work, as I had also intended for my Masters work at the University of Waterloo.
+Indeed, my motivation to seek out a research problem involving the surreal numbers grew out of my Masters work, which was concerned with producing a formal verification of the proof of the Weil Conjectures with the homotopy type theory fork of the Coq proof assistant.
+What do the Weil conjectures, which are a set of four conjectures concerning the zeta function of a smooth projective variety over a finite field (proven by Pierre Deligne in 1974) have to do with the surreal numbers?
+Well, in both the Homotopy Type Theory book and the fork for Coq, the surreal numbers are initially investigated and given some formal treatment as a natural inductive type, and my Masters work concerned the then in vogue exploration of HoTT and univalent foundations, locking onto the Weil conjectures as a suitably fertile problem to organize the development of a HoTT-fork modules to replace base Coq's MathComp (a library of mathematical theorems).
+This project itself was too ambitious for a Masters Thesis, given that more than half the paper was spent elaborating on how replacing setoids with higher inductive types would allow for one to reasonably produce a valid proof object witnessing the Weil conjectures, and there is a gargantuan amount of background material one needs to have available in a proof assistant, particularly one that was actively being built, that were simply lacking.
+In comparison, the surreal numbers, built via recursion, were comparably less of a lift than the Weil conjectures, as they were already in the library.
+
+My initial exposure to the surreal numbers in this context prepared me to enjoy Knuth's book \emph{Surreal Numbers}, after which I then read Conway's book \emph{On Numbers and Games}, establishing my serious first contact with combinatorial game theory.
+While I decided to pursue a PhD at UIC because of my interest in model theory, and desire to study real algebraic geometry with model theoretic tools under David Marker, the surreal numbers and game theory more broadly, remained more than a mere recreational interest.
+So it was fortuitous that I was able to properly combine the two interests in my dissertation, even though I was unable at the time to also properly formalize the majority of this material.
+Even after completing my dissertation, I would periodically return to its contents to work on expand results.
+
+In some cases, during the return, I would find mistakes, typos or other issues in the original proofs, errors introduced by myself in exposition, or otherwise from authors whose corrigenda and errata I had not read in my initial research.
+I began compiling these corrections and clarifications that I would need to make.
+Many of them surround Rubinstein-Salzedo and Swaminathan's work on the surreal numbers and analysis, as I had not seen their later updates when I read their initial manuscript in 2017.
+However, a majority of issues were downstream from transcription errors.
+It was to my dismay that I found out in 2022 that I would be unable to submit an updated, or corrected version of my dissertation to UIC; that after acceptance, it was final.
+So I determined then instead to ensure that any future updates to be released on arXiV or be made available to the public would constitute a formally verified version, free of typos, and consonant with the work of the many mathematicians whose work I attempted to integrate into my own.
+The enormity of this task and my own professional life left these revisions as an idle hobby for several years, much as I might have described my initial interest in formal verification after my Masters degree.
+
+And yet, what a difference more than a decade makes!
+In the time from my first exposure to the surreal numbers, to present day, Lean and its MathLib has grown considerably, surpassing what I found available in Coq.
+Additionally, transformer based large language models have grown in capabilities such that when I returned to revising this manuscript, I was able to use both Anthropic and OpenAI models to comb through more than 270 pages of text to identify \emph{brainos} of types 0,1, and 2.
+
+It was Tobias Fritz at Waterloo who introduced me to the idea of the braino, with a (0)-braino being an ordinary typo that does not fundamentally alter the meaning or correctness of an argument or exposition, and which can be readily resolved by surrounding context.
+Higher order brainos then can be understood as follows: a (1)-braino amounts to a misstatement of a fact or definition, or a misattribution of a result, which can be readily repaired (often by adding what may have been omitted or omitting what may have been mistakenly added) -- a conceptual typo, if you will.
+A (2)-braino is a more serious error, which may be a misstatement of a theorem, lemma, or proposition; a misattribution of a result; or a defective proof, argument, or construction, including those whose conclusions may remain true, but whose applicability may be irrelevant or at cross purposes with the larger context of an argument.
+
+Over the year in which I had been working on this revision, I have seen the capabilities of these models improve. Initial combing through the dissertation, these models were overly eager to find mistakes beyond mere typos, classifying arguments as wrong or damaged, when upon inspection it was clear that they were themselves confused by differences between sets and Classes, and that the scope of the dissertation when fed into the context window would hamper the ability to fix at scale.
+This lead to the development of an interesting regime for repairing the text: the evolution of a dialectic model where the brainos were to be treated as tickets.
+In each ticket, I would grill the models about the mistake, having in many cases to defend my own work, or direct the models to properly understand what they were ignoring or omitting.
+
+The second use of models was to expedite the formal verification of the text
+The Lean4 MathLib has grown considerably since I first began formalizing results in this dissertation into Coq during my PhD.
+Not only have capabilities of these models have improved where the impression of mathematical understanding via text conversation is concerned, they evidently have improved with respect to faithfully converting the mathematical statements made in LaTeX into Lean4 code.
+In particular, I am most impressed with ChatGPT Astra 6.3, which has been able to convert the lion's share of the revised dissertation into Lean4 code.
+This code will be made available on my \href{https://github.com/logostheorist/foundations_for_surreal_analysis}{GitHub}, and I will continue to work on it to ensure that it is complete and correct.
+
+The most fundamental and destabilizing issue that was found was a counterexample to several results involving the Veblen rank introduced in the original paper.
+The Veblen rank was defined as a measure of the complexity of a genetic function, and it was used to determine the height at which a given genetic function would preserve the surreal tree.
+The definition of Veblen rank remains, but it appears inadequate for the full task, and several key theorems needed substantial repair, which was largely handled by the introduction of the Berenbeim-Veblen rank, and a ratcheting Lemma to handle the pathological corner cases found by an Anthropic model.
+The Berenbeim-Veblen rank similarly describes the complexity of a genetic function in terms of the least ordinal determining which ordinals in the Veblen hierarchy suffice to truncate the surreal tree and close a function.
+Whereas the original Veblen rank looked at the fixed epsilon height trees, the Berenbeim-Veblen rank looks at the preservation of fixed Veblen ordinal function heights.
+
+However, my experience has also made me deeply skeptical of autoformalization efforts that remove intimate human-in-the-loop efforts.
+During this revision I repeatedly had to push back when an AI agent lost sight of the point of an argument.
+As an example in the text, consider the estimate for the size of the support in Fact~\ref{iotafacts}(7).
+An OpenAI agent tried $1=\omega^0\cdot 1$ and found that the printed estimate gave $1\leq 0$.
+It proposed devoting a separate correction to the exception and inserting a maximum with $1$ into the formula.
+
+I asked the agent to return to the meaning of a formal sum in an ordered real vector space.
+The real numbers are our scalars.
+The constant term occupies at most one place in the support, however large its coefficient.
+What needs proof is how many distinct exponents of bounded length can occur in strictly decreasing order.
+The infinite cardinal bound we use already takes care of every finite support.
+
+Lean could check both the counterexample and the estimate we needed.
+It fell to me to insist that the agent explain what the estimate was for.
+That question matters throughout this work, and agents without consistent intervention were liable to move beyond the immediate autoformalization task.
+
+In all, there have been over two hundred corrections made to the original dissertation, with a full corrigendum and erratum included in the Appendix of this document.
+Throughout this revised version, the amendments have been minor and LLM suggested, but the text and voice remains my own.
+I am grateful in part for the many mathematicians whose work I have cited and been inspired by, and I am grateful that we happen to be living at a time where I can repair something dear to me that I knew needed the attention.
+I am also grateful that I may share the scope and fruits of these collective efforts with the reader, whose attention I now direct to an overview of the motivating questions and material covered in my dissertation, and corrected in this revision.
+
+\begin{center}
+  {\large\bfseries From genetic functions to elementary truncations\par}
+\end{center}
+
+\noindent
+As mentioned above, the dissertation grew out of a study pairing the surreal numbers with transseries; it also grew out of a question about how much we could know about the Class of surreal numbers when studying a subset of them.
+When we truncate the surreal tree, which first-order truths about the numbers that remain are preserved?
+For an ordinal $\alpha$, write $\sur(\alpha)=\{x\in\sur:\iota(x)<\alpha\}$, where $\iota(x)$ is the birthday of $x$.
+Our inspiration is the theorem of van den Dries and Ehrlich that, at every epsilon number $\alpha$, the \emph{whole} tree $\sur(\alpha)$, with the induced restricted analytic functions and exponentiation, is an elementary substructure of the corresponding surreal expansion \cite[Corollary~5.5, p.~187]{vdDEhr00}.
+Their erratum leaves this conclusion intact \cite[p.~295]{vdDEhr01Erratum}.
+We ask which heights play a similar role when we expand the ordered field by a given family of genetic functions.
+
+\medskip
+\noindent\textbf{Which trees are closed under the operations?}
+The search for a bound on the birthday of a product led us to study how arithmetic propagates complexity.
+Correction~76 separates the proved surd inequality from the open full birthday estimate.
+Revision~26 distinguishes two uses of the Veblen hierarchy.
+Veblen rank measures output growth on a fixed epsilon-height input tree.
+Berenbeim--Veblen rank measures preservation.
+For example, if a family of unary functions has a common bound $m$ on this second rank, every member $g$ satisfies
+\[
+ g\bigl(\sur(\alpha)\bigr)\subseteq\sur(\alpha)
+ \qquad\text{for every }\alpha=\varphi_{m+1}(\gamma),\quad \gamma\in\ord.
+\]
+Corrections~78--82 clarify how the arguments of a recursive call, the earlier functions it uses and the choice of presentation enter the bounds.
+
+\medskip
+\noindent\textbf{Which trees contain the witnesses?}
+Consider two set-sized trees $A=\sur(\alpha)\subseteq B=\sur(\beta)$ closed under the named operations, with the same interpretations on shared inputs.
+Their inclusion preserves term values and hence quantifier-free truth in the expanded ordered-field language.
+Suppose now that $B\models\exists y\,\psi(\bar a,y)$ for parameters $\bar a$ from $A$.
+How early can a witness appear?
+Put
+\[
+ W^B_\psi(\bar a)=
+ \min\{\iota(y):y\in B,\ B\models\psi(\bar a,y)\}.
+\]
+The inequality $W^B_\psi(\bar a)<\alpha$ says exactly that some witness in $B$ belongs to $A$.
+By the Tarski--Vaught criterion, these inequalities for all formulas and all such parameters are equivalent to $A\preccurlyeq B$.
+
+For a $\forall\exists$ sentence with a quantifier-free matrix, it suffices for downward transfer to find a tuple of witnesses in $A$ for each tuple of parameters from $A$ whenever $B$ satisfies the sentence.
+Can the complexity of the functions and the formula give a uniform bound on the birthdays of such witnesses?
+This question connects the study of ranks to our broader aims of identifying elementary embeddings between truncations and understanding which genetic theories are model complete or have homogeneous models.
+These problems remain open in the generality envisaged here.
+
+
+\begin{center}
+  {\large\bfseries Witnesses and closure on a family of trees\par}
+\end{center}
+
+Which classes have a representative in the tree?
+If we apply the chosen operations to any branches in the tree, can we continue to calculate at that same height?
+
+\medskip
+\noindent\textbf{The first witness.}
+Write $A_\alpha=\sur(\alpha)$.
+The trace of a class $C$ on the tree is $C\cap A_\alpha$.
+If $C$ has a simplest member $c$ in the tree order, then $c$ is an initial segment of every member.
+Hence
+\[
+ C\cap A_\alpha\ne\varnothing
+ \quad\Longleftrightarrow\quad c\in A_\alpha
+ \quad\Longleftrightarrow\quad \iota(c)<\alpha .
+\]
+The first height is $\iota(c)+1$.
+For a general inhabited fiber several witnesses may attain the least birthday.
+If $\bar a$ has maximum birthday $h$ (zero for the empty tuple), the first positive height containing the parameters and a witness is $\max\{h,W^B_\psi(\bar a)\}+1$.
+We still evaluate $\psi$ in $B$.
+
+\medskip
+\noindent\textbf{Closure under finite composition.}
+The role of the ranks is to identify families of heights $\alpha$ at which every named operation preserves the whole tree.
+For each such $\alpha$ require
+\[
+       g[A_\alpha^{n_g}]\subseteq A_\alpha\qquad(g\in\mathcal G),
+\]
+including constants of arity zero.
+Every intermediate value then belongs to $A_\alpha$ and may be used as an input to the next operation.
+Induction on terms gives the same guarantee for all finite compositions, with no increase in height.
+For unary operations a common $BVR$ bound $m$ gives every $\alpha=\varphi_{m+1}(\gamma)$.
+The least such height is a separate question.
+To transfer $\forall\exists$ sentences we also need the appropriate witnesses.
+
+\medskip
+\noindent\textbf{How much of the class is present?}
+The simplest member of our class is $\kappa(0)=\omega$ \cite[Remark~5.22, p.~29]{BM00}.
+Its first height is $\omega+1$.
+That tree contains $\omega$ and $1$ but misses their sum.
+For the field operations, exponential and positive logarithm, the first height is $\epsilon_0$ by \hyperref[erratum:epsilon-ordinal-truncations]{Clarification~1}.
+Here we extend reciprocal and logarithm by zero off their domains for the closure test.
+
+The number $\omega+\omega^{-\epsilon_0}$ lies between $\omega$ and $\omega+1$, hence in the same exp-log class.
+Yet it lies outside $A_{\epsilon_0}$.
+Otherwise subtraction would put $\omega^{-\epsilon_0}$ in the tree, although its birthday is at least $\epsilon_0$ \cite[Lemma~4.1, p.~181]{vdDEhr00}.
+Adding $\kappa$ requires $\kappa(1)=\epsilon_0$.
+For both $\kappa$ and $\lambda$, Theorem~\ref{restored:log-atomic-closure} gives closure at every $\varphi_2(\gamma)$.
+
+\begin{center}
+  {\large\bfseries Four cautions from surreal analysis\par}
+\end{center}
+
+What can the ranks tell us about limits?
+Consider the entire genetic function $f(x)=\omega^{x^2}$.
+At zero its value is $1$.
+For every $x\ne0$, however small, $f(x)$ exceeds every natural number.
+As $x$ approaches zero, these values eventually fall below each positive infinite number.
+They approach the gap $\infty$ above the finite numbers.
+
+\medskip
+\noindent\textbf{Bounded monotone behavior can lead to a gap.}
+As $x$ decreases to zero in $(0,1)$, the values decrease and lie between $1$ and $\omega$.
+They have no surreal infimum.
+From the other side, the natural numbers are bounded above by $\omega$ and have no surreal supremum.
+The same gap appears in both problems.
+
+\medskip
+\noindent\textbf{Approach to a gap need not be Cauchy.}
+Every punctured neighborhood of zero contains positive $x$ and $x/2$ for which $f(x)-f(x/2)$ is infinite.
+Order comparisons on either side of a gap need not yield a narrow bracket around it.
+
+\medskip
+\noindent\textbf{An everywhere defined formula can be discontinuous.}
+The open ray below $\infty$ has inverse image $\{0\}$.
+On $[0,1]$ the function skips $2$ between its endpoint values.
+The intermediate value theorem requires continuity in the topology specified in Section~\ref{prelim:fundamentalsofsa}.
+
+\medskip
+\noindent\textbf{Rank zero allows all three phenomena.}
+Squaring and the omega map preserve every epsilon tree, so $VR(f)=BVR(f)=0$.
+The ranks control where the values lie.
+Even the simplest question about an intermediate value asks for a witness.
+In this example no such witness for $f(x)=2$ exists in the entire surreal order.
+
+
+\clearpage

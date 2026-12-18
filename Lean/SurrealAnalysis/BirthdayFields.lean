@@ -1,0 +1,19 @@
+-- Cardinal bounds and real closed fields
+-- Separate closure under field operations, real closedness of a tree and its elementary inclusion in a larger structure.
+
+import SurrealAnalysis.BirthdayFields.P2SignPrincipal
+import SurrealAnalysis.BirthdayFields.P2SignInverse
+import SurrealAnalysis.BirthdayFields.P2SignSubfields
+import SurrealAnalysis.BirthdayFields.P2CuestaRootSize
+import SurrealAnalysis.BirthdayFields.P2CuestaCardinalFields
+import SurrealAnalysis.BirthdayFields.P2CuestaSupportOrder
+import SurrealAnalysis.BirthdayFields.P2CuestaGeometric
+import SurrealAnalysis.BirthdayFields.P2CuestaLeaders
+import SurrealAnalysis.BirthdayFields.P2CuestaWeights
+import SurrealAnalysis.BirthdayFields.P2CuestaTail
+import SurrealAnalysis.BirthdayFields.P2CuestaNormalize
+import SurrealAnalysis.BirthdayFields.P2CuestaEnvelope
+import SurrealAnalysis.BirthdayFields.P2CuestaTailSupport
+import SurrealAnalysis.BirthdayFields.P2CuestaEpsilonFields
+import SurrealAnalysis.BirthdayFields.P2OrdinalCutoffs
+import SurrealAnalysis.BirthdayFields.P2StrictField

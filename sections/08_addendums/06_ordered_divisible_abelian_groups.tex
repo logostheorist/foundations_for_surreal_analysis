@@ -1,0 +1,62 @@
+\subsubsection{Ordered Divisible Abelian Groups}
+First, let $\lang=\langle +,-,<,0\rangle.$
+We give genetic definitions to $+$ and $-$ as follows:
+\[a+b:=\game{a^L+b,a+b^L}{a^R+b,a+b^R}\]
+\[-a:=\game{-(a^R)}{-(a^L)}\]
+Proofs of the uniformity property for addition can be found in \cite{Gonshor}, whence $+$ is a genetic function.
+Proof that the additive inverse map has the uniformity property follows by a routine induction argument - in this case, we note that we can establish the uniformity property directly by taking any cofinal set $F$ with respect to $L_a$ and coinitial set $G$ with respect to $R_a$ and by induction showing that $-G$ becomes cofinal with $(-a)^L$ and $-F$ becomes coinitial with $(-a)^R$.
+Finally, the interpretation of $0$ in $\sur$ is immediate.\\
+Secondly, as established by Theorems 7-9 of \cite{Ehr01}, every ordered vector space over an Archimedean ordered field is isomorphic to an initial subtree of $\sur$, and consequently, every ordered divisible abelian group is isomorphic to an initial subtree of the surreal numbers.\\
+
+\paragraph{Witnesses in an ordered group.}\label{add:odag-witness}
+For \cat{ODAG} we require the group to be nontrivial.
+We follow Marker's proof of Corollary~3.1.17 \cite[pp.~79--80]{Mar01} with his correction of the two bounds \cite[Chapter~3, p.~80, lines~19--20]{MarkerErrata}.
+Let $A\subseteq B$ be any inclusion of set-sized models.
+An initial representation of $A$ need not make the given inclusion initial.
+For example, $\Q\omega$ is a divisible ordered subgroup of $\sur$ containing $\omega$ but omitting its proper sign prefix $1$.
+
+Suppose $B\models\phi(b,\bar a)$ for a quantifier-free formula with $\bar a$ from $A$.
+Choose a disjunct true at $b$ in disjunctive normal form.
+By trichotomy we may split negated comparisons into equalities and strict inequalities, again keeping a branch true at $b$.
+Collecting the occurrences of the one variable $x$ on one side gives
+\[
+        mx=h\qquad\text{or}\qquad mx>h
+        \qquad(m\in\Z,\ h\in A).
+\]
+For $m=0$ the condition is already true in $A$ and may be removed.
+For $m\ne0$ write $h/m$ for the unique solution of $mx=h$ in $A$.
+It exists by divisibility and remains unique in $B$ by torsion-freeness.
+Thus any remaining equation gives $b=h/m\in A$ and settles the whole conjunction.
+
+Otherwise form the two finite sets
+\[
+ L=\{h_i/m_i:m_i>0\},\qquad R=\{h_i/m_i:m_i<0\}
+\]
+from the inequalities $m_i x>h_i$.
+Multiplication by a negative integer reverses the order.
+Consequently $l<b<r$ for every lower bound $l$ and upper bound $r$, with each bound imposed even if the opposite side is empty.
+Choose $d>0$ in $A$ and put
+\[
+ c=\begin{cases}
+  (\max L+\min R)/2 & L,R\ne\varnothing,\\
+  \max L+d & L\ne\varnothing,\ R=\varnothing,\\
+  \min R-d & L=\varnothing,\ R\ne\varnothing,\\
+  0 & L=R=\varnothing.
+ \end{cases}
+\]
+Each choice belongs to $A$ and satisfies every bound.
+In particular, $A\models\phi(c,\bar a)$.
+For an initial copy of $A$ in $\sur$, the simplest value $\game{L}{R}$ works as well.
+Indeed it is a sign prefix of the separator $c$, so initiality puts it in $A$.
+Only separation by these finite sets is needed.
+They need not be cofinal or coinitial in the full sets of options.
+
+\paragraph{Model completeness.}
+We apply Marker's test for quantifier elimination \cite[Corollary~3.1.6, p.~75]{Mar01}.
+Take two models with a common ordered subgroup $D$.
+If $D\ne\{0\}$, its ordered divisible hull embeds over $D$ in both models by sending each fraction $h/n$, $n>0$, to the unique solution of $nx=h$.
+Comparison by positive common denominators makes these embeddings order preserving.
+If $D=\{0\}$, use $\Q$ instead, sending $1$ to any positive element in each model.
+For parameters from $D$, a witness in the first model therefore gives one in the common divisible group by the preceding argument, and hence one in the second model.
+The test gives quantifier elimination and thus model completeness \cite[Proposition~3.1.14, p.~78]{Mar01}.
+This proves existential closure for arbitrary finite tuples in the indicated language.

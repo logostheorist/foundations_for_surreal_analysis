@@ -1,0 +1,18 @@
+-- The proposed expansion by the leading exponent
+-- Follow the graph, guards and individual axioms. The model completeness question for the proposal remains open.
+
+import SurrealAnalysis.ExponentTheory.Diagram
+import SurrealAnalysis.ExponentTheory.GroundDiagram
+import SurrealAnalysis.ExponentTheory.ExponentGuard
+import SurrealAnalysis.ExponentTheory.P2WitnessOmega
+import SurrealAnalysis.ExponentTheory.P2WitnessTheory
+import SurrealAnalysis.ExponentTheory.P2WitnessShift
+import SurrealAnalysis.ExponentTheory.P2WitnessChain
+import SurrealAnalysis.ExponentTheory.P2WitnessScheme
+import SurrealAnalysis.ExponentTheory.P2WitnessConsequences
+import SurrealAnalysis.ExponentTheory.P2WitnessOrdinals
+import SurrealAnalysis.ExponentTheory.P2WitnessExamples
+import SurrealAnalysis.ExponentTheory.P2WitnessInfinitesimal
+import SurrealAnalysis.ExponentTheory.P2WitnessGuard
+import SurrealAnalysis.ExponentTheory.P2ElementaryCut
+import SurrealAnalysis.ExponentTheory.P2ExpRing

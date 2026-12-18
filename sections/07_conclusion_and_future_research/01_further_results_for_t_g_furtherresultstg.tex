@@ -1,0 +1,87 @@
+\subsection{Further results for $T_\mathcal{G}$}\label{furtherresultstg}
+Although not directly related to $T_\mathcal{G}$, this first conjecture would be highly useful for proving our subsequent conjectures:
+\begin{conj}\label{contvrconj}
+If a genetic function $g$ is continuous, that is, if $\forall \e>0\exists \delta>0, |x-y|<\delta\Rightarrow |g(x)-g(y)|<\e$, then there is some $\gamma\in \ord$ such that for all $\delta\ge\gamma$, $VR(g,\delta)=0$.
+\end{conj}
+The motivation for this conjecture is that certain well-behaved genetic functions, such as polynomials, may have Veblen rank greater than 0, but otherwise tend toward 0 as we approach arbitrarily large truncated trees.
+These genetic functions are well-behaved in the particular sense that their associated theories clearly would be model-complete.\\
+One potential work around for this is to simply redefine Veblen rank as the $\liminf$ of the partial Veblen ranks.
+The drawback to such an approach is that the information contained with respect to partial Veblen ranks actually gives a finer understanding of the sequence of truncated subtrees that satisfies a given theory, as opposed to the ones that eventually satisfy a theory.
+This is particularly important when considering extensions with respect to a given subtrees, as we can inductively build off the complexity of known branches.\\
+We similarly conjecture that:
+\begin{conj}\label{ominvrconj}
+Given $\mathcal{G}$, a set of genetic functions, if $T_\mathcal{G}$ is o-minimal,  then there is some $\gamma\in \ord$ such that for all $\delta\ge\gamma$, $VR(g,\delta)=0$.
+\end{conj}
+As a counter-example for the reverse direction of this conjecture we note that there are cases of Veblen rank 0 functions that are discontinuous everywhere, such as $\omega$.
+In the particular case of $\omega$, certain 1-variable definable classes are not able to be described as a finite union of intervals and points, namely, the class of fixed points of $\omega$.
+It is of great interest to this author to provide necessary and sufficient conditions for a generating set of genetic functions to yield an o-minimal theory.\\
+\input{sections/07_conclusion_and_future_research/00a_restored_published_conclusion.tex}
+Perhaps of greater interest than continuity and o-minimality are the following structural conjectures that determine some explicit models of $T_\mathcal{G}$ of the same cardinality.
+Before stating those conjectures outright,  we must conjecture the following:
+\begin{conj}\label{branchextension}
+Suppose $B/A$, where $A$ is an initial tree corresponding to the Veblen rank of a set of genetic functions $\mathcal{G}$, and $B$ is an initial subtree that is the successor tree to $A$ with respect to the Veblen rank of $\mathcal{G}$.
+For polynomials $c(u,v)\in A[g_1(u),\hdots,g_n(u),g_1(v),\hdots,g_n(v)]$, if there is an $x\in B$ such that for all predecessors of $x$ in $A$, $c(x^L,x^R)\ge 0$, then $c(x^L,x^R)\ge 0$ for all predecessors of $x$.
+Furthermore, for every $y\in B$ such that $x$ is a predecessor of $y$, then $c(y^L,y^R)\ge0$.
+\end{conj}
+This conjecture is of particular importance because even though it is a second-order statement ranging over branches and possible branches, it is prerequisite for the satisfaction of fundamental first order universal sentences with genetic function $h$ having a Left option expressed with term $c(u,v)$, chiefly:
+\[\forall x, h(x)>0.\]
+In particular, whenever $h(x)$ is a genetic function, the sentence $\forall x, h(x)>0$, requires\footnote{If every Left option were negative, and every Right option were positive, then $h(x)=0$, and if some Right option were non-positive, then $h(x)<0$, so this is an equivalent property.} that for all $x$, there is some Left option $h^L(x)\in L_h$ such that $h^L(x)\ge 0$.
+It follows that for the cases where $h$ consists of a single Left option consisting of $c(u,v)$, this necessarily must hold.\\
+We briefly discuss how one might prove Conjecture \ref{branchextension} along with some further refinements to the functions of $\mathcal{G}$, before considering the broader related challenge for universal formula.\\
+First, this conjecture follows immediately from Theorem \ref{positivstellensatz} whenever $c$ is a proper polynomial.
+The reasoning of this can be seen immediately whenever $x\in B$ such that there is a maximal $x^R\in A$ with $x\in[0,x^R]$ to which we may then apply the Positivstellensatz.
+If the ordinal head of $x$ is an element of $B$, every non-complex zero of $c(u,v)$ lies in $A$ since $A$ is a real-closed field, and since $c(u,v)$ will be continuous, by the IVT established in Section \ref{prelimsa}, if $c(u,v)$ is eventually always positive inside a ray in $A$, it will remain so as this ray is extended to one in $B$.\\
+Proceeding by induction requires some care, since functions from later generations need not be continuous, let alone continuous anywhere.
+Continuity of the Left (respectively Right) options for $c$ may be sufficient for this property to be true, as we can proceed to use standard intuitions regarding Cauchy sequences whenever the Left (respectively Right) options are composed of continuous functions, or at least continuous on a compact interval containing 0.
+It also leads to a potential situation where this result will fail if a function is not continuous.
+However, not being continuous is not necessarily grounds for the failure of this property to hold, as it vacuously will hold whenever a Left option $c(u,v)$ is equivalent to a characteristic function.\\
+
+In a general setting for arbitrarily many Left options, this conjecture does not seem likely to hold, at least as stated above.
+A weakening of the conjecture that is equivalent to the first order universal sentence is the following:\\
+Suppose $B/A$, where $A$ is an initial tree corresponding to the Veblen rank of a set of genetic functions $\mathcal{G}$, and $B$ is an initial subtree that is a successor tree to $A$ with respect to the Veblen rank of $\mathcal{G}$.
+Using $\mathcal{G}(u,v)$  instead of $S(u,v)$ to denote the set of affine terms formed in the adjunction stage with respect to the ground class of functions $S$, if we further suppose that $h$ is a genetic function such that $L_h,R_h\subseteq\sur[\mathcal{G}(u,v)]_{P_\mathcal{G}}$ satisfying the appropriate order and cofinality conditions, then the following must be true: for every $x$, there is a left option $h^L(x)\ge 0$.\\
+This relates back to Conjecture \ref{branchextension} as follows: recall first that each $h^L(x)$ decomposes into a sum-product of affine terms $t(x;x^L,x^R)=[c_1+c_2f(c_3x+c_4)](x^L,x^R)$, where the predecessor variables distribute across the polynomial terms $c_i$.
+Any induction argument concerning the satisfaction of universal sentences will involve induction on the complexity of the sum-products of these terms.
+Then, we need to consider \emph{branch extensions} in the following sense: if we have that $A\models \forall x, h(x)>0$, we do not necessarily have $B\models \forall x, h(x)>0$, if we are regarding elements in $x\in B\backslash A$ to be extensions of branches in $A$.
+We need to show by induction on the complexity of the argument $x$ that for every x at least one left option at $x$ is such that $h^L(x)\ge 0$.\\
+To illustrate the difficulties of proving the weakened conjecture outright, let us consider only the base cases.
+Here those apply where $x$ is precisely those elements whose every predecessor is an element of $A$.
+Then, since $h(x)>0$ for all $x\in A$, and because any appearance of $h$ in the Left options of $h$ will be evaluated on the predecessors of $x$, these values will be positive.
+What remains to show is that at least one $h^L(x)$ will need to be at least $0$ at $x$.\\
+Fixing some $x\in B\backslash A$ whose length is the height of $A$, which we'll denote by $\alpha$, we can let $(x_i)_\alpha$ and $L_h^\bullet=\{H_i\colon H_i=\{h^L\in L_h\colon h^L(x_i)\ge 0\}\}$ denote the sequence of predecessors of $x\upharpoonright i$ and an indexed set of subsets of $L_h$ corresponding $h^L\in L_h$ such that $h^L(x_i)\ge 0$ (there must be some $h^L$ such that this holds, since $h(x_i)>0$ by hypothesis).
+Establishing that there must be some $h^L\in L_h$ such that $h^L(x)\ge 0$ is straightforward if $h$ is generation 0, i.e. some polynomial function, as we may apply the Positivstellensatz as necessary to find a covering of $B$ whose order type is at most the order type of $L_h$.
+Making the leap to cases where $h$ is of a later generation amounts to making an amendment relative to Conjecture \ref{branchextension}: if for every $x_i\in A$ such that $x_i<_sx$ there is some $h^L_i\in L_h$ such that $h^L(x_i)\ge 0$, then there must be some $h^L\in \{h^L_i\colon h^L_i(x_i)\ge 0\}$ such that $h^L(x)\ge 0$.\\
+From here, the induction arguments pertain to the subtrees of $\sur$ rooted at one of these initial $x\in B\backslash A$, and the content of this induction step amounts to the content of the "furthermore" stated in Conjecture \ref{branchextension}, modified now to say that there is some $h^L(x)\ge 0$\\
+At this point, it becomes unclear how one might prove this for higher generations without imposing some additional conditions on the set of Left options.
+We may naturally pre-order $L_h^\bullet$ by inclusion, but this does not naturally entail that there is a pair-wise upper bound.
+That we may wish to impose this condition on $L_h$ (and similarly on $R_h$) may be a fruitful future direction for research.\\
+We may also instead wish to consider pre-orders directly related to the options, so that $L_h$ forms a directed set.
+The most natural pre-order we can impose on $L_h$ would be $h^L_1\le h^L_2\iff\forall x h^L_1(x)\le h^L_2(x)$.
+However, this is an exceedingly strong hypothesis, and in the cases where $L_h$ has an order type of a successor ordinal effectively replaces $L_h$ with a single option corresponding to the option indexed by the maximum of order type of $L_h$.
+For that reason, we may also want to consider the weakening of this pre-ordering on $L_h$ to $h^L_1\le h^L_2$ if and only if there exists $x$ such that for all $x\le y$, $h^L_1\le h^L_2$ may be a more fruitful condition to impose on $L_h$.
+Both of these can be seen to be preorders with the upper bound property.\\
+
+To summarize what we have discussed so far in relation to proving Conjecture \ref{branchextension} and the weakened case pertaining to general universal formula:
+\begin{itemize}
+    \item The results hold when working with generation 0 genetic functions, i.e. with polynomials;
+    \item The relevant properties of polynomials appear to readily consist of continuity and that our models of $T_\mathcal{G}$ must also be real-closed fields;
+    \item We may wish to impose on $L_h$ and $R_h$ that the corresponding functions are everywhere continuous, or at least require that all discontinuities are \emph{small} and \emph{local} in the sense that the set of discontinuities of the options in $L_h$ and $R_h$ are strictly contained in the ground model $A$;
+    \item We may wish to restrict attention to sets of genetic functions such that $L_h$ and $R_h$ are directed sets such that (eventually) some option dominates as maximum (or minimum option respectively), or otherwise have $L_h^\bullet$ and $R_h^\bullet$ form directed sets under inclusion (only instead considering the sequences formed by $x_i$ given a fixed $x$, we consider all branches in $B$).
+    We anticipate that such a restriction assists in the induction argument as we expect the pair-wise upperbound property to entail that $h^L(x)\ge 0$ for some Left-option, modulo the individual details for the given pre-order.
+\end{itemize}
+For comparison we retain the three original proposals for the true fragment below, with their original choices of height.
+The first fails and the second can fail even to specify a structure.
+In the second, $\alpha=VR(\mathcal G^*)$ was a nonzero limit and $A_\gamma=\sur(\varphi_\alpha(\gamma))$.
+\begin{conj}\label{zerovrstructure} If $VR(\mathcal{G}^*)=0$, with $A_0=\sur(\e_0)$ and $A_\gamma=\sur(\e_\gamma)$, we have $A_\gamma\models T_\mathcal{G}$ for $\gamma\in \ord$.
+\end{conj}
+\begin{conj}\label{limitvrstructure}
+If $VR(\mathcal{G}^*)$ is a limit ordinal such that for every $g\in \mathcal{G}^*$ and for every $x\in \sur(\epsilon_\gamma)$, $\surd(g(x))<\varphi_\alpha(\gamma)$, then $A_\gamma\models T_\mathcal{G}$.
+\end{conj}
+\begin{conj}\label{generalvrstructure} If $VR(\mathcal{G}^*)=\alpha\ne 0$ and $\alpha$ not a limit ordinal, with $A_0=\sur(\varphi_{\alpha+2}(0))$ and $A_\gamma=\sur(\varphi_{\alpha+2}(\gamma))$, then $A_\gamma\models T_\mathcal{G}$ for all $\gamma\in \ord$.
+\end{conj}
+For Conjecture~\ref{zerovrstructure} the delayed witness example in Section~\ref{addendum:witness-complexity} separates the first two epsilon trees.
+For Conjecture~\ref{limitvrstructure} even closure fails in Proposition~\ref{prop:witness-limit}.
+Use the corrected base definition above.
+In Conjecture~\ref{generalvrstructure} the sufficient operation bound still leaves transfer open.
+For example, the uniform hypothesis of Proposition~\ref{prop:witness-veblen} for all matrices, with the corresponding common height choice, would give elementary inclusions and hence the required truth.
+A calculation of term ranks alone does not establish this witness hypothesis.

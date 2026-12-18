@@ -1,0 +1,247 @@
+\subsection{Preliminary: Combinatorial Games}\label{PG}
+ %This entire subsection serveshis entire subsection is a summary of results first seen in \cite{ONAG}, and gathered in \cite{CGT} and \cite{lurie2002}. We specifically aim to summarize Lurie's proof of a conjecture of Conway that established the larger Class of partizan games as a universally embedding ordered abelian group. 
+We begin by providing a formal definition for combinatorial games:
+\begin{defn}
+A \textbf{combinatorial game} is a two-player game where:
+\begin{enumerate}
+\item both players have complete knowledge of the game state at all times;
+\item and the effects of each move are fully determined beforehand by some ruleset $\Gamma$ that describe how players are to move with respect to their available options, which we define below, given the games' current position.
+\end{enumerate}
+We describe such games as containing no hidden information, and no chance elements respectively.\\
+We use the term \textbf{game}\index{game} to refer to an \textbf{individual position} in a combinatorial game.
+Informally, this may be thought of as the present configuration of game, such as a given board position in a game of chess.\\
+Formally, a \textbf{ruleset}\index{ruleset} is a pair $(\Gamma,N)$, such that $\Gamma$ is set of games, called the \textbf{positions} of the ruleset, and $N:\Gamma\to\N$, is a function whose values $N(G)$ is called the \textbf{input complexity} of a position $G$.\\
+Following the literature, we denote the two players as Left and Right.
+With each position corresponding to a combinatorial game, we say given two positions $G$ and $H$ of a game, that $H$ is a \textbf{Left option}\index{Left option} of $G$ if Left can move according to $\Gamma$ directly from the position $G$ to position $H$.
+Similarly, we define a \textbf{Right option}\index{Right option}.\\
+We formally represent the current position $G$ of a game as depending on the options available to the two players by
+\[G:= L|R,\]
+where $L$ consists of options available to the Left player and $R$ consists of the options available to the Right player at the present position.\footnote{The choice of notation here is to treat $L$ and $R$ as their own sets, with a dividing line between them, while throughout the rest of the literature, these sets are contained inside set brackets with a dividing line.
+Since the dividing line can be interpreted in an alternate fashion with standard set-builder notation, we hope this notation is clearer.
+As an added bonus, when restricting our attention to the surreal numbers, the dividing line is intended to indicate that this is a cut satisfied by an element between the Left and Right option sets.}
+Our choice of notation here indicates that for a current position $G$ of a combinatorial game, the ruleset $\Gamma$ presents Left with the options of $L$ and Right with the options of $R$ for the next game position. \\
+A game is \textbf{impartial} if both players have the same moves available to them at each subposition of G.
+Otherwise, the game is \textbf{partizan}.
+In \textbf{normal play} the players alternate moves until the player whose turn it is has no legal move. That player loses.
+\end{defn} 
+We now introduce four fundamental combinatorial games:
+%The simplest combinatorial game is
+%\[0\equiv\game{}{},\] \james{in terms of writing, you haven't {\bf at all} explained what this game or this notation is. Concretely, you just explained to the reader that a game has two players with different moves available to each at different subpositions of the game play. Here you have written a string of symbols which I can't see anyone understanding without already knowing it.}
+%referred to by Conway as the \textbf{endgame} \cite{ONAG}.
+\begin{defn}
+The simplest combinatorial game is the \textbf{endgame}\index{endgame}.
+This game is the empty game, where neither Left nor Right have any available options, and so the set of possible subpositions for both players will be empty.
+Following the notation above, we denote the endgame by
+\[0\equiv\game{}{}.\]
+It is customary to say that 0 is the endgame precisely because when no moves are available, a game is over.
+The second player always wins this game under \textbf{normal play}, as the first player will always be unable to make the first move.
+In \textbf{misere play}, the first player will always win, as the previous player, in this case the second player, was unable to move. \\
+With 0 denoting the endgame, we let
+\[\oplus\equiv 1\equiv\game{0}{}\]
+\[\ominus\equiv-1\equiv\game{}{0}\]
+\[*\equiv\game{0}{0}\]
+We use $\oplus$ or 1, to indicate that a game is \textbf{positive}, with the meaning that under Normal play, the Left mover wins by playing the endgame option.
+We use $\ominus$ or -1, to indicate that a game is \textbf{negative}, with the meaning that under Normal play, the Right mover wins by playing the endgame option.
+We use $*$ to denote that a game is \textbf{fuzzy}, in that the winner is the first mover, and not necessarily by the options available to the players.
+\end{defn}
+\begin{rem}
+Use the canonical sign-sequence representation of a surreal number: its Left options are all proper initial segments below it, and its Right options are all proper initial segments above it.
+In this representation, a number is positive precisely when its Left options contain $0$, and negative precisely when its Right options contain $0$.
+The corresponding game is said to reflect the \emph{strength} of a given Player's position.
+\end{rem}
+%By convention, the two players are denoted by $L$ and $R$ for Left and Right respectively. A \textbf{game} refers to an individual position of a combinatorial game, and the \textbf{ruleset} $(\Gamma,N:\Gamma\to \N)$ consists of a set of games, denoted by $\Gamma$, whose elements $G$ denote the \textbf{positions} of a ruleset, and where the value of $N(G)$ is the \textbf{input complexity}.\\
+We introduce the following notation to keep track of options:
+\begin{nota}
+For two combinatorial games $G,H$, $H$ is a Left (respectively Right) \textbf{option}\index{option} of $G$ if Left can move directly from G to H, while $H$ is a \textbf{subposition} of $G$ if there exists a sequence of consecutive moves leading from $G$ to $H$.
+We indicate a left option of $G$ by $G^L$ and a right option of $G$ by $G^R$, while the set of left options is denoted by $L_G$ and right options by $R_G$.\\
+We say two games $G,H$ are \textbf{identical}\index{identical}, denoted by $G\equiv H$, if their respective sets of options agree, i.e. if for every $G^L$ in $L_G$ there is a $H^L$ in $L_H$ such that $G^L\equiv H^L$, and similarly for the sets of right options.
+\end{nota}
+This distinction is important, because the discussion of \emph{equality} within Class sized objects in combinatorial game theory is done by restricting our analysis to a definable equivalence relation related to invariance of game outcomes under a \emph{compound operation} (see Section \ref{geneticdefinable}). 
+\begin{defn}
+The four \textbf{outcome Classes} are:
+\begin{enumerate}
+\item First player (the Next player) can force a win, denoted by $\mathfrak{N}$;
+\item Second player (the Previous player) can force a win, denoted by $\mathfrak{P}$;
+\item Left can force a win no matter who moves first, denoted by $\mathfrak{L}$;
+\item Right can force a win no matter who moves first, denoted by $\mathfrak{R}$.
+\end{enumerate} 
+\end{defn}
+\begin{rem}
+A quick analysis of $*$ shows that the first player to move can force a win.\\
+Both the Left and Right player have the option to choose $0$.
+That is, for any combinatorial game in the position of $*=\game{0}{0}$, both the Left and Right player can choose to move the game to the position $0$, i.e. to end the game.
+Specifically, the first player who can move chooses option 0, moving the game from $*$ to $0$.
+Since $0=\game{}{}$, the second player to move will then have no available options to choose from, whence the first player wins in conventional play.
+\end{rem}
+We now provide the first two primitive genetic functions, also called \textbf{genetic compounds}:
+\begin{defn}
+We define the \textbf{negative} of a game G by \[-G:=\game{-(G^R)}{-(G^L)}.\]
+If $G$ and $H$ are any two combinatorial games, we denote the \textbf{disjunctive sum} of G and H by $G+H$.
+When working in a game defined by a disjunctive sum, on a given players turn, a player must move in either G or H, but not both.
+In larger disjunctive sums, such as \[G_1+G_2+\cdots +G_n,\] the current player must move in exactly one component.
+The \emph{genetic} construction of the disjunctive sum is given by \[G+H:=\game{G^L+H,G+H^L}{G^R+H,G+H^R}.\]
+\end{defn}
+Proofs that $+,-$ satisfy the axioms for abelian groups can be found in \cite{ONAG,CGT}.
+Most importantly, $\langle\cat{PG},+,\le\rangle$ can be regarded as a Class sized partially ordered abelian group, with neutral element the endgame $0$.
+As developed below, one can restrict attention to a proper set of Partizan games by specifying restriction to a given birthday, typically some limit ordinal, in order to preserve closure under $+$.
+\begin{defn}
+Given a combinatorial game with ruleset $(\Gamma,N)$ at position $G$, let $\mathcal{A}$ denote the set of all subpositions of $G$, including $G$ itself.
+A \textbf{Left strategy}\index{strategy} (resp. Right) for $G$ is a partial function $\sigma:\mathcal{A}\to\mathcal{A}$ such that whenever $X\in \mathcal{A}$ and $X$ has at least one Left option, then $\sigma(X)$ is defined and is a Left option for $X$ (similarly for Right).
+Fix the starting player. A \textbf{$\sigma$-play} is a maximal alternating play $G_0=G,G_1,\ldots$ in which $G_{i+1}=\sigma(G_i)$ whenever the player following $\sigma$ moves. The opponent may choose any legal option.
+A strategy $\sigma$ is a \textbf{survival strategy} if the player following it loses no $\sigma$-play.
+It is a \textbf{winning strategy} if it forces every $\sigma$-play to end with the opponent unable to move on their turn. Under the Descending Game Condition every play is finite, so the two notions coincide in normal play.
+We recursively define a partial ordering relation on combinatorial games in normal play as follows:
+\begin{enumerate}
+    \item $G>0$ if Left has a winning strategy for either choice of starting player;
+    \item $G<0$ if Right has a winning strategy for either choice of starting player;
+    \item Denote by $G=0$ that there is a winning strategy for the second player;
+    \item $G\|0$, read G is \textbf{fuzzy} if there is a winning strategy for the first player;
+    \item $G\ge 0$ if $G>0$ or $G=0$; $G\le 0$ if $G<0$ or $G=0$;
+    \item $G \mid\rhd0$ if $G>0$ or $G\|0$, and $G\lhd\mid0$ if $G<0$ or $G\|0$.
+\end{enumerate}
+\end{defn}
+These are to be read as $G\ge 0$ meaning that supposing Right is the first player, there is a winning strategy for Left, while $G\mid\rhd0$ means that there is a winning strategy for Left if Left is the first player.\cite{ONAG}.\\
+It is worth noting that $G\le 0$ and the other relations above are well-defined by the \textbf{Descending Game Condition} (equivalently, the Conway Induction Principle).\footnote{The Descending Game Condition is equivalent to the Conway induction principle which states for $n\ge 1$, $P$ is a property of an n-tuple of games $G_1,\hdots,G_n$ if it is a property of all left and right options for $G_i$, $1\le i\le n$.}\footnote{Otherwise, without loss of generality, if $G\le 0$ were not well-defined, then by DGC, some option $G^R\le 0$ would need to be undefined, and so on, which would violate DGC.
+See \cite{SS} or \cite{ONAG} for further details.}\\
+For any combinatorial game $G$, $L_G\ge 0$ denotes that for every $G^L\in L_G$, we have $G^L\ge 0$; similarly, $R_G\le 0$ if for every $G^R\in R_G$, we have $G^R\le 0$ (and vice versa for the respective option sets and ordering relation).
+The partial ordering relation for arbitrary combinatorial games $G,H$ can then be restated with the following properties:
+\begin{enumerate}
+    \item $G\ge H$ if and only if the following two independent conditions hold:
+    \[
+    \neg\bigl(\exists G^R\in R_G\;(G^R\le H)\bigr)
+    \;\land\;
+    \neg\bigl(\exists H^L\in L_H\;(G\le H^L)\bigr).
+    \]
+    Equivalently,
+    \[
+    \bigl(\forall G^R\in R_G\;\neg(G^R\le H)\bigr)
+    \;\land\;
+    \bigl(\forall H^L\in L_H\;\neg(G\le H^L)\bigr).
+    \]
+    Thus no Right option of $G$ is at most $H$, and no Left option of $H$ is at least $G$.
+    If one option set is empty, its own condition is vacuously true, while the other condition must still be checked.
+
+    Writing $o(K)$ for the outcome label of $K$, an equivalent characterization is
+    \[
+    G\ge H\quad\Longleftrightarrow\quad
+    \forall X\in\cat{PG}\;o(G+X)\ge_{\mathrm{out}}o(H+X).
+    \]
+    Here $\le_{\mathrm{out}}$ orders the four outcome labels by favorability to Left, with maximal chains
+    \[
+    \mathsf{R}\le_{\mathrm{out}}\mathsf{N}\le_{\mathrm{out}}\mathsf{L},
+    \qquad
+    \mathsf{R}\le_{\mathrm{out}}\mathsf{P}\le_{\mathrm{out}}\mathsf{L},
+    \]
+    and $\mathsf{N},\mathsf{P}$ incomparable.
+    The finite labels represent the corresponding formal outcome Classes, and the quantifier ranges over all game contexts.
+    \item $G\le H\iff H\ge G$;
+    \item $G\| H$ if and only if $\lnot (G\ge H \lor H\ge G)$;
+    \item $G\mid\rhd H$ if and only if $G\not\le H$;
+    \item $G\lhd\mid H$ if and only if $G\not\ge H$;
+\end{enumerate}
+\begin{defn}
+A combinatorial game $G$ is \textbf{confused}\index{confused} with $H$ whenever $G\lhd\mid\rhd H$.
+Specifically, a game $G$ is \textbf{fuzzy} if it is confused with 0.
+\end{defn}
+\begin{exmp}
+Two useful (albeit not-surreal) games are $\uparrow:=\game{0}{*}$ and $\downarrow:=\game{*}{0}$.\\
+It is immediate from the definitions that $\uparrow>0$ since Left can choose to move to 0, while Right can only choose to move to $*$, which is losing, since Left can then choose 0.\\ Similarly, $\downarrow<0$.
+Moreover, \[\cdots>\uparrow+\uparrow>\uparrow>0>\downarrow>\downarrow+\downarrow>\cdots.\]
+One can show via a straightforward analysis of the game trees that $\uparrow\lhd\mid\rhd *$ while $\uparrow+\uparrow >*$.
+\end{exmp}
+\begin{revisionprop}\label{up-below-positive-surreals}
+In the game order,
+\[
+0<\uparrow<a\qquad\text{for every }a\in\sur_{>0}.
+\]
+Thus $\uparrow$ is a positive game infinitesimal relative to the formal Class of positive surreal numbers, and $\uparrow\notin\sur$.
+\end{revisionprop}
+\begin{proof}
+Use number representations with set-sized option sets, whose options are themselves number representations.
+First we show by Conway induction that $*<a$ for every positive surreal $a$.
+Every Right option $a^R$ satisfies $0<a<a^R$, so inductively $*<a^R$.
+The recursive game comparison gives $*\le a$: the sole Left option $0$ of $*$ is below $a$, and no Right option $a^R$ of $a$ is at most $*$.
+Moreover, $a\le *$ is impossible because $*$ has the Right option $0\le a$.
+Hence $*<a$.
+
+Now $\uparrow\le a$: its sole Left option is $0<a$, and for every Right option $a^R$ of $a$, the Right option $*\le a^R$ of $\uparrow$ excludes $a^R\le\uparrow$.
+The same comparison rule excludes $a\le\uparrow$, since $\uparrow$ has the Right option $*\le a$.
+Thus $\uparrow<a$.
+Together with the preceding example this proves $0<\uparrow<a$.
+If $\uparrow$ were a surreal number, it could itself be substituted for $a$, contradicting $\uparrow<\uparrow$.
+\end{proof}
+\begin{defn}\index{equality}
+For a family $\mathcal C$ of games, write $G\sim_{\mathcal C}H$ if $o(G+X)=o(H+X)$ for every $X\in\mathcal C$.
+With all games as contexts this is \textbf{game equality}, denoted by $G=H$.
+By the comparison above it is equivalent to $G\ge H$ and $H\ge G$.
+The \textbf{game value} of $G$ is its equivalence Class under this equality.
+
+Equal games agree in every family of contexts.
+Conversely, if $-G\in\mathcal C$, relative agreement gives $o(H-G)=o(G-G)=\mathsf P$, whence $H-G=0$ and $H=G$ \cite[Definition~2.9 and Theorems~2.10, 2.16--2.17, pp.~8--10]{SS}.
+This applies, for instance, when $G,H\in\mathcal C$ and $\mathcal C$ is closed under negation.
+In contrast, testing only nonnegative $X$ gives the same outcome for $1+X$ and $2+X$, since both are positive, although $1<2$.
+
+A \textbf{solution} to $\Gamma$ is a polynomial-time algorithm for computing $o(G)$, the \textbf{outcome of a game}, for any position $G$ of $\Gamma$.
+\end{defn}
+\begin{rem}
+The four outcome Classes of normal play partizan games correspond\footnote{This result is refered to as the fundamental theorem of combinatorial game theory.
+Inductive proofs can be found in \cite{ONAG} and in \cite{CGT}.} to the following relations to the game $0$.
+\begin{itemize}
+    \item $G=0$ if and only if $o(G)$ is that the Second player can always force a win.
+    \item $G>0$ if and only if $o(G)$ is that the Left player can always force a win.
+    \item $G<0$ if and only if $o(G)$ is that the Right player can always force a win.
+    \item $G\lhd\mid\rhd 0$ if and only if $o(G)$ is that the First player can always force a win.
+\end{itemize}
+\end{rem}
+\begin{prop}With $=$ given as above, $*$ is an order 2 element.
+\end{prop}
+\begin{proof}
+A quick analysis of the game $*+*$ shows that the first player will make a losing move to $*+0=*$.
+This establishes the equivalence $*+*=0$.
+\end{proof}
+We shall often replace a presentation by another of the same value.
+For surreal numbers the \textbf{canonical representation}\index{canonical representation} uses all proper sign prefixes, divided into Left and Right options by their order relative to the number.
+For general games we first describe two local operations that preserve value.
+\begin{defn} Suppose $G$ is a partizan game, and $G^{L_1}$ and $G^{L_2}$ are two Left options, and $G^{R_1}$ and $G^{R_2}$ are two Right options.
+\begin{itemize}
+    \item $G^{L_1}$ is \textbf{dominated by} $G^{L_2}$ if $G^{L_2}\ge G^{L_1}$.
+    \item $G^{R_1}$ is \textbf{dominated by} $G^{R_2}$ if $G^{R_1}\ge G^{R_2}$.
+    \item $G^{L_1}$ is \textbf{reversible through} $G^{L_1R}$, a Right option of the subposition $G^{L_1}$, if $G^{L_1R}\le G$.
+    \item $G^{R_1}$ is \textbf{reversible through} $G^{R_1L}$, a Left option of the subposition $G^{R_1}$, if $G^{R_1L}\ge G$.
+\end{itemize}
+One may delete a dominated option while retaining the option that dominates it.
+For a Left option reversible through $G^{L_1R}$, one may replace $G^{L_1}$ by all the Left options of $G^{L_1R}$.
+This is called \textbf{bypassing the reversible option}.
+The dual rule applies to Right.
+Both operations preserve the game value \cite[Lemmas~2.21 and~2.23, pp.~11--12]{SS}.
+A game $G$ is in \textbf{canonical form} if neither $G$ nor any of its subpositions has a dominated or reversible option.
+A game $G$ is \textbf{position closed} if for every $A\in L_G$, $L_A\subset L_G$ and for every $B\in R_G$, $R_B\subset R_G$.
+\end{defn}
+The normal form theorem for short games \cite[Theorem~2.25, p.~13]{SS} cannot be extended to all transfinite games.
+Consider any $G$ equal in value to $\omega$, as in the discussion before Definition~2.24 of \cite[p.~12]{SS}.
+For each natural number $n$, some Left option of $G$ is at least $n$, since otherwise $G\le n$ by the comparison rule and the absence of Right options of $n$.
+
+Take a Left option $A$ of $G$.
+We have $A\not\ge G=\omega$.
+If $A$ has a Right reply at most $\omega$, it is reversible.
+Otherwise comparing $A$ with the ordinal presentation of $\omega$ gives $A\le n$ for some natural number $n$.
+Another Left option of $G$ is at least $n+1$ and thus strictly dominates $A$.
+No representative of $\omega$ is in canonical form in this sense.
+Its canonical sign presentation remains available for the cofinality arguments about numbers.
+
+The Class of partizan games, $\widetilde{\cat{PG}}$, is inductively formed as:
+\[\widetilde{\cat{PG}}:=\bigcup\limits_{\alpha\in \ord} \tilde{\mathbb{G}}_\alpha\]
+where for each $\alpha$, \[\tilde{\mathbb{G}}_\alpha:=\left\{L_G\mid R_G\colon L_G,R_G\subset\bigcup\limits_{\beta\in \alpha}\tilde{\mathbb{G}}_\beta\right\}.\]
+The \textbf{formal birthday} of a game $G$ is the least ordinal such that $G\in \tilde{\mathbb{G}}_\alpha$.\\
+\begin{rem}
+As mentioned in the introduction, birthdays and simplicity are related, and whenever talking strictly about surreal numbers or surreal valued functions, we prefer working explicitly with respect to the concept of simplicity, which allows us to directly invoke a tree structure, as opposed to the substantially more complicated poset structure Partizan games.
+\end{rem}
+\begin{nota}We let $\mathbb{G}_\alpha$ denote the set of values of games in $\tilde{\mathbb{G}}_\alpha$.
+In particular, and let $\cat{PG}$ denote the Class of games values of $\tilde{\cat{PG}}$ - care needs to be taken when constructing this equivalence relation, since $\tilde{\cat{PG}}$ is a proper Class, and the equivalence Class of any particular game is in general a proper Class, so the formation of a Class of all such Classes is not legally formable inside.
+The workaround in practice has been to work in a conservative extension of set theory, such as $\cat{NBG}$ (see \cite{Ehr01,Ehr02}), and to restrict each =-equivalence Class to the elements of minimal set-theoretic rank.
+\end{nota}
+\begin{defn}
+Alternatively, we can construct the Class of transfinite partizan games as follows:\\
+Let $L,R$ denote two sets of games in $\cat{PG}$.
+Then the ordered pair $G:=\langle L,R\rangle$ is a game provided that $G$ also satisfies the \textbf{descending game condition}\index{descending game condition}: there is no infinite sequence of games $G^i=L^i|R^i$ such that $G^{i+1}\in L^i\cup R^i$ for all $i\in \omega$.%\footnote{Throughout this dissertation, we will use $G:=L|R$, instead of $G=\{L|R\}$, which, while agreeing with the notation throughout most of the literature, can be misinterpreted as stating that $R$ is some relationship that $L$ satisfies. Additionally, this notation suggests that $G$ is a cut between $L$ and $R$, which is precisely how numbers will be defined.}
+\end{defn}

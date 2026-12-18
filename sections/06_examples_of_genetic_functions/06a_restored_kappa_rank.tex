@@ -1,0 +1,33 @@
+% Restoration R06, accepted pp. 205--206. B123.
+\begin{prop}\label{kappavr1}
+For every $x\in\sur$,
+\[
+ \iota(\kappa(x))\le\epsilon_{\iota(x)},
+ \qquad VR(\kappa)=BVR(\kappa)=1.
+\]
+\end{prop}
+\begin{proof}
+Write $K_\vartheta=\sur(\vartheta)$.
+We use the field operations, $\exp$ and $\log$ on positive arguments inside each $K_{\epsilon_\alpha}$ by \cite[Corollaries~4.9 and~5.5, pp.~184, 187]{vdDEhr00}, read with \cite[p.~295]{vdDEhr01Erratum}.
+
+Induct on $\alpha=\iota(x)$.
+Each canonical option $y$ of $x$ has birthday $\beta<\alpha$.
+Thus
+\[
+ \iota(\kappa(y))\le\epsilon_\beta<\epsilon_\alpha .
+\]
+Every Left value $\exp_n(0)$ or $\exp_n(\kappa(x^L))$ and every Right value $\log_n(\kappa(x^R))$ lies in $K_{\epsilon_\alpha}$.
+The logarithms are defined throughout since the recursive values are positive infinite.
+This also covers $x=0$, with only the first Left family present.
+The set of option birthdays may be cofinal in $\epsilon_\alpha$.
+The birthday of the simplest separator is at most the supremum of their successors, hence at most $\epsilon_\alpha$.
+
+Put $\vartheta=\varphi_2(\gamma)$.
+Since $\epsilon_\vartheta=\vartheta$, for $\iota(x)<\vartheta$ we obtain
+\[
+ \iota(\kappa(x))\le\epsilon_{\iota(x)}<\epsilon_\vartheta=\vartheta.
+\]
+This gives $BVR(\kappa)\le1$ and therefore $VR(\kappa)\le1$.
+At height $\epsilon_0$ the input $1$ belongs to the tree and $\kappa(1)=\epsilon_0$ does not.
+Both ranks are consequently one.
+\end{proof}

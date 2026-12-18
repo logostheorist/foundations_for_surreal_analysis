@@ -1,0 +1,67 @@
+\subsubsection{Filling in Conway Cuts}
+\label{cuesta-dutaricuts}
+It is instructive to recall Conway's simplicity theorem \cite{ONAG}.
+\begin{theorem} Let $L,R\subset \sur$ such that $L<R$.
+Let $I=\{y\in \sur\colon L<y<R\}$.
+Then $I$ is a non-empty convex class for which there exists a unique $x\in I$ such that $\iota(x)<\iota(y)$ for all $y\in I\backslash \{x\}$.
+\end{theorem}
+\begin{proof} See Theorem 11 of \cite{ONAG} for details.
+\end{proof}
+We have summarized this result earlier in our introduction, but are including it as a separate result here as a reminder.
+
+\begin{defn}
+For sets $L,R\subseteq\sur$ with $L<R$, write $a=L\mid R$.
+The cut $(L\mid R)$ is \textbf{timely} if $L\cup R\subseteq O_{\iota(a)}$.
+In particular the canonical simplicity presentation is timely.
+Write $\mathfrak E$ for the Class of separated set presentations, and use $\mathfrak E^*$ schematically to allow either or both sides to be proper Classes.
+\end{defn}
+
+\begin{prop}\label{prop:timely-cone}
+Let $L_a,R_a$ be the Left and Right simplicity predecessors of $a$.
+For every $(F\mid G)\in\mathfrak E^*$ with $a=F\mid G$,
+\[
+ \{a\}\subseteq\mathscr S(F\mid G)\subseteq
+ \mathcal S(a)=\{b:a\le_s b\}=\mathscr S(L_a\mid R_a).
+\]
+For a timely presentation $\mathscr S(F\mid G)=\mathcal S(a)$.
+\end{prop}
+\begin{proof}
+In an inhabited convex interval choose a member of least birthday.
+This minimum exists by restricting first to birthdays at most that of any one witness.
+If two members are incomparable in the tree, their common predecessor at the first disagreement lies between them.
+Thus a member of least birthday must be a prefix of every member, and is unique.
+This gives the inclusions.
+The description by canonical predecessors follows from \cite[Proposition~2.3(ii)]{Ehr02}.
+
+If the cut is timely, comparison of $a$ with each option is decided before the end of the sign sequence of $a$.
+Every extension of that sequence therefore still lies above $F$ and below $G$.
+\end{proof}
+\begin{rem}
+The presentations $\emptyset\mid\emptyset$ and $\{-1\}\mid\{1\}$ both give zero.
+Their intervals are $\sur$ and $(-1,1)$ respectively.
+Only the first of these presentations is timely.
+\end{rem}
+\begin{theorem}\label{fillingtheorem}
+For every $(L|R)\in\mathfrak{E}^*$, the realization Class $\mathscr{S}(L|R)$ in $\sur$ is empty, a singleton, or a proper Class.
+\end{theorem}
+The notation $|\mathscr{S}(L|R)|\in\{0,1,\ord\}$ abbreviates these alternatives, with $\ord$ serving as a proper-Class size marker.
+\begin{proof}
+The realization Class is convex: if $a<b$ are realizations and $a<x<b$, then $l<x$ for every $l\in L$ and $x<r$ for every $r\in R$.
+If the Class has fewer than two elements, it is empty or a singleton.
+Otherwise choose $a<b$ in it and, for each ordinal $\alpha$, set
+\[
+ x_\alpha=a+\frac{b-a}{\alpha+2},
+\]
+where the arithmetic is surreal field arithmetic.
+Since $0<1/(\alpha+2)<1$, each $x_\alpha$ lies between $a$ and $b$, hence belongs to $\mathscr{S}(L|R)$.
+Distinct ordinals give distinct values, so the realization Class cannot be a set.
+It is therefore a proper Class.
+\end{proof}
+The closure definitions in the following subsection make the empty case explicit:
+\[
+\mathscr{S}(L|R)=\varnothing
+\quad\Longleftrightarrow\quad
+\mathfrak{L}_{\rsup L}\cup\mathfrak{R}_{\rinf R}=\sur.
+\]
+Indeed, a number is outside both closures exactly when it satisfies all left and right constraints.
+The condition $L\cup R\ne\sur$ alone does not imply a realization exists, as $L=\ord$, $R=\varnothing$ shows.

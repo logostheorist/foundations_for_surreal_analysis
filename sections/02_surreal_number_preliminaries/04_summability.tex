@@ -1,0 +1,29 @@
+\subsubsection{Summability}
+\label{surreal numbers as functions: summability}
+Having identified surreal numbers with \(\R((\mathfrak{M}))\), we can explore the notion of infinite sums.
+Namely,
+\begin{defn}
+Let \((x_i)_{i\in I}\) be an indexed set of surreal numbers.
+We say \((x_i)_I\) is \textbf{summable} if \(\bigcup\limits_{I}S(x_i)\) is reverse well-ordered, and if for each \(\mathfrak{m}\in \bigcup S(x_i)\) there are only finitely many \(i\in I\) such that \(\mathfrak{m}\in S(x_i)\).
+
+When \((x_i)_I\) is summable, then the \textbf{sum} \[y:=\sum\limits_{i\in I} x_i\] is the unique surreal number such that:
+\begin{itemize}
+\item \(S(y)\subseteq \bigcup_I S(x_i)\)
+\item for every \(\mathfrak{m}\in \mathfrak{M}\), \(y_\mathfrak{m}=(\sum\limits_{i\in I}x_i)_\mathfrak{m}=\sum\limits_{i\in I} {x_i}_\mathfrak{m}\)
+\end{itemize}
+\end{defn}
+
+\begin{defn}
+A function \(F:\sur\to\sur\) is \textbf{strongly linear} if for all \(x=\sum x_\mathfrak{m}\mathfrak{m}\), \[F(x)=\sum x_mF(\mathfrak{m}).\]
+In particular, \((x_\mathfrak{m}F(\mathfrak{m}))\) is summable.
+\end{defn}
+\begin{prop}
+IF \(F\) is a strongly linear function, then for any summable \((x_i)\), the family \((F(x_i))\) is summable and \[F(\sum x_i)=\sum F(x_i)\]
+\end{prop}
+\begin{proof}
+The following one line proof is from \cite{BM01}:
+\[F(\sum
+x_i)=F\left(\sum\limits_{\mathfrak{m}\in\mathfrak{M}}\left(\sum\limits_{i\in
+I}x_i\right)_\mathfrak{m}\mathfrak{m}\right)=\sum\limits_{\mathfrak{m}\in\mathfrak{M}}\sum\limits_{i\in
+I}{x_i}_\mathfrak{m}F(\mathfrak{m})=\sum\limits_{i\in I}F(x_i)\]
+\end{proof}

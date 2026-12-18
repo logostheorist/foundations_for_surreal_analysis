@@ -1,0 +1,49 @@
+\section{Introduction}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%
+% Topics to cover: 1 )combinbatorial games -> partizan games -> surreal numbers; specifically % Lurie's embedding theorem;
+% 2) genetic functions and tree complexity
+% 3) some model theory might be helpful for the reader (model
+%  completeness, stability, etc)
+%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%
+%  ask James if more should go here
+%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%
+%
+%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% %%%%%%%%%%%%%%%%%%%%%%%%%%%
+%
+% Motivate what surreal numbers are - layout connection between cuts, trees, and Conway normal form
+%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+Conway \cite{ONAG} introduced the ordered field $\sur$ of surreal numbers, which extends the field $\R$ of real numbers to a Class sized object.
+Gonshor et al interpret this Class sized object as a lexicographically ordered binary tree that is endowed with a partial well-ordering $\le_s$ such that a surreal number $x$ is a simpler than a surreal number $y$ if and only if $x$ may be regarded as an initial segment of $y$ when numbers are interpreted as branches of the underlying tree.
+Van den Dries and Ehrlich \cite{vdDEhr00} show that $\sur$, endowed with Kruskal's exponential as first published by Gonshor, is an elementary extension of the real exponential field.
+They further show that $\sur$, equipped with restricted analytic functions and exponentiation, is an elementary extension of the field of real numbers with restricted analytic functions and real exponentiation.
+
+Following Ehrlich et al\cite{Ehr02,Ehr03, vdDEhr01}, any model of $\R_{\exp}$, $\R_{\exp,an}$, as well as any real closed field, will be isomorphic to an \emph{initial} substructure of the surreal numbers (that is a substructure $A$ of $\sur$ such for every $y\in A$, if $x<_s y$, then $x\in A$).
+In each of these cases, the truncation of the surreal numbers to the full binary tree of height some epsilon number $\epsilon_\gamma)$, denoted by $\sur(\epsilon_\gamma)$ will be a model for $\cat{RCF}, \R_{\exp}, \R_{\exp,an}$.
+Ehrlich's work on homogeneous universal models \cite{Ehrlich1989} motivates the corresponding question for genetic expansions.
+The true $\forall\exists$ fragment of a fixed base admits joint embedding by Lemma~\ref{tgjep}.
+Even ordinary amalgamation can fail by Proposition~\ref{prop:marked-span}.
+For the selected axioms both questions depend on the selection.
+The intended expansion can even fail to satisfy the true fragment, as explained at Proposition~\ref{sursatstg}.
+
+A primary question motivating this research has been given a particular function $f:\sur\to\sur$, is there an identifiable subclass of ordinals such that "cutting off the construction" at that length preserves the given structure.
+While this seems perhaps impossible to do in general, by refining the construction of genetic functions to be in line with their definition in \cite{Fornasiero}, and introducing the Veblen rank, I establish that if a genetic function has Veblen rank zero, each $\sur(\epsilon_\gamma)$ is closed under it, while if it has nonzero Veblen rank $\alpha$, each $\sur(\varphi_{\alpha+2}(\gamma))$ is closed under it.
+These are sufficient closure bounds rather than a characterization of every closed truncation.
+In particular, we provide a definition of genetic function that captures the properties of many well-studied definitions appearing in the literature \cite{ONAG, Gonshor, vdDEhr01, R-SS}, among them being composition as well as their first order properties.
+Many interesting functions given by a recursive definition in the sense of \cite{Fornasiero} are genetic functions in the sense of this dissertation such that their Veblen rank is zero, notably $\exp$ and any real analytic function.
+% B183. \textcolor{red}{and the $g$ function of Gonshor \cite{Gonshor}.}\todo[inline]{\textbf{J:} This may not actually be genetic anymore given the construction I have provided for genetic functions. The main impediment right now is confirming that the c(x) function which identifies the minimum ordinal such that $\omega(c(x))$ is in the same archimedean class as $x$ is a recoverable genetic function. Gonshor states that it is, and he proves uniformity, but this does not mean it's genetic in the sense that I provide}
+The revised rank section introduces preservation-based Berenbeim--Veblen rank alongside the original Veblen rank.
+For Gonshor's surreal extensions $\Phi_\alpha$, Section~\ref{Veblen} proves the birthday estimate and ordinal agreement required by Theorem~\ref{Veblenfunctionveblenranks} and verifies genetic admission.
+Both global ranks equal $\alpha$.
+The polynomial upper bounds are stated separately for each invariant in Proposition~\ref{vrkpoly} and Corollary~\ref{cor:bvr-polynomial}.
+For the examples in Section~\ref{newtheories} we may ask which additional hypotheses yield homogeneous models.
+Closure under the functions alone cannot settle this question.

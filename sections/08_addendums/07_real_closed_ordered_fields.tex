@@ -1,0 +1,71 @@
+\subsubsection{Real Closed Ordered Fields}
+First, given $\lang=\langle+,-,\cdot,0,1,<\rangle$, where $+,-$ are defined as before, and as we have done earlier in this dissertation, we define multiplication by
+\[
+ a\cdot b:=\game{\begin{gathered}
+ a^L b+a b^L-a^L b^L,\\ a^R b+a b^R-a^R b^R
+ \end{gathered}}{\begin{gathered}
+ a^L b+a b^R-a^L b^R,\\ a^R b+a b^L-a^R b^L
+ \end{gathered}}.
+\]
+Gonshor proves uniformity for multiplication and gives the genetic definition of multiplicative inverses for nonzero surreal numbers \cite[Chapter~3, in particular Section~C for inverses]{Gonshor}.\\
+Theorem 19 of \cite{Ehr01} combines Theorem 18 and Proposition 7 of \cite{Ehr01} to show that every real closed field is isomorphic to an initial subtree of $\sur$.
+Specifically, Theorem 18 shows that an ordered field is isomorphic to an initial subfield of $\sur$ if and only if it is isomorphic to a truncation complete, cross sectional subfield of a powerseries field $\R(G)_{\ord}$ where $G$ is isomorphic to an initial subgroup of $\sur$, while Proposition 7 shows that every real-closed ordered field is isomorphic to a truncation complete, cross sectional subfield of a power series field $\R(G)_{\ord}$ where $G$ is a divisible ordered abelian group.\footnote{Specifically, with multiplication defined \'{a} la Hahn, $\R(G)_\ord$ is a field of power series of the form $\sum\limits_{\alpha\in \beta}r_\alpha t^{y_\alpha}$ where $(y_\alpha)_{\alpha\in\beta}$ is a descending sequence of elements of an ordered abelian group $G$ and $r_\alpha\ne 0$.
+A \textbf{truncation} of $\sum\limits_{\alpha\in \beta}r_\alpha t^{y_\alpha}$ is a power series $\sum\limits_{\alpha\in \sigma}r_{\alpha}t^{y_\alpha}$ where $\sigma\le \beta$.
+A subfield $F\subset \R(G)_\ord$ is \textbf{truncation complete} whenever every truncation of a member of a subfield is in the subfield.
+Further, a subfield $F$ is \textbf{cross-sectional} if $\{t^g\colon g\in G\}\subseteq F$.}\\
+
+\paragraph{Witnesses in a real closed field.}\label{add:rcf-witness}
+We follow the interval argument of David Marker \cite[Theorem~3.3.15, p.~97]{Mar01}, \cite[Theorem~3.5, pp.~24--25]{MarkerMSRI}.
+For background on the model theory of fields see also \cite{MMP}.
+Let $A\subseteq B$ be set-sized real closed ordered fields and let $B\models\phi(b,\bar a)$, with $\phi$ quantifier-free in the ordered-ring language and $\bar a$ from $A$.
+As above, retain a conjunction true at $b$.
+Subtracting the two terms in each comparison and using trichotomy gives
+\[
+ \bigwedge_{i=1}^{m} f_i(v)=0
+ \quad\land\quad
+ \bigwedge_{j=1}^{n} g_j(v)>0,\qquad f_i,g_j\in A[v].
+\]
+Discard equations given by the zero polynomial.
+If any equation remains, $b$ is algebraic over $A$.
+Since a real closed field has no proper ordered algebraic extension, $A(b)=A$, and $b$ itself works.
+
+In the remaining case each $g_j$ is nonzero.
+Real closedness gives
+\[
+ g_j(v)=s_j\prod_k(v-r_{jk})
+              \prod_\ell\big((v-u_{j\ell})^2+w_{j\ell}^2\big),
+\]
+where all parameters are in $A$, $s_j\ne0$ and $w_{j\ell}\ne0$.
+We include multiplicities and take empty products to be $1$.
+Indeed, after the leading coefficient is removed, each irreducible monic quadratic has negative discriminant, and completing the square gives the displayed form.
+These factors are strictly positive even in $B$.
+The sign of $g_j$ is therefore the sign of $s_j$ times the signs of its linear factors.
+
+Let $S$ be the finite set of all the roots $r_{jk}$ for all $j$.
+No member of $S$ equals $b$.
+Put
+\[
+             L=\{r\in S:r<b\},\qquad R=\{r\in S:b<r\}.
+\]
+Use the four choices of $c$ in the preceding argument, with $d=1$.
+Then $c$ lies in the same interval of $B\setminus S$ as $b$, including the possibilities of a ray or the whole line.
+Every linear factor has the same sign at both points.
+Thus \emph{all} the $g_j(c)$ are positive, and $A\models\phi(c,\bar a)$.
+For instance, $1-v^2>0$ requires the bounded interval $(-1,1)$, even though the polynomial also has a last root.
+
+For a common ordered subring $D$ of two models, the ordered real closure of its fraction field embeds over $D$ in each by uniqueness of real closure \cite[Corollary~3.3.14, pp.~96--97]{Mar01}.
+Apply the preceding witness argument inside the first model to this real closed subfield and transport the witness into the second.
+The same test gives quantifier elimination for \cat{RCF}, hence model completeness and existential closure for finite tuples.
+
+\paragraph{The partial genetic function.}
+In an initial surreal copy of $A$, consider the finite cut
+\[
+               G(v)=\game{0}{g_1(v),\ldots,g_n(v)}.
+\]
+Its sides are separated exactly when all the $g_j(v)$ are positive.
+Thus its domain records the conjunction of strict inequalities.
+At the input $c$ already found in $A$, half the least Right option is a separator in $A$, or we may use $1$ if there are no Right options.
+The simplest value $G(c)$ is therefore in $A$ by initiality.
+The existence of this output at a given input does not supply the input.
+It is the common interval argument that finds $c$.
+In a language expanded by further genetic functions, closure under their values still leaves the corresponding formula witnesses to be found.

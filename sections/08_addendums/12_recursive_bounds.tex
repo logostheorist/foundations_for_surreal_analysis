@@ -1,0 +1,101 @@
+\subsection{Evaluated options and the sharp primitive bound}
+\label{addendum:recursive-bounds}
+
+\begin{revisionprop}\label{prop:direct-options}
+Suppose $f(x)$ is the simplest separator of two sets of options.
+For every $\gamma$ and $x\in\sur(\epsilon_\gamma)$ suppose each evaluated option $u$ satisfies $\rho(u)<H_\gamma=\varphi_{m+1}(\gamma)$.
+Then $VR(f)\le BVR(f)\le m+1$.
+If $VR(f)=m+1$, at some such input $\iota(f(x))=H_\gamma$ and the option surds are cofinal from below in $H_\gamma$.
+\end{revisionprop}
+\begin{proof}
+Since $H_\gamma$ is an epsilon number, all the option birthdays are strictly below it.
+Their successors have supremum at most $H_\gamma$, so $\iota(f(x))\le H_\gamma$.
+Now take $\iota(x)<\alpha=\varphi_{m+2}(\gamma)$.
+Retest at $\delta=\iota(x)+_o1<\alpha$.
+Then $\iota(x)<\epsilon_\delta$ and
+\[
+ \iota(f(x))\le\varphi_{m+1}(\delta)<\varphi_{m+1}(\alpha)=\alpha.
+\]
+Apply the global bridge.
+Equality in VR forces failure of the level-$m$ growth test somewhere, hence equality in the weak birthday bound there.
+If all the option surds there were at most $d<H_\gamma$, the option birthdays would be below $\omega^{d+_o1}<H_\gamma$, a contradiction.
+\end{proof}
+
+In particular the printed upper bound holds when the options really are single-valued functions with common VR bound $m=\mu$.
+The number of functions is immaterial.
+In the equality case $\gamma<H_\gamma$, since equality of these ordinals would permit the same retest below $\gamma$.
+If the functions are enumerated in order type $\tau\le\mu$, put $\kappa=\operatorname{cf}(H_\gamma)\le|\tau|$.
+Along a cofinal sequence of $\kappa$ targets choose successively a surd exceeding the current target, $\varphi_k(\gamma)$ and all earlier chosen surds, for $k<\kappa$.
+This is possible by cofinality and $\varphi_k(\gamma)<\varphi_k(H_\gamma)=H_\gamma$.
+Here $k$ indexes the new sequence.
+The Right-only example after Theorem~\ref{mainveblenrktheorem} disproves the converse.
+Short separators must still be excluded.
+
+\begin{revisionprop}\label{prop:sharp-gates}
+In the primitive VR estimate of Theorem~\ref{mainveblenrktheorem} the bound $M+2$ is attained at $M=\omega$, even with only countably many Left term schemata and no Right terms.
+\end{revisionprop}
+\begin{proof}
+Put
+\[
+ c_0=\varphi_\omega(0),\qquad c_{n+1}=\varphi_{\omega+1}(c_n),
+ \qquad \alpha=\sup_{n<\omega}c_n=\varphi_{\omega+2}(0).
+\]
+Indeed $c_0$ is below the first fixed point of $\varphi_{\omega+1}$, so the iterates increase strictly to that fixed point by normality.
+For $b\le c_{n+1}$ put
+\[
+ D_n(t)=\mathbf1[-t\ge c_n],\qquad G_{n,b}(t)=bD_n(t).
+\]
+A nonzero response at $\iota(t)<\epsilon_\gamma$ requires $c_n\le -t\le\iota(t)<\epsilon_\gamma$.
+Since $\epsilon_{c_n}=c_n$, we have $c_n<\gamma$ and $b\le c_{n+1}<\varphi_{\omega+1}(\gamma)$.
+Thus each gate has VR at most $\omega$.
+The constant $c_0$ has VR exactly $\omega$ by Proposition~\ref{prop:vr-constants}.
+
+We must construct the gates without naming the larger amplitudes.
+Write $q(z)=z/(1+z^2)$ inside terms.
+It has the sign of $z$ and lies strictly between $-1$ and $1$.
+Hence $D_0(t)=\game{q(-t-c_0)}{}$.
+Given $D_n$, adjoin successively
+\[
+ G_{n,b}(t)=\game{\{G_{n,a}(t)+D_n(t)-1:a<b\}}{}.
+\]
+On success these are precisely the ordinals below $b$.
+On failure the Left values are negative or absent.
+For $z=-t-G_{n,c_{n+1}}(t)$ use
+\[
+ D_{n+1}(t)=\game{D_n(t)(1+q(z))-1}{}.
+\]
+The sole option is $-1$ on failure of the previous test and $q(-t-c_{n+1})$ otherwise.
+All these terms are slot-free with positive denominators involving only earlier symbols.
+The same construction gives $I_n(x)=\game{q(x-(n+1))}{}=\mathbf1[x\ge n+1]$.
+
+For $x=\game{A}{B}$ use the constant Left term $c_0$ and the terms
+\[
+ I_n(x)G_{n,c_{n+1}}(-f(v)),\qquad n<\omega,\quad v\in A.
+\]
+The gate takes the affine argument $0x-f(v)$.
+We claim the result is
+\[
+ f(x)=\sup\{c_j+_o1:j<\omega,\ j=0\ \text{or}\ j\le x\}.
+\]
+First use canonical recursion.
+If $x\ge n+1$, some $v\in A$ satisfies $v\ge n$, since otherwise $n$ would be a simpler separator.
+By induction $f(v)>c_n$, supplying $c_{n+1}$.
+No other nonzero values occur besides the seed and the enabled amplitudes.
+The simplest number above these ordinals is the displayed supremum.
+With this value function established, the same argument applies to every representation, without recursion on arbitrary options.
+
+The dependencies form a set by the displayed ordinal and natural index bounds.
+The only named constants are $c_0$ and finite nonnegative integers.
+Keep the signs and arithmetic inside the terms.
+Even closing the unary primitives under composition costs no extra rank here.
+A nonidentity inner primitive has nonnegative output, on which every negative-input gate vanishes, and the tests are bounded by one.
+Arbitrary interleavings with field arithmetic are a different family.
+The top schemata have order type $1+_o\omega$.
+Since $\omega\in\sur(\epsilon_0)$ but $f(\omega)=\alpha$, the strict growth test fails at $\omega+1$.
+The primitive bound now gives $VR(f)=BVR(f)=\omega+2$.
+\end{proof}
+
+Keeping just the seed and the first recursive schema gives $c_0+_o1$ below $1$ and $c_1+_o1$ from $1$ onward.
+Since $\varphi_{\omega+1}(0)\le c_1<c_1+_o1<\alpha$, its VR is $\omega+1$.
+Thus even necessity of infinitely many schemata depends on what is being charged.
+Neither estimate supplies preimages or witnesses to general formulas.

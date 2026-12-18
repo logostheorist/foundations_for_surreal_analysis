@@ -1,0 +1,57 @@
+% Restoration R05, main.tex lines 3570--3577, accepted p. 202.
+% B122. Independent estimates for the two maps, 2026-12-16.
+\begin{prop}\label{hvr0gvr0}
+For $h:\sur\to\sur_{>0}$ and $g:\sur_{>0}\to\sur$,
+\[
+ VR(h)=VR_{\sur_{>0}}(g)=0.
+\]
+At each epsilon height $\vartheta$, $h$ maps $\sur(\vartheta)$ bijectively onto $\sur(\vartheta)_{>0}$ with inverse the restriction of $g$.
+\end{prop}
+\begin{proof}
+We use the two birthday estimates
+\[
+ \begin{aligned}
+ \iota(h(x))&\le\omega^{\iota(x)+1} &&(x\in\sur),\\
+ \iota(g(y))&\le\iota(y)+1 &&(y>0).
+ \end{aligned}
+\]
+The first is due to Aschenbrenner, van den Dries and van der Hoeven \cite[Lemma~3.1, p.~10 of v1]{AvDvH02}.
+The second is due to van den Dries and Ehrlich \cite[Lemma~5.1, pp.~185--186]{vdDEhr00}.
+They follow separately from the canonical cuts.
+For $h$, put $\alpha=\iota(x)$.
+The recursive options have birthdays at most $\omega^\alpha$ by induction.
+The dyadic parts of $\omega^x$ have birthdays strictly below $\omega^{\alpha+1}$ by the monomial and finite dyadic multiplier estimates in the proof of the first bound.
+Hence the simplest separator has birthday at most $\omega^{\alpha+1}$.
+For $g$, every positive canonical option $y^o$ has $\iota(g(y^o))\le\iota(y^o)+1\le\iota(y)$ by induction.
+The remaining Left option $c=\operatorname{ind}(y)$ satisfies $\iota(c)\le\iota(\omega^c)\le\iota(y)$, giving the second bound.
+
+Now $\vartheta$ is a limit ordinal with $\omega^\vartheta=\vartheta$.
+Thus for every $\beta<\vartheta$ both $\beta+1$ and $\omega^{\beta+1}$ are below $\vartheta$.
+The two estimates give the required growth bounds and also $BVR(h)=BVR_{\sur_{>0}}(g)=0$.
+
+To identify the inverses, write $W(x)=\omega^x$.
+Gonshor's Theorems~10.11--10.12 and the discussion on p.~172 \cite[pp.~169--172]{Gonshor} give
+\[
+ \begin{aligned}
+ \exp(W(y))&=W(W(g(y))) &&(y>0),\\
+ \exp(W(h(x)))&=W(W(x)) &&(x\in\sur).
+ \end{aligned}
+\]
+Substituting $y=h(x)>0$ in the first identity gives $g(h(x))=x$ by injectivity of $W$.
+Substituting $x=g(y)$ in the second gives $h(g(y))=y$ by injectivity of $\exp$ and $W$.
+Lemma~\ref{inversevr} now gives the assertion about the restrictions.
+\end{proof}
+
+\begin{rem}
+The permutation in the remark following Lemma~\ref{inversevr} also gives unequal ranks with a proper convex image.
+The entire genetic function $h\circ p$ maps $\sur$ onto $\sur_{>0}$ and preserves every epsilon tree.
+Its inverse on this interval is $q\circ g$.
+The uniform recursion for $g$ gives a representation of $g(y)$ on each admitted presentation of $y>0$, to which we apply the uniform presentation of $q$.
+Since $g(1/\omega)=0$,
+\[
+ (q\circ g)(1/\omega)=E,\qquad \iota(1/\omega)=\omega<E.
+\]
+This rules out rank zero.
+At every height $\varphi_2(\gamma)$ both steps preserve the tree on their respective domains.
+Hence the inverse has $BVR$ at most one, and $VR\le BVR$ gives both ranks exactly one.
+\end{rem}

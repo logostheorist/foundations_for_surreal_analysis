@@ -1,0 +1,226 @@
+\subsubsection{Passing Theorems}
+Passing to the leading exponent discards the sign of the coefficient.
+We first consider one orbit, before comparing two orbits under reduction.
+\begin{theorem}\label{finitetower}
+Let $a$ be surreal.
+Put $W(x)=\omega^x$ and $x_0=a$.
+Stop if $x_n=0$ and otherwise set $x_{n+1}=\operatorname{ind}(x_n)$.
+Every infinite orbit has a tail on which the birthdays are constant and
+\[
+                 |x_n|=W(x_{n+1}).
+\]
+An infinite orbit reaches a generalized epsilon number if and only if it is eventually positive.
+In that case it is eventually constant.
+\end{theorem}
+\begin{proof}
+For each step, $W(x_{n+1})$ is the simplest positive representative of the Archimedean class of $|x_n|$.
+It is an initial segment of $|x_n|$ \cite[Theorems~5.1--5.3 and the remark on p.~55]{Gonshor}.
+By \cite[Lemma~4.1, p.~181]{vdDEhr00},
+\[
+ \iota(x_{n+1})\le\iota(W(x_{n+1}))\le\iota(|x_n|)=\iota(x_n).
+\]
+On an infinite orbit choose $N$ at which the birthdays attain their minimum.
+For every $n\ge N$ the initial segment then has full length, giving the asserted equality.
+
+If the orbit is eventually positive, increase $N$ so that $x_n>0$ for all $n\ge N$.
+Thus $x_N=W^{\circ k}(x_{N+k})$ for each $k<\omega$.
+For the monomials, the fixed point criterion of Bagayoko and van der Hoeven gives $\bigcap_{k<\omega}W^{\circ k}[\sur]=\{x:W(x)=x\}$ \cite[author version, Proposition~5.2 and Example~5.3, pp.~24--25]{BagayokoVdH24}.
+Hence $W(x_N)=x_N$.
+Conversely, if $W(x_j)=x_j$, then $x_j>0$ and $\operatorname{ind}(x_j)=x_j$, so every subsequent term equals $x_j$.
+\end{proof}
+\begin{rem}
+Since $W(0)=1$, for $x\ne0$ we have $\operatorname{ind}(x)=0$ exactly when $|x|$ is Archimedean equivalent to $1$.
+The exponent is positive when $|x|$ is infinite and negative when it is infinitesimal.
+In particular a nonzero real and $1+\omega^{-1}$ both go to zero.
+An infinite starting value need not lead to an eventually positive orbit.
+For Gonshor's positive infinitesimal $u=\omega^{-u}$ \cite[Theorem~9.11, pp.~138--140]{Gonshor}, either sign of $\omega^u$ gives $u$, then $-u$, which repeats since $-u=-W(-u)$.
+For Conway's discussion of signed towers and Lemire's results see \cite[author version, Example~5.17, pp.~29--30]{BagayokoVdH24}.
+\end{rem}
+
+We then have the following four theorems that handle passing between surreal numbers and their leaders.
+\begin{theorem}[Passing Theorem 1]\label{passingone}
+Let $a,b\in\sur_{>0}$, with $n=\operatorname{ind}(a)\in\N$ and $d=\operatorname{ind}(b)$.
+Then
+\[
+ \reducedone{b}{a}\quad\Longleftrightarrow\quad
+ \begin{cases}
+ b<a<\alpha_0(b), & d=n,\\
+ n\frown\ominus\sqsubseteq d\ \land\ a<\omega^n, & d\ne n.
+ \end{cases}
+\]
+Writing $a=\omega^n r_0+u$ with $u$ the sum of the lower terms, we have $a<\omega^n$ exactly when $r_0<1$ or $r_0=1$ and $u<0$.
+\end{theorem}
+\begin{proof}
+Suppose $b<a$.
+The initial run of plus signs of $b$ has length $\alpha_0(b)$, the least ordinal majorizing $b$.
+If $a<\alpha_0(b)$, then every ordinal below $\alpha_0(b)$ is less than $b$ and hence less than $a$.
+Thus both sign sequences begin with $\alpha_0(b)$ plus signs followed by a minus.
+Conversely, agreement through a minus forces the initial runs of plus signs to coincide and both sequences to continue with a minus.
+Hence $\reducedone{b}{a}$ holds exactly when $b<a<\alpha_0(b)$.
+This settles the case $d=n$, with $\alpha_0(b)$ given by Theorem~\ref{alphanulldef}.
+
+If $d>n$, then $b>a$ and the prefix condition fails.
+Suppose $d<n$.
+Comparison of leading exponents gives $b<a$ and $b<\omega^n$.
+Every ordinal below $\omega^n$ is less than $a$.
+Since $\alpha_0(b)\le\omega^n$, we have $a<\alpha_0(b)$ precisely when $\alpha_0(b)=\omega^n$ and $a<\omega^n$.
+
+If $d$ exceeds every ordinal below $n$, each nonzero ordinal below $\omega^n$ has leading exponent less than $d$ and hence is less than $b$.
+Thus $\alpha_0(b)=\omega^n$.
+Otherwise $d\le p<n$ for some ordinal $p$.
+A sufficiently large positive integer multiple of $\omega^p$ majorizes $b$ and is an ordinal below $\omega^n$.
+Consequently $\alpha_0(b)=\omega^n$ exactly when $d$ exceeds every ordinal below $n$.
+Since $d<n$, this says precisely that $n\frown\ominus\sqsubseteq d$.
+\end{proof}
+\begin{theorem}[Passing Theorem 2]\label{passingtwo}
+Let $a,b$ be nonreal surreal numbers with trivial ordinal heads.
+Thus neither leading term $\omega^{a_0}r_0$ nor $\omega^{b_0}s_0$ is an ordinal.
+Suppose $r_0\in\R\setminus\D$.
+Then
+\[
+ \reducedone{b}{a}\quad\Longleftrightarrow\quad
+ b<a\ \land\
+ \bigl(a<0\ \lor\ (0<b\ \land\ \alpha_0(a)=\alpha_0(b))\bigr).
+\]
+For either positive input $t$ with leading term $\omega^z c$, we compute the run length in ordinal arithmetic by
+\[
+ \alpha_0(t)=
+ \begin{cases}
+   \omega^{\alpha_0(z)}, & z\notin\textnormal{\ord},\\
+   \omega^z\lceil c\rceil, & z\in\textnormal{\ord}.
+ \end{cases}
+\]
+\end{theorem}
+\begin{proof}
+First reduction requires $b<a$, so assume this inequality.
+Neither number is zero.
+If $a<0$, both sign sequences start with a minus.
+If $b<0<a$, they disagree at the first sign.
+
+Suppose $0<b<a$.
+By Theorem~\ref{alphanulldef}, the initial run of plus signs of each input $t$ has length $\alpha_0(t)$.
+Its ordinal head is empty, so the first term already determines this length by the displayed formula.
+In the ordinal-exponent case $c$ is positive and nonintegral, whence $\alpha_0(c)=\lceil c\rceil$.
+Since $t$ is nonzero with trivial ordinal head, it is not an ordinal.
+Its next sign is therefore a minus.
+If the two runs have equal length, the sequences agree through that minus.
+Otherwise one sequence has a plus where the other first has a minus, which precludes agreement through any minus.
+This proves both implications.
+\end{proof}
+%\begin{rem}
+%It should be noted that the requirement that $a_0,b_0\in \R^\times$ can entirely be omitted from the a
+%\end{rem}
+\begin{theorem}[Passing Theorem 3]\label{passing3}
+Let $b<a$ be nonzero surreal numbers with leading terms $\omega^{b_0}s_0$ and $\omega^{a_0}r_0$, respectively.
+Suppose $b_0$ is nonordinal and either $a_0$ is nonordinal or $a_0$ is an ordinal with $r_0\in[-1,1]\setminus\D$.
+Then
+\[
+ \reducedone{b}{a}\quad\Longleftrightarrow\quad
+ \begin{cases}
+  \text{true}, & a<0,\\
+  \text{false}, & b<0<a,\\
+  b_0=a_0\ \lor\ \reducedrel{(b_0,s_0)}{(a_0,r_0)}, & 0<b .
+ \end{cases}
+\]
+\end{theorem}
+\begin{proof}
+If $a<0$, both numbers begin with a minus.
+If $b<0<a$, their first signs differ.
+This settles the first two cases.
+
+Suppose $0<b<a$.
+Comparison of leading terms gives $b_0\le a_0$.
+When $a_0$ is an ordinal, positivity and the coefficient hypothesis give $0<r_0<1$, since $1$ is dyadic.
+In every case the ordinal heads of both numbers are trivial.
+By Theorem~\ref{alphanulldef},
+\[
+ \alpha_0(b)=\omega^{\alpha_0(b_0)},\qquad
+ \alpha_0(a)=\omega^{\alpha_0(a_0)} .
+\]
+Indeed, for ordinal $a_0$ the second equality uses $\omega^{a_0}\lceil r_0\rceil=\omega^{a_0}$.
+Each initial run of plus signs is followed by a minus, since neither number is an ordinal.
+Thus $\reducedone{b}{a}$ holds exactly when the runs have equal length, or equivalently when $\alpha_0(b_0)=\alpha_0(a_0)$ by strict increase of ordinal exponentiation with base $\omega$.
+
+This equality holds if $b_0=a_0$.
+Suppose $b_0<a_0$.
+Both leading pairs are admissible, so the proof of Theorem~\ref{maxl} identifies equality of these run lengths with $\reducedrel{(b_0,s_0)}{(a_0,r_0)}$.
+Explicitly, if $a_0$ is nonordinal, equal runs give a common minus in the exponents.
+If $a_0$ is an ordinal, equality says $\alpha_0(b_0)=a_0$, that is, $a_0\frown\ominus\sqsubseteq b_0$.
+This gives the second condition because $r_0$ is nondyadic.
+Conversely, either condition forces the runs of the exponents to have equal length.
+\end{proof}
+
+\begin{lem}\label{nopassing}
+Suppose $\reducedone{b}{a}$.
+Write $\omega^{b_0}s_0$ and $\omega^{a_0}r_0$ for the leading terms of $b$ and $a$, respectively.
+Passage to the leading pairs succeeds exactly when both pairs belong to $(\sur\times\R^\times)\setminus(\textnormal{\ord}\times\D)$ and $\reducedrel{(b_0,s_0)}{(a_0,r_0)}$.
+This is equivalent to the four conditions
+\[
+ b_0<a_0,\qquad b_0\notin\textnormal{\ord},\qquad
+ \alpha_0(b_0)=\alpha_0(a_0),\qquad
+ (a_0\notin\textnormal{\ord}\ \lor\ r_0\notin\D).
+\]
+For two admissible pairs, passage fails precisely when $b_0\ge a_0$ or $\alpha_0(b_0)\ne\alpha_0(a_0)$.
+\end{lem}
+\begin{proof}
+First reduction requires agreement through a minus.
+Thus neither number is zero, and $b<0<a$ is excluded by the first signs.
+The leading coefficients are nonzero.
+If either pair is inadmissible, the pair lies outside the domain of the relation.
+
+For admissible pairs, the proof of Theorem~\ref{maxl} gives reduction exactly when $b_0<a_0$ and the initial plus runs have equal length.
+If $b_0$ were an ordinal, we would have $\alpha_0(b_0)=b_0<a_0\le\alpha_0(a_0)$, a contradiction.
+Admissibility of the upper pair gives the last condition.
+Conversely, the second and fourth conditions put both pairs in the domain, and the first and third give reduction.
+Negating these last two tests on the domain gives the failure criterion.
+\end{proof}
+
+\begin{theorem}[Passing Theorem 4]\label{passing4}
+Suppose $\reducedrel{(b,s)}{(a,r)}$ on the domain of the pair relation.
+Write $W(x)=\omega^x$.
+Starting at $(B_0,A_0)=(b,a)$, form a sequence by the following rules.
+\begin{enumerate}
+\item If $\reducedone{B_i}{A_i}$ fails, stop without recording $(B_i,A_i)$.
+\item Otherwise record $(B_i,A_i)$.
+If either coordinate is real or fixed by $W$, stop here.
+\item If neither stopping rule applies, put
+      \[
+       (B_{i+1},A_{i+1})=
+       (\operatorname{ind}(B_i),\operatorname{ind}(A_i))
+      \]
+      and repeat the test.
+\end{enumerate}
+The sequence of recorded pairs has a unique maximal finite length $n$, possibly zero, under these rules.
+\end{theorem}
+\begin{proof}
+First reduction requires agreement through a minus, so neither coordinate of a recorded pair is zero.
+Thus every required leading exponent exists.
+If the initial reduction uses only the second clause of the pair relation, the first test fails and $n=0$.
+We test first reduction afresh at each step.
+Lemma~\ref{nopassing} concerns reduction of the leading pairs with their coefficients.
+
+Suppose the sequence were infinite.
+For either coordinate $X=B$ or $X=A$ we would have
+\[
+ \iota(X_{i+1})\le\iota(W(X_{i+1}))
+ \le\iota(|X_i|)=\iota(X_i).
+\]
+The first inequality is \cite[Lemma~4.1, p.~181]{vdDEhr00}.
+For the second, $W(X_{i+1})$ is the simplest positive member of the Archimedean class of $|X_i|$, hence an initial segment of $|X_i|$ \cite[Theorems~5.1--5.3 and the remark on p.~55]{Gonshor}.
+Each nonincreasing sequence of ordinals attains its minimum.
+Choose $N$ after both have done so.
+For $i\ge N$ the initial segment has the full length of $|X_i|$, whence
+\[
+ |B_i|=W(B_{i+1}),\qquad |A_i|=W(A_{i+1}).
+\]
+The first signs agree.
+If both were negative, $B_i<A_i$ would give $W(B_{i+1})>W(A_{i+1})$ and hence $B_{i+1}>A_{i+1}$, contrary to the next test.
+Thus both coordinates are positive throughout this tail.
+
+It follows that $X_N=W^{\circ k}(X_{N+k})$ for every $k<\omega$.
+Bagayoko and van der Hoeven identify the intersection of all finite iterated images of a surreal substructure map with its fixed points.
+For the monomials the map is $W$ \cite[author version, Proposition~5.2 and Example~5.3, pp.~24--25]{BagayokoVdH24}.
+Hence $W(X_N)=X_N$, contradicting the second stopping rule.
+The initial pair and each required successor are uniquely determined.
+Every permitted partial sequence is therefore a prefix of the finite sequence obtained at termination.
+\end{proof}

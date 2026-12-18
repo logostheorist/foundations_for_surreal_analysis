@@ -1,0 +1,250 @@
+% 	berentypestyle.sty 	Alexander Berenbeim 03/03/2015 
+ %
+
+ %	Style file
+ 
+ % 
+%
+ %
+ 
+ % --- Class structure: identification part
+ % --- 
+ \special{papersize=8.5in,11in}
+ 
+
+
+% --- Document structure
+% - Environments
+% - Others
+
+
+% --- New Commands
+\usepackage{bussproofs}
+\usepackage{stmaryrd}
+%  elementary functions
+% Note: There are three major families of text formatting in TeX: Serif, Sans Serif, and Monospace; 
+\newcommand{\sgn}{\mbox{sgn}}
+\newcommand{\dom}{\mathtt{Dom}}
+\newcommand{\cod}{\mathtt{Cod}}
+
+
+
+
+%  Sets and Analysis
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\re}{\mbox{Re}}
+\newcommand{\im}{\mbox{Im}}
+\newcommand{\hil}{\mathcal{H}}
+\newcommand{\e}{\varepsilon}
+\newcommand{\es}{\emptyset}
+\newcommand{\zs}{\{0\}}
+\newcommand{\limn}{\lim\limits_{n\to \infty}}
+\newcommand{\norm}[1]{\left\|{#1}\right\|}
+\newcommand{\pnorm}[2]{\left|{#2}\right\|_{#1}}
+\newcommand{\ps}[1]{\frak{P}}
+\newcommand{\topo}[2]{\tau_{#1}^{#2}}
+\newcommand{\nbhds}[2]{\mathcal{U}_{#1}^{#2}}
+\newcommand{\disc}{\mbox{Disc}}
+\newcommand{\codisc}{\mbox{coDisc}}
+\newcommand{\oset}[1]{\lceil{#1}\rceil}
+%  Complex Variables
+\newcommand{\Caug}{\widehat{\mathbb{C}}}
+
+%  Groups, Rings, Fields
+% - Groups
+\newcommand{\Aut}[1]{\mbox{Aut}({#1})}
+% - Rings
+\newcommand{\polyring}[1]{{#1}[X]}
+\newcommand{\polyx}[2]{{#1}[X_1,\hdots,X_{#2}]}
+\newcommand{\polyy}[2]{{#2}[Y_1,\hdots, Y_{#2}]}
+\newcommand{\polynm}[3]{{#1}[X_1,\hdots,X_{#2},Y_1,\hdots,Y_{#3}]}
+\newcommand{\pideal}[1]{\frak{#1}}
+
+% -fields
+\newcommand{\ff}[1]{\mathbb{F}_{#1}}
+\newcommand{\ffc}[1]{\overline{\mathbb{F}}_{#1}}
+\newcommand{\field}{\mathbb{F}}
+% - Algebraic Constructors
+\newcommand{\Specm}{\mbox{Specm}}
+\newcommand{\Span}{\mbox{Span}}
+\newcommand{\Spec}{\mbox{Spec}}
+\newcommand{\Frac}{\mbox{Frac}}
+\newcommand{\Gal}{\mbox{Gal}}
+\newcommand{\Proj}{\mbox{Proj}}
+\newcommand{\Tr}{\mbox{Tr}}
+\newcommand{\End}{\mbox{End}}
+\newcommand{\dirlim}[1]{\underset{\longrightarrow_{#1}}{\lim}}
+\newcommand{\prolim}[1]{\underset{\longleftarrow_{#1}}{\lim}}
+\newcommand{\coker}{\mbox{coker}}
+\newcommand{\Mat}[3]{\mbox{Mat}_{{#1}\times{#2}}({#3})}
+\newcommand{\Sl}[2]{\mbox{SL}_{#1}({#2})}
+\newcommand{\Gl}[2]{\mbox{GL}_{#1}({#2})}
+%\newcommand{\ch}[#1]{\mbox{char}(#1)}
+%  Algebraic Geometry
+\newcommand{\aff}{\mathbb{A}}
+\newcommand{\affsp}[2]{\mathbb{A}^{{#1}}_{#2}}
+\newcommand{\pro}{\mathbb{P}}
+\newcommand{\prosp}[2]{\mathbb{P}^{{#1}}_{#2}}
+\newcommand{\geopoint}[1]{\overline{#1}}
+\newcommand{\Pic}{\mbox{Pic}}
+\newcommand{\affgp}[1]{\mathbb{G}_{#1}}
+\newcommand{\Div}{\mbox{Div}}
+\newcommand{\cycle}[2]{C^{#1}({#2})}
+\newcommand{\id}[1]{\mbox{id}_{#1}}
+\newcommand{\tgt}[2]{\mbox{Tgt}_{#1}({#2})}
+% --- Categories 
+% Note: Categories are described with Small Capitals on normal font.
+% - categories
+\newcommand{\cat}[1]{\textsc{#1}}
+\newcommand{\AC}{\textsc{A}}
+\newcommand{\BC}{\textsc{B}}
+\newcommand{\CC}{\textsc{C}}
+\newcommand{\DC}{\textsc{D}}
+\newcommand{\EC}{\textsc{E}}
+\newcommand{\EtC}{\textsc{Et}}
+\newcommand{\IC}{\textsc{I}}
+\newcommand{\slice}[2]{{#1}\downarrow {#2}}
+\newcommand{\coslice}[2]{{#1}\uparrow{#2}}
+\newcommand{\Sets}{\textsc{Sets}}
+\newcommand{\Setsfn}{\Sets^{\rightarrow}}
+\newcommand{\Top}{\textsc{Top}}
+\newcommand{\Ring}{\textsc{Ring}}
+\newcommand{\Grp}{\textsc{Grp}}
+\newcommand{\Rng}{\textsc{Rng}}
+\newcommand{\Ab}{\textsc{Ab}}
+\newcommand{\Fld}{\textsc{Fld}}
+\newcommand{\Diff}{\textsc{Diff}}
+\newcommand{\Mon}{\textsc{Mon}}
+\newcommand{\Cat}{\textsc{Cat}}
+\newcommand{\Pos}{\textsc{Pos}}
+\newcommand{\Cob}[1]{\textsc{Cob}({#1})}
+\newcommand{\VeC}[1]{\textsc{Vec}_{#1}}
+\newcommand{\Var}{\textsc{Var}}
+\newcommand{\Sch}{\textsc{Sch}}
+\newcommand{\Met}{\textsc{Met}}
+\newcommand{\Uni}{\textsc{Uni}}
+\newcommand{\Cart}{\textsc{Cart}}
+\newcommand{\Mod}[1]{{#1}-\textsc{Mod}}
+\newcommand{\Pred}{\textsc{Pred}}
+\newcommand{\Nat}{\textsc{Nat}}
+\newcommand{\Ord}{\textsc{Ord}}
+\newcommand{\sSet}{\textsc{sSet}}
+\newcommand{\PSh}[1]{\textsc{PSh}(#1)}
+\newcommand{\Sh}[1]{\textsc{Sh}({#1})}
+\newcommand{\rs}[1]{S^{#1}}
+\newcommand{\bs}[1]{B^{#1}}
+\newcommand{\topos}[1]{\mathbf{#1}}
+\newcommand{\op}[1]{{#1}^{\mbox{\tiny op}}}
+\newcommand{\internal}[1]{_{\IC}{#1}}
+\newcommand{\Ho}[1]{\textsc{Ho}({#1})}
+\newcommand{\Sign}{\textsc{Sign}}
+% - functors
+\newcommand{\func}[1]{\mathcal{#1}}
+\newcommand{\Hom}[3]{\mbox{Hom}_{#1}({#2},{#3})}
+\newcommand{\ob}[1]{\mbox{Ob }{#1}}
+\newcommand{\arof}[3]{{#1}({#2},{#3})}
+\newcommand{\absheaf}{\mathcal{O}}
+\newcommand{\absheafof}[1]{\mathcal{O}_{{#1}}}
+\newcommand{\inthom}[2]{[{#1},{#2}]}
+\newcommand{\fibration}[2]{\stackrel{{#1}}{\stackrel{\downarrow}{\small #2}}}
+\newcommand{\homol}[3]{\mathcal{H}_{#1}({#2};{#3})}
+\newcommand{\cohom}[3]{\mathcal{H}^{#1}({#2};{#3})}
+\newcommand{\sheafify}{\mathcal{S}}
+\newcommand{\sect}[1]{\mathcal{Se}_{#1}}
+\newcommand{\derived}[1]{\mathcal{R}^{#1}}
+\newcommand{\adjoint}[2]{{#1}\dashv{#2}}
+\newcommand{\gsec}[2]{\Gamma({#1},{#2})}
+% - natural transformation
+\newcommand{\unit}{\mathcal{I}}
+\newcommand{\lunit}[1]{\lambda_{#1}}
+\newcommand{\runit}[1]{\rho_{#1}}
+\newcommand{\assoc}[3]{\alpha_{#1,#2,#3}}
+
+% --- Fibrations and Types
+\newcommand{\Type}{\mathtt{Type}}
+\newcommand{\ctx}{\mathtt{Context}}
+\newcommand{\weak}[1]{{#1}^*}
+\newcommand{\contra}{\delta^*}
+\newcommand{\sub}{\pi^*}
+\newcommand{\lang}{\mathcal{L}}
+\newcommand{\univ}{\mathcal{U}}
+\newcommand{\ip}[2]{\left\langle{#1},{#2}\right\rangle}
+% - Et cetera
+\newcommand{\et}[1]{{#1}_{\mbox{\tiny \it \'et}}}
+\newcommand{\exo}[2]{{#2}^{#1}}
+\newcommand{\adj}[2]{{#1}\dashv{#2}}
+\newcommand{\U}{\mathcal{U}}
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\Fsheaf}{\mathcal{F}}
+\newcommand{\G}{\mathcal{G}}
+\newcommand{\Sub}[2]{\mbox{Sub}_{#1}{\left(#2\right)}}
+
+% -- logic and models
+\newcommand{\theory}[1]{\textsc{#1}}
+\newcommand{\model}[1]{\mathcal{#1}}
+\newcommand{\terms}{\mathcal{T}}
+\newcommand{\relations}{\mathcal{R}}
+\newcommand{\constants}{\mathcal{C}}
+\newcommand{\lvariables}{\mathcal{V}}
+\newcommand{\functions}{\mathcal{F}}
+\newcommand{\formulae}{\mathcal{W}}
+\newcommand{\sentences}{\mathcal{S}}
+\newcommand{\dcl}{\text{dcl}}
+\newcommand{\acl}{\text{acl}}
+
+%% \defform is rather flexible, but it takes three arguments, the first argument simply denoting the name of the property being defined, the second argument being the argument that this predicate is mapping, and the third argument is reserved for any arguments that the form might be dependent on. In this sense, we may regard as some bifunctor, I suppose.
+\newcommand{\defform}[3]{\mathtt{#1}[{#2};{#3}]}
+\newcommand{\fst}[1]{\mathtt{fst}({#1})}
+\newcommand{\snd}[1]{\mathtt{snd}({#1})}
+\newcommand{\cons}[2]{\mathtt{cons}({#1},{#2})}
+\newcommand{\app}[2]{\mathtt{app}({#1},{#2})}
+\newcommand{\pow}[1]{\mathtt{P}{(#1)}}
+\newcommand{\FV}[1]{\mathtt{FV}{(#1)}}
+\newcommand{\typefun}[1]{\mathtt{#1}}
+\newcommand{\interpret}[1]{\left\llbracket {#1}\right \rrbracket}
+\newcommand{\inl}[1]{\typefun{inl}({#1})}
+\newcommand{\inr}[1]{\typefun{inr}({#1})}
+\newcommand{\match}[5]{\typefun{match}( {#1} , \inl{#2}.{#3} , \inr{#4}.{#5})}
+%\newcommand{\tt}{\typefun{tt}}
+
+%% surreal numbers
+
+\newcommand{\sur}{\textsc{No}}
+\newcommand{\ord}{\textsc{On}}
+\newcommand{\game}[2]{\left.\left\{#1\right\}\right|\left\{#2\right\}}
+\newcommand{\restrict}[2]{#1\upharpoonright_{#2}}
+\newcommand{\surgame}{\mathcal{F}<\mathcal{G}}
+\newcommand{\normform}[4]{\sum\limits_{#1}\omega^{{#3}_{#2}} {#4}_{#2}}
+\newcommand{\partform}[2]{_{#2}[#1] }
+\newcommand{\defcat}[1]{\textsc{Def}(#1)}
+\newcommand{\modcat}[1]{\textsc{Mod}(#1)}
+
+
+%% \defform is rather flexible, but it takes three arguments, the first argument simply denoting the name of the property being defined, the second argument being the argument that this predicate is mapping, and the third argument is reserved for any arguments that the form might be dependent on. In this sense, we may regard as some bifunctor, I suppose.
+
+%\newcommand{\tt}{\typefun{tt}}
+\newcommand{\graph}[1]{\Gamma_{#1}}
+\newcommand{\Coq}{\texttt{Coq } }
+\newcommand{\HoTT}{\texttt{HoTT} }
+\newcommand{\GL}[3]{\mathtt{GL}_{#1\times #2}(#3)}
+\newcommand{\gl}[2]{\mathfrak{gl}_[#1](#2)}
+\newcommand{\SL}[2]{\mathtt{SL}_{#1}(#2)}
+%\newcommand{\sl}[2]{\mathfrak{sl}_[#1](#2)}
+\newcommand{\so}[2]{\mathfrak{so}_[#1](#2)}
+\newcommand{\su}[2]{\mathfrak{su}_[#1](#2)}
+\newcommand{\lcm}[2]{\mbox{lcm}(#1,#2)}
+\newcommand{\SU}[1]{\mathtt{SU}_{#1}(\C)}
+\newcommand{\torus}[1]{\mathbb{T}_{#1}}
+\newcommand{\opensets}[2]{\mathcal{U}^{#1}_{#2}}
+
+%% MathofAI
+
+\newcommand{\sqdim}[2]{\textsc{SQDim}_{#1}^{#2} }
+
+%% Differential Algebra and Transseries
+
+

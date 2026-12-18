@@ -1,0 +1,166 @@
+\subsection{Lengths of terms and limits of collected products}
+\label{addendum:product-prefixes}
+
+Use positive monomials as scales.
+Write $x_{>d}$ and $x_{\ge d}$ for the heads before and through scale $d$ in decreasing scale order, and $t_d(x)=x_{\ge d}-x_{>d}$.
+The weak ball consists of elements bounded in absolute value by some positive integer multiple of $d$.
+The strict ball consists of those smaller in absolute value than $d/n$ for every positive integer $n$.
+The heads are the simplest representatives modulo these respective convex additive subgroups.
+
+\begin{revisionprop}\label{prop:residual-length}
+Let $H$ be a convex additive subgroup and $p$ the simplest element of $x+H$.
+Then
+\[
+ \iota(x-p)\le\iota(x),\qquad \iota(t_d(x))\le\iota(x).
+\]
+\end{revisionprop}
+\begin{proof}
+We give the details of the length argument.
+In a convex interval the simplest member is a sign prefix of every member, by the common prefix property.
+Say that $a$ has gap $r>0$ if no number born earlier lies at distance less than $r$ from $a$.
+Points with gap $r$ form an additive subgroup.
+Indeed, if an earlier number lies just below $a+b$, take the simplest point between them, endpoints included.
+It is a proper Left prefix of $a+b$.
+By the addition cut a Left option obtained by changing one summand reaches at least this point.
+That summand then has an earlier neighbor at distance less than $r$.
+Negation gives the other side.
+The same argument shows that if $a$ has gap $r$, translating an interval of width less than $r$ by $a$ preserves a simplest endpoint.
+A competing simpler point would force either an earlier neighbor of $a$ or a simpler point of the original interval.
+In particular translation by $p$ preserves prefix comparisons within $H$, since no earlier neighbor of $p$ differs from it by a member of $H$.
+
+Here is the dyadic estimate we need.
+For $R=d/2^n$,
+\[
+ \iota(kR+R/2)\ge\iota(R/2)\quad(k\in\mathbb Z),\qquad
+ \iota(t_d(x))<\iota(R/2)\ \Longrightarrow\ t_d(x)\in R\mathbb Z.
+\]
+For $0<u\le R$ of scale $d$, $R$ is simplest in $[u,2R-u]$.
+The same holds for positive $u$ in the strict ball having $d$ as a prefix.
+At $n=0$ use simplicity in the Archimedean class and, in the latter case, simplicity on $[u,d]$.
+For the induction, if $R$ is simplest there and $2u\le R$, the simplest $s$ of $[u,R-u]$ has $2s=R$.
+Indeed if $2s<R$, comparison with the sum cut gives either an earlier Left option of $R$ at least $2s$, or an earlier Right option of $s$ at most $R-s$.
+Both contradict minimality.
+For $2s>R$ use an earlier Right option of $R$ at most $2s$, or a Left option of $s$ at least $R-s$.
+
+Consequently $R$ has gap $R-u$.
+In particular take $u=R/4$.
+Taking the trim $u=R/2$ shows that $R$ is a prefix of $R/2$.
+The prefix chain from $R$ to $R/2$ lies in $[R/2,R]$.
+Indeed a smaller positive intermediate prefix below $R/2$ would contradict simplicity of $R/2$ on the trimmed interval just proved (use that prefix for the trim), and a prefix above $R$ contradicts prefix order.
+Translating the chain by $kR$ preserves its strict prefix comparisons.
+At least one endpoint of every adjacent grid pair has birthday at least $\iota(R)$.
+At scale $d$ this follows from simplestness of $d$ and symmetry.
+Starting at the later endpoint (reflect if necessary), the translated chain therefore gives the asserted birthday bound at the midpoint, since the chain has one prefix at every intervening birthday.
+Every adjacent pair on the refined grid contains such a midpoint, completing the induction.
+A pure term strictly between adjacent grid points has both endpoints as prefixes.
+Indeed both distances are of scale $d$ by the real coefficient comparison, so for each endpoint choose $u$ of that scale smaller than the opposite distance and use gap $R-u$.
+Apply this at mesh $R/2$.
+A term born before $R/2$ must be on this finer grid and cannot be an odd half-step.
+
+Now induct on $\iota(x)$ for all balls at once.
+Write $x=p+z$ and by symmetry take $z>0$, the zero case being immediate.
+If $\iota(z)>\iota(x)$, let $r$ be the prefix of $z$ born on day $\iota(x)$.
+If $r\in H$, then $p+r$ is a proper prefix of $x$ with residual $r$, contradicting induction.
+Hence $r>z$ and for its scale $d$ the whole of $H$ lies in the strict ball at $d$ by convexity and closure under integer multiples.
+
+We have $p=p_{\ge d}$.
+Otherwise the tail $p-p_{\ge d}$ lies outside $H$ by simplicity of $p$.
+Its absolute value is between $z$ and $r$, yet by induction has birthday at most $\iota(p)<\iota(r)$.
+This contradicts simplicity of $r$ on $[z,r]$.
+Also $t_d(p)\ne0$, since otherwise the translation argument with the weak ball in place of $H$ gives the same contradiction using $p+r$.
+By induction $\iota(t_d(p))\le\iota(p)<\iota(r)$.
+
+Choose a dyadic part of $d$ at most $r$.
+It exceeds $z$ and therefore has birthday at least $\iota(r)$.
+It cannot be $d$ by simplicity of $d$ in its class.
+Write it as $R/2$.
+Then $t_d(p)=kR$ by the grid estimate.
+Since $d$ is a prefix of $r$, hence of $z$, the trimmed interval argument gives $R$ gap $R-z$ and $R/2$ simplest on $[z,R/2]$.
+The head $p_{>d}$ also has gap $R-z$ by simplicity modulo the weak ball.
+Thus $p=p_{>d}+kR$ has this gap and $p+R/2$ is a proper prefix of $x$.
+Its weak-ball residual is $kR+R/2$, born at least as late as $r$, contradicting induction.
+Finally apply the residual bound to $x_{\ge d}$ modulo the weak ball and use $\iota(x_{\ge d})\le\iota(x)$.
+This also covers absent terms and recovers \cite[Lemma~4.2(2), p.~181]{vdDEhr00}.
+\end{proof}
+
+\paragraph{The pair estimate.}
+For pure terms we use \cite[Proposition~3.6, pp.~180--181]{vdDEhr00}.
+The formal reduction in \texttt{TermLengths.lean} still takes \texttt{CoefficientLift} as a premise.
+It passes from the birthday bound on a product of scale representatives to that on pure terms at those scales, the step of \cite[Lemma~3.5, pp.~179--180]{vdDEhr00}.
+The residual result uses no such premise.
+Given the pair estimate, a fiber of size $k$ has collected birthday at most $(\iota(x)\cdot_s\iota(y))\cdot_s k$ by the finite sum bound.
+The support order is at most $\iota(x)\cdot_s\iota(y)$, by the natural product bound on the ordered contributing pairs.
+Using $\omega$ for a common bound on $k$ gives the weak estimate in Theorem~\ref{surdiotapav} by \cite[Lemma~4.2(3), p.~181]{vdDEhr00}.
+
+\begin{revisionprop}\label{prop:collected-signs}
+For $z=xy$ define $q_d$ by $\iota(z_{>d})+_o q_d=\iota(z_{\ge d})$.
+The half-open intervals between these birthdays partition the sign positions of $z$ after empty intervals are discarded.
+Moreover $q_d>0$ exactly when the sum of coefficient products at $d$ is nonzero.
+\end{revisionprop}
+\begin{proof}
+The two heads are nested prefixes.
+They differ precisely when the collected coefficient is nonzero, by normal-form multiplication.
+At a limit of heads the sign word is their union.
+Indeed that union is a prefix of the limit head and lies in every earlier truncation coset by convexity.
+Thus it agrees at every scale at or above some term of the head, including intermediate zero coefficients.
+Simplicity of the head modulo the remaining tail forces equality.
+This proves coverage and disjointness.
+\end{proof}
+
+For exponents $b<a$ first reduction fails after translation by $c$ exactly when $\delta-a\le c\le\delta-b$ for some ordinal $\delta$, by Theorem~\ref{addredintervalfailure}.
+On a strictly decreasing sequence indexed by $\omega$, the least ordinal majorizing a term eventually stabilizes by well-ordering.
+After one further step all terms lie strictly below that same ordinal, with no ordinal between any two, endpoints included.
+Thus first-minus failure cannot recur indefinitely along such a translated row.
+If a retained minus had an earlier candidate sharing the initial word through that minus, the full coefficient sum at that candidate must vanish.
+A surviving candidate would delete the sign.
+Cancellation of one candidate does not rule out others or settle later coefficient-dependent reductions.
+
+\begin{revisionprop}\label{prop:uniform-product-prefix}
+Let $x,y\ne0$, $z=xy$ and $P=\rho(x)\cdot_s\rho(y)=\omega^\delta$.
+For the prefix $z_{\upharpoonright\xi}$ consisting of the first $\xi$ collected terms in support order,
+\[
+ \rho(z)\le P
+ \quad\Longleftrightarrow\quad
+ \exists N<\omega\ \forall\xi<\nu(z)\quad
+ \iota(z_{\upharpoonright\xi})\le P\cdot_o N .
+\]
+For scales $a,b$ put $A=x_{>a}$ and $B=y_{>b}$.
+Then
+\[
+ (xy)_{>ab}=(Ay+xB-AB)_{>ab}.
+\]
+\end{revisionprop}
+\begin{proof}
+The forward inequality says $\iota(z)<P\cdot_o\omega$.
+Choose one finite multiple bounding this birthday and hence every prefix birthday.
+Conversely at limit support every sign occurs in some proper prefix by Proposition~\ref{prop:collected-signs}.
+At successor support the head before the last term has surd at most $P$.
+Apply Theorem~\ref{surdiotapav} to the last term and Lemma~\ref{quasiultrametric} to their sum.
+A separate finite multiple for each prefix would allow their supremum to reach $P\cdot_o\omega$.
+For the identity the omitted product $(x-A)(y-B)$ lies in the weak ball at $ab$, even if the coefficient there cancels.
+Thus both sides have the same head.
+\end{proof}
+
+\begin{revisioncorollary}\label{cor:product-obstruction}
+In a counterexample of least natural sum of input birthdays, some proper input head must retain the full surd of its factor.
+\end{revisioncorollary}
+\begin{proof}
+Otherwise at every active output scale choose one contributing pair $a,b$.
+The three products in the identity have smaller input measure and hence surds strictly below $P$ by strict monotonicity in a factor with positive multiplier.
+Their signed sum has birthday below $P$, as does its head.
+Every proper output prefix occurs this way, so $N=1$ suffices, a contradiction.
+\end{proof}
+
+In particular an input with $\iota(x)=\rho(x)$ cannot supply that head.
+At any proper split of a minimal failure the residual must retain the full birthday, since otherwise both pieces would be shorter with no greater surd by Proposition~\ref{prop:residual-length}.
+For one finite support distributivity and the finite sum bound reduce the question to a pure term times an arbitrary series.
+The pure-pair estimate alone does not give this case.
+
+The stronger target $\iota(xy)\le\iota(x)\cdot_s\iota(y)$ would imply the surd bound by applying $S$.
+Testing on ordinal inputs forces natural product as a lower bound on any universal function of the two birthdays.
+For example $(\omega+1,2)$ has product birthday $\omega\cdot_o2+_o2$, exceeding even the larger ordinary product.
+One sufficient approach would assign to each output sign a pair of input sign positions so that between any earlier and later output sign at least one coordinate increases strictly.
+This orders a subset of the product compatibly with its coordinate order, so the natural product bounds its order type.
+A corresponding assignment only for support positions gives no such sign bound.
+The common finite prefix bound follows from Section~\ref{addendum:surd-proof}.
+The stronger sign assignment remains a possible route to the full birthday estimate.

@@ -1,0 +1,77 @@
+\subsection{Preliminary: Universal Embedding}\label{UE}
+We can endow the Class $\langle\cat{PG};+,-,\le\rangle$ with the structure of a partially ordered Abelian group, as the rest of Chapter 7 in \cite{ONAG} proceeds to show.
+Furthermore, $\cat{PG}$ is the universally embedding partially ordered abelian group in the sense that every partially ordered abelian group is isomorphic to some subgroup of $\cat{PG}$, as will be summarized below (see \cite{lurie2002} for further details).
+Precisely,
+\begin{theorem}\label{universallyembeddinggroup}
+Suppose that $S\subseteq S^\prime$ are two sets such that $S,S^\prime$ are partially ordered abelian groups, and $\phi:S\to \cat{PG}$ is an order-preserving homomorphism.
+Then there exists an order-preserving homomorphism $\phi^\prime:S^\prime\to \cat{PG}$ such that $\phi^\prime|_S=\phi$.
+\end{theorem}
+It is instructive to summarize Lurie's proof of Theorem \ref{universallyembeddinggroup}.
+To begin, Lurie proved a \emph{weak embedding theorem} where $S,S^\prime$ instead are partially ordered sets.
+This tracks with the approach employed in \cite{Ehr01,Ehr02,Ehr03,Ehr04,Ehr05} where the author studies structures which are initial subtrees in the s-hierarchy, which can be seen as a restriction of the implicit \emph{hereditary hierarchy} or \emph{h-hierarchy} employed by Lurie in \cite{lurie2002}.\\
+\begin{defn}
+Let $S\subsetneq \cat{PG}$ be a proper set of games.
+$S$ is \textbf{hereditary} if for every $G\in S$, $L_G\subseteq S$ and $R_G\subseteq S$.
+In particular, for any $S\subseteq \cat{PG}$ that is a proper set, we can always form a hereditary set $S^*\supseteq S$ by recursively adjoining all options of elements of $S$, and the options of those elements, and so on.
+\end{defn}
+Lurie uses the following lemma to guarantee the existence of a game G that allows for the extension of an order preserving homomorphism.
+\begin{lem}\label{hsets}
+Suppose $S\subsetneq \cat{PG}$ is a set of games such that $S=S^*$, and let $L,R\subset S$ such that
+\begin{enumerate}
+    \item $L$ is closed downward in $S$, i.e. if $y\le x$ and $x\in L$, then $y\in L$;
+    \item $R$ is closed upward in $S$, i.e. if $x\le y$ and $x\in R$, then $y\in R$;
+    \item $L\le R$, i.e. for all $x\in L$ and $y\in R$, $x\le y$.
+\end{enumerate}
+Now let $G=L_G|R_G$ be a game with $L_G:=S\backslash R$ and $R_G:=S\backslash L$.
+Then for any $x\in S$, $G\le x$ if and only if $x\in R$, and $x\le G$ if and only if $x\in L$.
+\end{lem}
+In order to prove the weak embedding theorem, one uses Zorn's lemma to reduce the problem of extending an embedding in general to extending the definition of the map by a single new element, as in Ehrlich \cite{Ehr01,Ehr02}, after one enlarges a partially ordered set $S$ into a hereditary set.\\
+For the strong embedding result, Lurie requires that a partially ordered set $S$ be enlarged so that it is both hereditary, but also enlarged in a way that accounts for the arithmetic of games.
+This enlargement is \textbf{justified} in the following sense:
+\begin{defn}
+Let $S$ be a subgroup of $\cat{PG}$.
+A \textbf{framing} of $S$ is a collection of subsets $S_i\subseteq S$, indexed by the integers, such that
+\begin{itemize}
+    \item $S_i+S_j\subseteq S_{i+j}$;
+    \item $g\in S_0$ if and only if $g\ge 0$.
+\end{itemize}
+If $S\subseteq S^\prime$ is a subgroup of $\cat{PG}$, then a framing of $S^\prime$ \textbf{extends} a framing of $S$ if $S_i=S_i^\prime\cap S$ for all $i\in \Z$.
+For a framed subgroup $S$ of $\cat{PG}$,  with $g\notin S_n$ for some $g\in S$ and $n>1$, the pair $(g,n)$ is \textbf{justified} if there exists an $x\in S_{-1}$ such that $g+x\notin S_{n-1}$.
+Similarly if $g\notin S_{-n}$, we say $(g,-n)$ is justified if there exists $x\in S_1$ such that $g+x\notin S_{-n+1}$.
+Any framed subgroup $S$ is called \textbf{justified} if whenever $g\notin S_n$, $n\ne -1,0,1$, then $(g,n)$ is justified in $S$.\end{defn}
+Lurie shows that for any framed subgroup $S$ of $\cat{PG}$ such that $g\notin S_n$ and $g\in S$, there is a framed subgroup of $\cat{PG}$ extending $S$ in which $(g,n)$ is justified.
+Having proved this, Lurie proceeds to show that any framed subgroup of $\cat{PG}$ can be extended to a justified, hereditarily framed subgroup.
+This entails that for any framed subgroup $S$, there exists a game $x$ such that $S_n=\{y\in S\mid nx\le y\}$ for every $n\in \Z$, which is necessary to prove Theorem \ref{universallyembeddinggroup}.
+Importantly, these operations are defined with respect to arbitrary combinatorial games, although our primary interest will be the restriction of these operations solely to the surreal numbers.\\
+% The \textbf{fundamental equivalence of combinatorial games} is defined by $G=H$ whenever $o(G+X)=o(H+x)$ for all combinatorial games $X$. \\
+We define surreal numbers as a subclass of $\cat{PG}$ as follows:
+\begin{defn} Inductively, we can define numbers as games $G=L_G|R_G$ whose left and right options are sets of numbers such that $L_G<R_G$.
+Precisely, we let $\sur$ be the subclass of $\cat{PG}$ defined by the following \textbf{simplicity rule}: if all options $G^L,G^R$ for a game G are numbers such that $G^L<G^R$, then $G=L_G|R_G$ is the simplest number such that $L_G<G<R_G$.
+\end{defn}
+This definition of simplicity can be restated by redefining $\cat{PG}$ and $\sur$ as follows:
+\begin{defn}
+With $\cat{PG}_0=\{0\}$, let \[\cat{PG}_{\alpha}=\{\game{G^L}{G^R}\mid L_G,R_G\subset \bigcup\limits_{\beta\in \alpha}\cat{PG}_\beta\},\] and set \[\cat{PG}:=\bigcup\limits_{\alpha\in \ord}\cat{PG}_\alpha\]
+Furthermore, letting $\sur_0=\cat{PG}_0$, let \[\sur_\alpha=\{\game{a^L}{a^R}: L_a<R_a \land L_a,R_a\subset \bigcup\limits_{\beta\in \alpha} \sur_\beta\}\] and set
+\[\sur=\bigcup\limits_{\alpha\in \ord}\sur_\alpha\]
+For a given game (number) $G$, we say the \textbf{birthday}, (or preferably \textbf{length}) of $G$ is the least $\alpha$ such that $G\in \cat{PG}_\alpha$, (respectively, $G\in \sur_\alpha$).
+Following Ehrlich \cite[Section~2, pp.~4--6]{Ehr02}, for surreal numbers $x,y$ write $x<_s y$, and say that $x$ is \textbf{simpler than} $y$, precisely when $x$ is a predecessor of $y$ in the surreal number tree.
+In the sign-sequence realization, this means that $x$ is a proper initial segment of $y$.
+Consequently, $\iota(x)<\iota(y)$, but the converse does not hold.
+The \textbf{canonical sign-sequence representation} of $G$ is
+\[
+ \begin{gathered}
+ G=\left\{L_s(G)\mid R_s(G)\right\},\\
+ L_s(G)=\{a\in\sur:a<_s G\land a<G\},\quad
+ R_s(G)=\{a\in\sur:a<_s G\land G<a\}.
+ \end{gathered}
+\]
+Both option families are sets, indexed by ordinals below $\iota(G)$; the cut identity is Ehrlich's Proposition~2.3(i) \cite[p.~6]{Ehr02}.
+Finally, the order relation involved in the definition above is simultaneously defined by induction at each stage $\alpha$ according to the definition given above. \end{defn}
+In turn, we have the following definitions recapitulating the idea that games can be understood in terms of numbers, courtesy of \cite{ONAG,Alling,CGT}:
+\begin{defn} Suppose $x\in\cat{PG}$.
+We say $x$ is a \textbf{number}\index{number} if $y^L<y^R$ for every subposition y of x, and every $y^L$ and $y^R$.
+An \textbf{ (omnific) integer}\index{omnific integer} is any number $a$ such that $a=\game{a-1}{a+1}$.
+We denote the Class of numbers and omnific integers by $\sur$ and $\Oz$ respectively.\footnote{ $\Oz$ is a maximal discretely ordered subring of $\sur$, and its fraction field is $\sur$; see \cite{ONAG} and \cite[Section~6.2, p.~14]{Ehr05} for the integer-part property.}\\
+Finally, let $\mathcal{I}\subset \cat{PG}$.
+We say $\mathcal{I}$ is an \textbf{interval}\index{interval} if whenever $x,y\in \mathcal{I}$ such that $y\le x$, and $y\le z \le x$, then $z\in \mathcal{I}$.
+\end{defn}

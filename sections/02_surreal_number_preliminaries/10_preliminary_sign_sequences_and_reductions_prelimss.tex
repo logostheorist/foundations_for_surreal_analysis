@@ -1,0 +1,309 @@
+\subsection{Preliminary: Sign Sequences and Reductions}\label{prelimss}
+The following results are a summary of Gonshor Chapter 5 \cite{Gonshor}, as well as some results of Ehrlich \& van den Dries \cite{Ehr01}, and Kuhlmann \& Matusinski \cite{2012arXiv1203.4538K}.
+While each author has their own preferred notation for concatenation and representing the sign sequence, I have opted to use notation keeping in line with Kunen \cite{Kunen}, Jech \cite{Jech}, and other more set-theoretically inclined authors \cite{Anush}.
+
+\begin{defn}
+Following Gonshor, a surreal number \(a\) can be regarded as a function from some ordinal \(\alpha\) to a set of cardinality 2.
+These functions are so that for two surreal numbers \(a,b\), we may \textbf{concatenate} them to form a third number, \(a\frown b\).
+The concatenation operation respects standard results on ordinal length, i.e.
+\[\iota(a\frown b)=\iota(a) \oplus \iota(b) \]
+as can be verified by an induction argument on the lengths of numbers.
+\end{defn}
+Whenever necessary, we will use \(\oplus\) to indicate ordinal addition, and \(\otimes\) to indicate ordinal multiplication.
+Otherwise, from context \(\alpha\beta\) and other string concatenations of Greek letters will indicate surreal multiplication.
+
+\begin{nota}
+Given a surreal number a, we will denote by (a) the sign sequence of \(a\), and write out the sign sequence as a sequence of ordered pairs \((\langle\alpha_\mu,\beta_\mu\rangle:\mu\in \phi a)\), where \(\phi a \in \ord\) denotes the number of pairs of signs in a.
+Note, if \(\alpha_\mu=0\), then \(\mu=0\) or \(\mu\in Lim(\ord)\), and if \(\beta_\mu=0\), then \(\mu\) is the maximum element in \(\phi a\), i.e. the sequence terminates at \(\mu\).
+\end{nota}
+\begin{defn}
+Given \(a\in \sur\), let \(a^+\) denote the total number of \(+\) appearing in the sign sequence of \(a\), so
+\[a^+=\bigoplus\limits_{\mu}\alpha_\mu\] 
+as an ordinal sum.\\
+
+Given \(a\in \sur_{>0}\), define \(a^\flat\) to be the surreal number attained by omitting the first \(\oplus\) sign. \\
+
+Given \(a\in \sur_{<0}\), define \(a^\sharp\) to be the surreal number attained by omitting the first \(\ominus\) sign.\\
+
+Given a surreal number \(a=\sum\limits_{i\in \nu a}\omega^{a_i}r_i\) in normal form, we define the \textbf{reduced sequence} \((a_i^o| i\in \nu a)\) by omitting \(\ominus\) from the following sign sequences:
+\begin{itemize}
+\item given \(\gamma\in \ord\), if \(a_i(\gamma)=\ominus\) and there exists \(j<i\) such that \(a_j(\delta)=a_i(\delta)\) for all \(\delta\le \gamma\), then omit the \(\gamma^{\text{th}}\) \(\ominus\);
+\item if \(i\) is a successor, \(a_{i-1}\frown \ominus\sqsubseteq a_i\) and if \(r_{i-1}\) is not a dyadic rational, then omit \(\ominus\) after \(a_{i-1}\) in \(a_i\).
+\end{itemize}
+\end{defn}
+
+The following theorems provide a concise overview of the sign sequence lemma, as well as the sign sequence of generalized epsilon numbers, and the proofs found in \cite{Ehr01}.
+
+\begin{theorem}\label{signsequencetheorem}
+For $a=0$ we have $\phi a=0$ and the sign sequence of $\omega^a$ is the single pair $\langle 1,0\rangle$.
+For $a\ne0$ write $(a)=(\langle\alpha_i,\beta_i\rangle)_{i<\phi a}$ and put $\gamma_i=\bigoplus_{j\le i}\alpha_j$.
+Then, with ordinal arithmetic,
+\[
+ (\omega^a)=\frown_{i<\phi a}\langle A_i,\omega^{\gamma_i+1}\otimes\beta_i\rangle,
+ \qquad A_i=\begin{cases}
+ \omega^{\gamma_i}&i=0\text{ or }\alpha_i>0,\\
+ 0&\text{otherwise}.
+ \end{cases}
+\]
+\end{theorem}
+\begin{proof}
+By Gonshor's individual sign rule \cite[Theorem~5.11(a), p.~80]{Gonshor}, begin with one plus.
+Each input sign preceded by $p$ pluses contributes $\omega^{p+1}$ copies of itself.
+This gives the assertion at zero.
+For a nonempty plus run of length $\alpha_i$ preceded by $q$ pluses, the sum of the lengths is
+$\bigoplus_{\xi<\alpha_i}\omega^{q+\xi+1}=\omega^{q+\alpha_i}=\omega^{\gamma_i}$,
+by absorption at successors and continuity at limits.
+The first such run absorbs the initial plus if $\alpha_0>0$.
+If $\alpha_0=0$, the initial plus alone gives $A_0=1$.
+Every later empty plus run contributes zero.
+Throughout the following minus run the plus count stays at $\gamma_i$, giving the stated ordinal product.
+\end{proof}
+
+\begin{theorem}\label{signsequencereal}
+Given a positive real \(r\) with sign sequence \((\langle \rho_i,\sigma_i\rangle)\), the sign sequence of \(\omega^ar\) is
+\[(\omega^a)\frown\langle\omega^{a^+}\rho_0^\flat,\omega^{a^+}\sigma_0\rangle\frown(\langle\omega^{a^+}\rho_i,\omega^{a^+}\sigma_i\rangle: 0<i\le \iota r)\]
+with \(\omega^{a^+}\rho\) and \(\omega^{a^+}\sigma\) being the standard ordinal multiplication (with absorption).
+
+If \(r\) is a negative real, we reverse the signs.
+\end{theorem}
+
+\begin{theorem}\label{signsequencereduced}
+Given \(a=\sum\limits_{i\in\nu a} \omega^{a_i}r_i\),
+\[(a)=\frown_{i\in\nu a}(\omega^{a_i^o}r_i)\]
+\end{theorem}
+\begin{corollary}\label{keycor} For all \(a\in \sur\), with Conway normal form \(\sum\limits_{i\in \nu a}\omega(a_i)r_i\), we have \[\iota(a)=\bigoplus\limits_{i\in \nu}\iota(\omega(a_i^o)r_i)\]
+\end{corollary}
+\begin{proof}
+This follows directly from \(\iota(a\frown b)=\iota(a)\oplus \iota(b)\), and by induction on \(\nu a\).
+\end{proof}
+The following theorem is a combination of theorems 9.5 and 9.6 in \cite{Gonshor}
+\begin{theorem}\label{signsequenceepsilon} We say that $a\in\sur$ is an (general) \textbf{epsilon number}\index{epsilon number} if $\omega^a=a$.
+Further,
+\begin{enumerate}
+\item \(a=\frown_{\phi a}\langle\alpha_i,\beta_i\rangle\) is an epsilon number if and only if \(\alpha_0\ne 0\), all \(\alpha_\mu\ne 0\) are ordinary epsilon numbers such that \(\alpha_\mu> \sup\limits_{\lambda\in\mu}\alpha_\lambda\), and \(\beta_\mu\) is a multiple of \(\omega^{\alpha_\mu\omega}\) for all \(\alpha_\mu\ne 0\), and a multiple of \(\omega^{\gamma_\mu\omega}\) for $\gamma_\mu=\bigoplus\limits_{i\le \mu}\alpha_i$ whenever $\alpha_\mu=0$.
+\item For $a=0$, the sign sequence of $\e(a)$ is the single pair $\langle\e_0,0\rangle$.
+For $a\ne0$ and $\mu<\phi a$, put $\gamma_\mu(a)=\bigoplus_{\nu\le\mu}\alpha_\nu(a)$.
+Then, with ordinal arithmetic,
+\[
+ \alpha_\mu(\e(a))=
+ \begin{cases}
+ \e_{\gamma_\mu(a)} & \mu=0\text{ or }\alpha_\mu(a)>0,\\
+ 0 & \text{otherwise},
+ \end{cases}
+ \qquad
+ \beta_\mu(\e(a))=(\e_{\gamma_\mu(a)})^\omega\otimes\beta_\mu(a).
+\]
+See the proof of Corollary~\ref{veblensignsequence} at $\delta=1$.
+\end{enumerate}
+\end{theorem}
+We give the fixed point test of Gonshor \cite[p.~133, Theorem~9.7]{Gonshor} in the pair notation above.
+\begin{theorem}\label{fixpointsignsequence}
+Let $f:\sur\to\sur$ and $g,h:\ord\to\ord$, with $g$ strictly increasing and continuous, its values powers of $\omega$, and $h$ everywhere positive.
+Fix $a\in\sur$ and write $\alpha_\mu=\alpha_\mu(a)$, $\beta_\mu=\beta_\mu(a)$ and $\gamma_\mu=\bigoplus_{i\le\mu}\alpha_i$.
+For each $\mu<\min\{\phi a,\phi(f(a))\}$ suppose that $\alpha_\mu(f(a))=g(\gamma_\mu)$ and $\beta_\mu(f(a))=h(\gamma_\mu)\otimes\beta_\mu$.
+Then $f(a)=a$ if and only if $\phi(f(a))=\phi a$ and for every $\mu<\phi a$ there is an ordinal $\xi_\mu$ such that
+\[g(\alpha_\mu)=\alpha_\mu,\qquad \sup_{i<\mu}\alpha_i<\alpha_\mu,\qquad \beta_\mu=h(\gamma_\mu)^\omega\otimes\xi_\mu.\]
+All operations on block lengths here are ordinal operations.
+\end{theorem}
+\begin{proof}
+At a fixed point the counts agree.
+Since $g$ dominates the identity, $\alpha_\mu=g(\gamma_\mu)\ge\gamma_\mu\ge\alpha_\mu$.
+Hence $\gamma_\mu=\alpha_\mu=g(\alpha_\mu)>0$.
+The sum before $\mu$ is strictly below $\alpha_\mu$, for otherwise appending $\alpha_\mu$ would exceed it.
+This sum bounds the supremum of the earlier lengths.
+Conversely, under the first two conditions, induction gives $\gamma_\mu=\alpha_\mu$.
+Indeed the preceding sum is zero initially, the last preceding length at a successor, and the supremum of earlier lengths at a limit.
+In every case the additively indecomposable $\alpha_\mu$ absorbs it on the left.
+Thus the plus lengths agree.
+For $k=h(\gamma_\mu)$ the solutions of $k\otimes\beta=\beta$ are precisely $k^\omega\otimes\xi$.
+This is clear for $k=1$.
+For $k>1$, $k\otimes k^\omega=k^\omega$.
+Write $\beta=(k^\omega\otimes\xi)\oplus\rho$ with $\rho<k^\omega$.
+Canceling the common initial summand gives $k\otimes\rho=\rho$.
+A positive such $\rho$ would dominate every $k^n$ for $n<\omega$ by induction, a contradiction.
+Thus the third condition is exactly agreement of the minus lengths.
+Equal counts and equal lengths determine the same word, including the empty word.
+\end{proof}
+We now derive the block lengths directly from the fixed point construction of Section~\ref{Veblen}.
+\begin{corollary}\label{veblensignsequence}
+Write $\Phi_\delta$ for Gonshor's surreal maps and $\varphi_\delta$ for the ordinal hierarchy, beginning with $\varphi_0(\xi)=\omega^\xi$.
+All arithmetic on lengths and indices is ordinal arithmetic.
+\begin{enumerate}
+\item $\Phi_0(a)=\omega^a$.
+\item $\Phi_1(a)=\e(a)$.
+\item Let $\delta>1$.
+For completeness, at $a=0$ the sign sequence of $\Phi_\delta(a)$ is the single pair $\langle\varphi_\delta(0),0\rangle$.
+For $a\ne0$ put $\gamma_\mu=\bigoplus_{\nu\le\mu}\alpha_\nu(a)$ and $q_\mu=\varphi_\delta(\gamma_\mu)$.
+Then
+\[
+ (\Phi_\delta(a))=\frown_{\mu<\phi a}
+ \langle A_\mu,\ q_\mu^{\omega^\delta}\otimes\beta_\mu(a)\rangle,
+ \qquad
+ A_\mu=
+ \begin{cases}
+ q_\mu&\mu=0\text{ or }\alpha_\mu(a)>0,\\
+ 0&\text{otherwise}.
+ \end{cases}
+\]
+\end{enumerate}
+\end{corollary}
+\begin{proof}
+The first two identifications are the initial steps of Gonshor's construction.
+We prove the last rule simultaneously for all positive levels.
+We use the \hyperref[proof:gonshor-veblen]{ordinal agreement} proved in Section~\ref{Veblen}, which is independent of the present calculation.
+In particular it gives the word at zero.
+
+Write $p(x)$ for the ordinal count of plus signs in $x$.
+We shall show that each $\Phi_\delta$ preserves unions of nonempty chains of proper prefixes and that appending a single sign to $x$ appends a constant run of that sign to $\Phi_\delta(x)$.
+Its length, with $p=p(x)$, is
+\[
+ P_\delta(p)=\varphi_\delta(p+1)\quad\text{for plus},\qquad
+ M_\delta(p)=
+ \begin{cases}
+ \omega^{p+1}&\delta=0,\\
+ \varphi_\delta(p)^{\omega^\delta}&\delta>0
+ \end{cases}
+ \quad\text{for minus}.
+\]
+At level zero these assertions follow from the initial plus and the individual sign rule of Gonshor \cite[Theorem~5.11(a), p.~80]{Gonshor}.
+Indeed each sign contributes $\omega^{p+1}$ copies of itself, where $p$ counts preceding pluses.
+The partial concatenations exhaust the word at a limit.
+
+Here are two consequences at any level $b$ where the assertions hold.
+First, $p(\Phi_b(x))=\varphi_b(p(x))$.
+At zero use ordinal agreement.
+A minus does not change the count.
+A plus contributes $\varphi_b(p+1)$, a power of $\omega$ which absorbs the smaller previous count on the left.
+At limits take suprema and use normality.
+Second, appending $t>0$ identical signs gives a run of length
+\[
+ \varphi_b(p+t)\quad\text{for plus},\qquad
+ M_b(p)\otimes t\quad\text{for minus}.
+\]
+Indeed the successive plus contributions absorb their predecessors, whereas the minus multiplier stays constant.
+Normality and continuity of ordinal multiplication in its right argument give the limit cases.
+
+Fix $\delta>0$ and assume the assertions at each $b<\delta$.
+By Gonshor's construction \cite[Theorems~9.4 and 9.4a]{Gonshor}, $\Phi_\delta$ is strictly increasing and maps onto the common fixed points of these earlier functions.
+It preserves prefixes.
+Indeed, if $x$ is a prefix of $y$, the canonical sides of $x$ bracket $y$.
+In the cut for $\Phi_\delta(x)$ the corresponding sides bracket $\Phi_\delta(y)$ by monomial dominance and strict increase of the earlier compositions, which fix $\Phi_\delta(y)$.
+Apply simplicity.
+The map reflects prefixes as well.
+For every proper prefix $u$ of $x$, comparison of $\Phi_\delta(u)$ with any extension of $\Phi_\delta(x)$ has the same direction as its comparison with $\Phi_\delta(x)$.
+Strict increase and the canonical cut of $x$ now give reflection.
+
+If $x$ is the union of such a chain, the union of their images is a prefix of $\Phi_\delta(x)$.
+It is fixed by every earlier map by the induction hypothesis.
+Its preimage is a prefix of $x$ extending the entire chain, hence equals $x$.
+This proves preservation of the union, with no terminal run added.
+
+We prove the single sign rule by induction on input length, maintaining $p(\Phi_\delta(x))=\varphi_\delta(p(x))$ by the count argument above.
+Put $q=\varphi_\delta(p)$.
+Since $\Phi_\delta(x)$ is fixed by every earlier map, a constant continuation of positive length $t$ is a common fixed point precisely when its length is unchanged by each earlier run rule.
+The shortest such continuation of a given sign is the image of the corresponding child of $x$.
+Indeed, its preimage extends $x$ on that side, so the image of the child is an initial segment of the continuation.
+It too is a proper extension and a common fixed point.
+
+For a plus the equations are $\varphi_b(q+t)=t$ for every $b<\delta$.
+Since $\varphi_0$ dominates the identity, $q+t=t$ and $t>q$.
+Thus $t$ is a common ordinal fixed point above $q$.
+The first such point is $\varphi_\delta(p+1)$, which absorbs $q$ and solves the equations.
+
+For a minus the equations are $M_b(q)\otimes t=t$ for all $b<\delta$.
+Since $\omega^q=q$ and $\varphi_b(q)=q$, we have
+\[
+ q^{\omega^b}\le M_b(q)\le q^{\omega^b+1}.
+\]
+For $b=0$ the multiplier is $q\otimes\omega$ and for $b>0$ the lower bound is exact.
+Since $\omega^b+1<\omega^\delta$, the upper bound gives $M_b(q)\otimes q^{\omega^\delta}=q^{\omega^\delta}$ by absorption of exponents.
+Conversely, a positive solution dominates every finite power of $q^{\omega^b}$ by induction, hence dominates
+\[
+ (q^{\omega^b})^\omega=q^{\omega^{b+1}}.
+\]
+At a successor level use its predecessor for $b$.
+At a limit level take the supremum over $b<\delta$.
+In both cases the least solution is $q^{\omega^\delta}$.
+This completes both inductions.
+
+Finally group the sign contributions into the input pairs.
+The initial $\varphi_\delta(0)$ pluses are absorbed by a nonempty first plus run and remain when the first sign is minus.
+At a nonzero limit of pairs the previous images exhaust the image of the prefix.
+An empty plus run there contributes nothing, while the following minuses still use the full cumulative count $\gamma_\mu$.
+Every actual sign contributes a nonempty run of its own sign.
+Thus the indicated boundaries exhaust the output and give precisely the stated pairs.
+\end{proof}
+Finally, the following results from Chapter 6 of \cite{Gonshor} and \cite{Ehr01}.\\
+\begin{fact}\label{iotafacts}
+Supposing that \(\iota(a)\le \iota(b)\le \iota(c)\):
+\begin{enumerate}
+\item \(\iota(a+b)\le \iota(a) + \iota(b)\);
+\item \(\iota(ab)\le 3^{\iota(a) + \iota(b)}\);
+\item \(|\iota(a^{-1})|\le \aleph_0|\iota(a)|\);
+\item For \(a\in\sur\backslash \mathbb{D}\), then \(|\iota(\omega(a))|=|\iota(a)|\);
+\item For $a\ne0$ and $r\in\R^\times$, $|\iota(\omega^a r)|=|\iota(\omega^a)|$ \cite[Lemma~6.2, p.~98]{Gonshor}.
+\item If \(\omega(b)r\) is a term in the normal from of \(a\), then \(\iota(\omega(b))\le \iota(a)\);
+\item For $a=\sum_{\alpha<\beta}\omega(a_\alpha)r_\alpha$ in normal form, $|\beta|\leq\max\{\aleph_0,|\sup_{\alpha<\beta}\iota(a_\alpha)|\}$, where we take the ordinal supremum before passing to its cardinality.
+For finite support this is immediate.
+\item For \(a=\sum\limits_{\alpha\in \beta}\omega(a_\alpha)r_\alpha\), then \(|\iota(a)|\le|\mbox{lub}_{\alpha\in \beta}\iota(a_\alpha),\omega|\);
+\item For \(a=\sum\limits_{\alpha\in \beta}\omega(a_\alpha)r_\alpha\) and \(\mbox{lub}_{\alpha\in \beta}(|\beta|,|\iota(a_\alpha)|,\aleph_0)\le \kappa\), then \(|\iota(a)|\le \kappa\).
+\item The set of surreals with lengths less than a fixed ordinal \(\epsilon\) number form a subfield of surreal numbers;
+\item For \(a_1,\hdots,a_n\) arbitrary surreal numbers and \(r_1,\hdots, r_n\) rational numbers, then \(|\iota(\sum r_ia_i)|\le |\max \iota(a_i)|\aleph_0\).
+\item In the proof of Gonshor's Theorem~6.4 suppose that $\alpha$ bounds the birthdays of the coefficients of the odd-degree polynomial and $\kappa=|\alpha|$ is infinite. The least epsilon number above $\alpha$ has cardinality $\kappa$ and bounds the birthdays of the exponents in the normal form of the constructed root \cite[pp.~102--103]{Gonshor}.
+\item For every infinite cardinal $\kappa$, the surreals $a$ with $|\iota(a)|\le\kappa$ form a real closed field \cite[p.~103]{Gonshor}.
+In particular, $|\iota(a)|\le\aleph_0$ is equivalent to $\iota(a)<\omega_1$, so all countable ordinal birthdays are included. For uncountable $\kappa$ the same holds with $|\iota(a)|<\kappa$.
+Indeed each finite tuple in this strict cut belongs to the field for the weak bound $\lambda$, where $\lambda$ is the maximum of $\aleph_0$ and the birthday cardinalities of the tuple.
+Since $\lambda<\kappa$, field operations, square roots of positive elements and roots of odd-degree polynomials can all be taken in such a field.
+At $\kappa=\aleph_0$ the strict cut consists of the dyadic rationals and omits $1/3$.
+\item For dyadic rationals \(a>0\), \(\iota(a)=\iota([a])+\iota(a-[a])\) where \([a]\) denotes the natural number part of \(a\);
+\item For \(a,b\in \R\), \(\iota(ab)\le \iota(a)\iota(b)\);
+\item Let \(x,y\in \sur\), and \(0<r\in \R\), then we have:
+\begin{enumerate}
+    \item 
+ \((x+y)^{+} \le x^+ + y^+\);
+%\item \(\iota(\omega^x)=\omega^{x^+}\alpha=\omega^{x^+}\chi a\) for some ordinal
+%\(\alpha=\chi a>0\). Specifically, we let $\chi:\sur\to \ord$ be the mapping which sends $a$ to the corresponding $\alpha$. We will define this in Section \ref{the chi map} ;
+\item $\iota(\omega^{x}r)=\iota(\omega^{x})\oplus \omega^{x^+}\otimes\iota(r^\flat)$
+\item If \(r\) is a dyadic rational, then \(\iota(\omega^x r)=\iota(\omega^x)+\omega^{x^+}\iota(r^\flat)\);
+\item if r is not a dyadic rational, then \(\iota(\omega^{x}r)=\iota(\omega^x)+\omega^{x^+}(\omega-m)\) where $m\in \omega$ is the coefficient of $\omega^{x^+}$ in the Cantor normal form of $\iota(\omega(x))$.
+\end{enumerate}
+
+\item For all surreal numbers x and y such that \(\iota(\omega^x\omega^y)\le \iota(\omega^x)\iota(\omega^y)\),
+then for all \(r,s\in \R\), \[\iota((\omega^xr)(\omega^ys))\le
+    \iota(\omega^xr)\iota(\omega^ys)\]
+\item If \(a=\omega^xr\) and \(b=\omega^ys\), then \(\iota(ab)\le \iota(a)\iota(b)\).
+\item For all \(a\), \(\iota(a)\le \iota(\omega^a)\le \omega^{\iota(a)}\);
+\item For all \(a\), \(\nu a\le \iota a\);
+\item For all \(\alpha\in \nu a\), \(\iota(\omega^{a_\alpha}r_\alpha)\le \iota(a)\);
+\item If \(\xi\in \ord\) such that \(\iota(\omega^{a_\alpha}r_\alpha)\le \xi\) for all \(\alpha\in \nu (a)\), then \(\iota(a)\le \xi\nu(a)\).
+\item For any surreal numbers a and b, \(\iota(ab)\le \omega\iota(a)^2\iota(b)^2\)
+\end{enumerate}
+\end{fact}
+  Reductions were first introduced in \cite{Gonshor} as part of the proof the sign sequence theorem.\footnote{See Ch. 5 Section E of \cite{Gonshor} for further details.
+  Specifically the sign sequence theorem is Theorem 5.12.}
+  We summarize the content of the sign sequence theorem below with the following definition:
+  \begin{defn}
+  Given any surreal number $a\in \sur$ with Conway normal form $\sum\limits_{\nu a}\omega(a_i)r_i$, we define the \textbf{reduced sequence} of a, denoted by $(a_i^o)$, from the sequence of exponents $(a_i)$ as follows:
+  \begin{enumerate}
+      \item for every $x\in \ord$, if $a_i(x)=\ominus$ and there is $j<i$ such that for all $y\le x, a_j(y)=a_i(y)$, then we omit the $x^{th}$ $\ominus$ symbol from $a_i$ when forming $a_i^o$;
+      \item if $i=j+1$ and $a_j\frown\ominus\sqsubseteq a_i$, and $r_j\in \R\backslash \D$, then we omit the $\ominus$ after $a_j$ when forming $a_i^o$.
+  \end{enumerate}
+\end{defn}
+\begin{rem}
+  In \cite{Gonshor}, the reduction of a surreal number is denoted by $a^o$.
+  Throughout this dissertation, we will denote by $b^oa$ that $b$ has been reduced relative to a specific $a$.
+  For Rule~I take the union of the common heads of $b$ with the earlier exponents and delete the minus signs of $b$ in that union.
+  One earlier exponent suffices if its common head with $b$ is the whole union.
+  For example, consider the descending sequence of all-minus words of lengths $1,2,\ldots$ followed by the all-minus word $b$ of length $\omega$.
+  Every minus of $b$ is shared with some earlier exponent, although no one earlier exponent shares them all.
+  Rule~II applies only with the immediate predecessor, when it exists and the coefficient and sign conditions above hold.
+\end{rem}
+   From this definition of reductions internal to a given sequence of descending surreal numbers, we  define a binary relation $\backpropto$ as follows:
+ \begin{defn}Let $(a,r)$ and $(b,s)$ be elements of $(\sur\times\R^\times)\backslash(\ord\times \D)$.
+ We say $(b,s)$ is \textbf{reduced relative to} $(a,r)$, and denote this\footnote{Throughout the dissertation we will use $(b,s)^o(a,r)$ and $b^oa$ to denote the surreal number formed by reduction, in contrast to the relation that one number is reduced relative to another number.} by $\reducedrel{(b,s)}{(a,r)}$, if $a > b$ %$\sgn(r)=\sgn(s),$
+ and either of the following conditions hold:
+ \begin{enumerate}
+     \item \[\exists x \in \ord\forall y\le x( b(x)=\ominus \land a(y)=b(y))\]
+     \item \[((a\frown\ominus) \sqsubseteq b )\land r\in \R\backslash \D\]
+ \end{enumerate}
+ \end{defn}

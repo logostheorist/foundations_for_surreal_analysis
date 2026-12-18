@@ -1,0 +1,24 @@
+-- Log-atomic maps
+-- Match the supplied exponential and logarithmic hypotheses before specializing the recursions. See Addendum 18 for invariant heights.
+
+import SurrealAnalysis.Atomic.AtomicCuts
+import SurrealAnalysis.Atomic.OrdinalGrowth
+import SurrealAnalysis.Atomic.LogAtomic
+import SurrealAnalysis.Atomic.NegativeKappa
+import SurrealAnalysis.Atomic.P2SignAtomicFamily
+import SurrealAnalysis.Atomic.P2SignAtomicRep
+import SurrealAnalysis.Atomic.P2SignAtomicExp
+import SurrealAnalysis.Atomic.P2SignKappa
+import SurrealAnalysis.Atomic.P2SignAtomicLevel
+import SurrealAnalysis.Atomic.P2SignAtomicGrowth
+import SurrealAnalysis.Atomic.P2SignAtomicClasses
+import SurrealAnalysis.Atomic.P2SignAtomicMonomial
+import SurrealAnalysis.Atomic.P2SignLambda
+import SurrealAnalysis.Atomic.P2SignAtomicSimple
+import SurrealAnalysis.Atomic.P2SignAtomicFibres
+import SurrealAnalysis.Atomic.P2SignAtomicOmission
+import SurrealAnalysis.Atomic.P2SignLambdaShift
+import SurrealAnalysis.Atomic.P2AtomicConcrete
+import SurrealAnalysis.Atomic.P2AtomicSpectrum
+import SurrealAnalysis.Atomic.P2ExpPair
+import SurrealAnalysis.Atomic.P2ExpClosureInputs

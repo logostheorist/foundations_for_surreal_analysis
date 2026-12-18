@@ -1,0 +1,21 @@
+-- Initial representations and intervals
+-- Distinguish an initial representation from an elementary embedding and from a claim about all models of a theory.
+
+import SurrealAnalysis.Initial.Intervals
+import SurrealAnalysis.Initial.P2B107Coverage
+import SurrealAnalysis.Initial.InitialOrders
+import SurrealAnalysis.Initial.OrderPatterns
+import SurrealAnalysis.Initial.P2CuestaTreeCode
+import SurrealAnalysis.Initial.P2CuestaTreeFull
+import SurrealAnalysis.Initial.P2CuestaTreeIntersection
+import SurrealAnalysis.Initial.P2CuestaIntervals
+import SurrealAnalysis.Initial.P2CuestaInitial
+import SurrealAnalysis.Initial.P2CuestaDivisible
+import SurrealAnalysis.Initial.P2CuestaInitialField
+import SurrealAnalysis.Initial.P2CuestaFiltration
+import SurrealAnalysis.Initial.P2CuestaPowerOptions
+import SurrealAnalysis.Initial.P2CuestaSignTransfer
+import SurrealAnalysis.Initial.P2CuestaInitialRoots
+import SurrealAnalysis.Initial.P2CuestaSmallFields
+import SurrealAnalysis.Initial.P2CuestaGroupGraph
+import SurrealAnalysis.Initial.P2CuestaGroupEmbedding

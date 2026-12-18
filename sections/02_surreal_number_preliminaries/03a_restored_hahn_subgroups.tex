@@ -1,0 +1,27 @@
+% Restoration 2026-12-08; accepted dissertation printed pp. 48--49; main.tex lines 979--1002.
+The above definitions are intended to track with those we establish for Hahn fields.
+As an aside, we introduce the following important properties for distinguished subfields of a Hahn field $\R((t^\Gamma))$ with value group $\Gamma$.
+\begin{defn}
+Let $\Gamma$ be an ordered class.
+We let $\R((t^\Gamma))_{\ord}$ denote the ordered \textbf{Hahn group} of formal power series consisting of all formal power series of the form $\sum\limits_{\alpha\in \beta}t^{s_\alpha}r_\alpha$, where $(s_\alpha)_{\alpha\in\beta}$ is a possibly empty descending sequence of elements of an ordered class $S$, and $r_\alpha\in \R^\times$ for each $\alpha$.
+We call $\Gamma$ the \textbf{value class} of $\R((t^\Gamma))_\ord$.
+If $\Gamma$ is an ordered abelian group, then $\Gamma$ is the \textbf{value group}\index{value group}, and $\R((t^\Gamma))_\ord$ is a \textbf{Hahn field}\index{Hahn field}.
+
+For subclasses $S\subset \Gamma$, let $t^S$ denote $\{t^s\colon s \in S\}$.
+A subgroup (subfield) $G\subset \R((t^\Gamma))_\ord$ is \textbf{cross-sectional} if $\{t^g\colon g\in \Gamma\}\subset G$.
+
+For an element $x\in \R((t^\Gamma))_\ord$, where $x=\sum\limits_{\alpha\in \beta}t^{y_\alpha}r_\alpha$, we say $y$ is a \textbf{truncation} of $x$ if $y=\sum\limits_{\alpha\in \gamma}t^{y_\alpha}r_\alpha$ with $\gamma\le \beta$.
+
+A subgroup (subfield) $G\subset \R((t^\Gamma))_\ord$ is \textbf{truncation closed} if every truncation of every member of $G$ is a member of $G$.
+\end{defn}
+
+We now cite Theorem 1 from \cite{Ehr-Kap2018}, which will be of great importance for our subsequent model theoretic work.
+
+\begin{theorem}\label{ehrkapinitialgroup}
+An ordered abelian group is isomorphic to an initial subgroup of $\sur$ if and only if it is isomorphic to a truncation closed, cross-sectional subgroup $G$ of a power series group $\R((t^\Gamma))_\ord$, where
+\begin{enumerate}
+    \item $\Gamma$ is isomorphic to an initial ordered subclass of $\sur$;
+    \item every y-coefficient group $\R_y=\{r\in \R\colon rt^y\in G\}$ of $G$ is an initial subgroup of $\R$;
+    \item $\D\subseteq \R_y$ for all $x,y\in \Gamma$ where $y\in R_x$.
+\end{enumerate}
+\end{theorem}

@@ -1,0 +1,101 @@
+\subsection{Primitive Characteristic functions and other definable functions}\label{primitivecharacteristicfunctions}
+Recall the genetic unit-step function
+\[
+U(t):=\game{\cfrac{t}{1+t^2}}{},
+\]
+which is $0$ for $t<0$ and $1$ for $t\geq 0$.
+We can define arbitrary step-functions as follows:
+\begin{defn}\index{step-functions}
+For every $a\in \sur$,
+\[\chi_{\ge a}(x):=U(x-a)\]
+\[\chi_{>a}(x):=1-U(a-x)\]
+\[\chi_{<a}(x):=1-U(x-a)\]
+\[\chi_{\le a}(x):=U(a-x)\]
+\[\chi_{=a}(x):=\chi_{\le a}(x)\chi_{\ge a}(x)\]
+\[\chi_{\ne a}(x):=\chi_{<a}(x)+\chi_{>a}(x)\]
+and if $X$ is a finite set of points $x_0,\hdots x_n$
+\[\chi_X=\sum_{i\in [n]} \chi_{x_i}\]
+Further, for $I=[a,b]$, we can define $\chi_I=\chi_{\ge a}\chi_{\le b}$, and similarly for the half-open and open interval cases.
+\end{defn}
+To verify the unit step, put $q(t)=t/(1+t^2)$.
+If $t<0$, then
+\[
+-1<q(t)<0,
+\]
+whereas if $t\geq0$, then
+\[
+0\leq q(t)<1.
+\]
+The strict bounds follow from $t^2+t+1=(t+\frac12)^2+\frac34>0$ and $t^2-t+1=(t-\frac12)^2+\frac34>0$.
+Simplicity therefore gives $U(t)=0$ in the first case and $U(t)=1$ in the second.
+The option term $q(t)$ is independent of the choice of Left and Right representatives of $t$, so the Left option set is unchanged under a change of representation; the Right option set is empty.
+Thus $U$ has the uniformity property, and its order condition on the empty Right option set is vacuous.
+Since translations, negation, addition, and multiplication are genetic operations, each characteristic function displayed above is genetic.
+
+Furthermore, given $(I_j)_{j\in [n]}$, and $g_j$ are also genetic functions, then
+\[f=\sum_{j\in[n]}g_j\chi_{I_j}\]
+is genetic.
+The ranks of characteristic functions measure their bounded outputs, not the syntactic complexity of a formula defining the underlying Class.
+\begin{corollary}\label{vrdefinablecharacteristcs}
+For a definable Class $E\subseteq\sur$, the total characteristic Class function satisfies $VR(\chi_E)=0$, with every partial Veblen rank zero.
+This does not imply equality with the syntactic rank of a defining formula.
+\end{corollary}
+\begin{proof}
+Every output is $0$ or $1$, of length less than every epsilon height.
+Thus every epsilon-input growth rank is zero.
+\end{proof}
+\begin{revisioncorollary}\label{cor:bvr-characteristic-functions}
+For the same $E$, $BVR(\chi_E)=0$, with every partial BVR zero.
+\end{revisioncorollary}
+\begin{proof}
+Its outputs $0,1$ lie in every epsilon input tree, so it maps each such tree into itself.
+For example, $E=\{x:x\ge\epsilon_0\}$ has a defining formula containing the constant $\epsilon_0$, whose constant-function VR is $1$, although $VR(\chi_E)=0$.
+No intrinsic rank of $E$ is defined by choosing a presentation of its formula.
+\end{proof}
+The unit step also gives the maximum and minimum of two numbers.
+By the finite-arity convention preceding Corollary~\ref{genebounds}, a binary operation preserves level zero if it maps $K^2$ into $K$ for every $K=\sur(\epsilon_\gamma)$.
+\begin{defn}
+Put
+\[
+ M(x,y)=y+(x-y)U(x-y).
+\]
+\end{defn}
+\begin{prop}
+$M$ is the genetic maximum function and preserves level zero.
+\end{prop}
+\begin{proof}
+The formula composes the coordinate projections, subtraction, the unit step, multiplication and addition.
+If $x<y$, the step vanishes and $M(x,y)=y$.
+If $x\ge y$, the step is $1$ and $M(x,y)=y+(x-y)=x$.
+In particular $M(x,x)=x$.
+The output belongs to any set containing both inputs.
+\end{proof}
+\begin{defn}
+Define truncated subtraction by
+\[
+ x\dotminus y=(x-y)U(x-y).
+\]
+\end{defn}
+\begin{prop}
+Truncated subtraction is genetic and preserves level zero.
+\end{prop}
+\begin{proof}
+This is the genetic term added to $y$ in the maximum formula.
+Its value is $0$ for $x<y$ and $x-y$ for $x\ge y$.
+Both possibilities lie in $K$ when $x,y\in K$, since $K$ is a subfield.
+\end{proof}
+\begin{defn}
+Put
+\[
+ m(x,y)=x-(x\dotminus y).
+\]
+\end{defn}
+\begin{prop}
+$m$ is the genetic minimum function and preserves level zero.
+\end{prop}
+\begin{proof}
+The formula is a composition of genetic operations.
+For $x<y$ it returns $x$, and for $x\ge y$ it returns $x-(x-y)=y$.
+In particular $m(x,x)=x$.
+Once again the output is one of the inputs.
+\end{proof}

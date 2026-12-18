@@ -1,0 +1,118 @@
+\subsection{Generations and ancestors}\label{generationsandancestors}
+Before we cover several explicit examples of genetic functions, we will introduce the following concept to track the dependence of genetic functions on previously defined genetic functions in the adjunction and composition stages of forming $\mathscr{G}$.
+\begin{defn}
+Let $S_0=\sur[\bar{x}]$, and set $S_0=S^0$.
+Then for every $\alpha\in \ord$ greater than 0, set
+\[S^\alpha=\bigcup\limits_{\beta\in \alpha}S_\beta.\]
+For $\alpha>0$ apply \eqref{genetic:finite-arity-adjunction} with $S=S^\alpha$.
+For each proposed adjunction of an $n$-ary symbol $f$, $1\le n<\omega$, write
+\[
+ K_f^\alpha=\sur[E_{S^\alpha}^n\cup C_f^n],\qquad
+ \mathscr R_f^\alpha
+   =\sur[S_f^\alpha(\bar v,\bar w)]_{P_{S^\alpha}},
+\]
+where $S_f^\alpha(\bar v,\bar w)$ is the affine family formed over $K_f^\alpha$ with outer operations from $S^\alpha$.
+Here the $r$-ary part of $S^\alpha$ is selected by arity, independently of the generation index in $S_\beta$.
+
+Let $\mathcal F_n^\alpha$ consist of the operations admitted by these adjunctions.
+Each must have a presentation by sets of terms $L_f,R_f\subseteq\mathscr R_f^\alpha$ satisfying the evaluation, totality, order and uniformity requirements above.
+Each adjunction uses only its own recursive symbol and earlier operations.
+Collect the resulting operations and set
+\[
+ \mathcal F^\alpha=\bigcup_{1\le n<\omega}\mathcal F_n^\alpha,
+ \qquad
+ S_\alpha=\sur[\langle S^\alpha\cup\mathcal F^\alpha\rangle].
+\]
+Constants are already in the ground Ring.
+The brackets $\langle\,\cdot\,\rangle$ denote closure under well-typed finite composition, followed here by polynomial closure in each arity.
+Then, we properly define \textbf{generation}\index{generation} as the function $\gimel:\mathscr{G}\to\ord$ such that $\gimel(f)$ sends $f$ to the least ordinal $\alpha$ such that $f\in S_\alpha$.\\
+For the ancestor construction fix presentations.
+A function symbol is a code with an arity and an interpretation supplied by a joint evaluation Class.
+A set of functions here and below means a set of such codes.
+For each code $i$ specify the set $D(i)$ of symbols directly used in its presentation, including named constants and parameters.
+In a recursive definition, a call to the function being defined on earlier arguments is internal to that definition.
+For a set $J$ of root codes put
+\[
+ J_0=J,\qquad J_{k+1}=\bigcup_{i\in J_k}D(i),\qquad
+ J^+=\bigcup_{k<\omega}J_k .
+\]
+The assignment $i\mapsto D(i)$ is part of the data.
+Replacement and union give sets at each step and for $J^+$.
+Every dependency of a member of $J^+$ occurs at the next finite step.
+Conversely, induction on $k$ shows that any dependency-closed set containing $J$ contains $J^+$.
+This leastness concerns the specified presentations.
+
+For a chosen presentation of $f$ let $\mathcal A_f$ be the closure under well-typed finite composition of the dependencies reached by nonempty paths from $f$.
+This implements the ancestor convention for that presentation.
+A construction code records a well-founded set of nodes, the chosen written terms with their masks, and pointers to earlier operations.
+Distinct occurrences may use distinct presentations of one value.
+Generation minimizes the stage of the interpreted operation over successful constructions of that arity.
+It need not equal the stage of an arbitrarily supplied code.
+
+For the generation equality below choose a witness at the least stage for each root.
+Assume fixed predicates for admission and joint evaluation, with separation and replacement for these parameters.
+For a set of indices with a joint graph, first minimize the stage of a witnessing code, then its set-theoretic rank at that stage.
+Replacement bounds these ranks by one ordinal.
+Separation in the resulting set of candidate codes and set choice suffice to select the witnesses.
+No proper Class occurs as a member of this set.
+The joint graph records triples $(i,\bar a,b)$ with $g_i(\bar a)=b$.
+On a set structure closed under the family these become the equations $g_i(c_{\bar a})=c_b$ of its positive atomic diagram.
+The \hyperref[par:genetic-diagrams]{full diagram convention} also records the negative instances.
+Neither table selects a construction code for the operation.
+For every nonempty set $\mathcal{G}$ of genetic functions, define
+\[
+ \gimel(\mathcal{G}):=\sup\{\gimel(g):g\in\mathcal{G}\}.
+\]
+This equals the largest generation whenever that value is attained.
+The individual generation remains the least stage containing the function; the family extension here is restricted to sets.
+For a set $\mathcal G$ of presented roots let $\mathcal G^*$ be the set of finite term codes in finite variable lists, tagged by arity.
+Use variables, $0,1$, the ordered-ring operations, all symbols in the selected dependency closure $\mathcal G^+$ and any explicitly declared parameters.
+At an $r$-ary symbol substitute $r$ terms on the same list, allowing repetition and unused variables.
+Nullary symbols require no arguments.
+A symbol naming a term abbreviates that term.
+We use the joint interpretation when referring to values or generations.
+This construction adds neither new genetic adjunctions nor functions defined by quantifiers.
+
+The original prescription was the ring
+\[
+ \Z\!\left[\left\langle\bigcup_{g\in\mathcal G}
+                (\mathcal A_g\cup\{g\})\right\rangle\right].
+\]
+With projections, constants and the binary arithmetic generators in the substitution closure, this suffices.
+For a restricted supply it can fail.
+Take just the unary identity and $U(x)=\mathbf1[x\ge0]$.
+Every nonidentity composition is constant on $x<0$, so every polynomial in these compositions restricts to a polynomial there.
+It cannot agree with $U(x+1)$, which vanishes on $x<-1$ and takes value one at $-1$.
+\end{defn}
+There are several properties of $\gimel$ we need to verify:
+\begin{prop}\label{generationproperties}
+Let $\mathcal{G}\subseteq\mathscr{G}$ be a nonempty set.
+Use least-stage presentations for (4), or require explicitly that $\mathcal A_g\subseteq S_{\gimel(g)}$ for each chosen root $g$.
+For $f,g\in\mathscr{G}$ of appropriate arities,
+\begin{enumerate}
+    \item $\gimel(f+g)\le\max \{\gimel(f),\gimel(g)\}$;
+    \item $\gimel(fg)\le\max \{\gimel(f),\gimel(g)\}$;
+    \item $\gimel(f\circ g)\le\max \{\gimel(f),\gimel(g)\}$;
+    \item $\gimel(\mathcal{G}^*)=\gimel(\mathcal{G})$.
+\end{enumerate}
+\end{prop}
+\begin{proof}
+Every stage is closed under simultaneous substitution and pointwise arithmetic.
+At zero this is polynomial substitution.
+At a positive stage the composition closure already contains the projections, constants and binary polynomial operations from stage zero.
+Composing these with two terms of like arity realizes each pointwise sum, difference or product.
+Hence the final polynomial closure adds nothing.
+The stages are increasing by construction, so the larger of the two generations suffices in (1)--(3).
+
+Induct on the stage of a construction, and within that stage on its finite term formation.
+A polynomial uses only stage-zero data.
+At an adjunction each external operation has an earlier construction, so all its dependencies belong to the current stage by induction.
+Self-calls are internal.
+At a term node use the induction hypotheses for its children and the closure just proved.
+Thus a least-stage witness for $g$ has $\mathcal A_g\subseteq S_{\gimel(g)}$.
+Put $\alpha=\gimel(\mathcal G)$.
+All selected symbols belong to $S_\alpha$, including any named constants.
+Term induction gives $\mathcal G^*\subseteq S_\alpha$ on interpretations, while the root terms give the reverse inequality of generation suprema.
+This proves (4) even when no root has generation $\alpha$.
+\end{proof}
+\pagebreak

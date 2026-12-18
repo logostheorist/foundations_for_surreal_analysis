@@ -1,0 +1,294 @@
+\subsection{exp, log, and the $g$ function}\label{explogg}
+ \begin{defn}
+For each \(x\in \sur\) and \(n\in \omega\), let \[[x]_n:=\sum\limits_{i\le
+n} \cfrac{x^i}{i!}\]
+Write $v=x^L$, $w=x^R$.
+We define $\exp:\sur\to\sur_{>0}$ by
+\[
+ \exp(x)=\game{0,\ \exp(v)[x-v]_n,\ \exp(w)[x-w]_{2n+1}}
+                  {\dfrac{\exp(w)}{[w-x]_n},\
+                   \dfrac{\exp(v)}{[v-x]_{2n+1}}}.
+\]
+In each term take $n<\omega$ and range over the indicated option alone.
+Include the term with $[x-w]_{2n+1}$ only when this factor is positive, and the term with $[v-x]_{2n+1}$ only when this denominator is positive.
+Since $w>x$, we have $[w-x]_n\ge 1$.
+\end{defn}
+
+\noindent\textit{An entire genetic presentation.}
+Gonshor proves that the preceding recursion on canonical options defines a positive number and gives the same value on every set representation of $x$ \cite[pp.~144--145, Theorem~10.1 and Corollary~10.1, pp.~147--149]{Gonshor}.
+Including $n=0$ is harmless.
+For $r>0$ we have $[r]_1>[r]_0$, and if $[-r]_1>0$, then $r<1$ and $[-r]_3-[-r]_1=r^2(3-r)/6>0$.
+Thus in each family the bound for $n=1$ is stricter whenever the one for $n=0$ occurs.
+
+We now express the two restrictions by the adjunction terms of Section~\ref{geneticdefinable}.
+For $b=[x-w]_{2n+1}$ take $\exp(w)\chi_{>0}(b)b$ on the Left.
+When $b\le0$ this repeats the constant Left option $0$.
+
+On the Right we need an upper bound available even when $x$ has no Right options.
+First adjoin the function
+\[
+ a(x)=\game{0,x}{},\qquad H(x)=\omega^{\omega^{a(x)+1}}.
+\]
+The first cut uses no predecessor slots.
+Its value is the least ordinal above both $0$ and $x$, since a minus in the simplest separator would give a shorter, larger prefix.
+Form $H$ by composition with successor and the omega map twice.
+Writing $a=a(x)$, we have $x<a\le\omega^a$.
+For the already defined exponential, Gonshor's Theorems~10.11 and 10.14 \cite[pp.~169--170, 176]{Gonshor} give $g(a)\le a+1$ and hence
+\[
+ \exp(x)<\exp(\omega^a)=\omega^{\omega^{g(a)}}\le H(x).
+\]
+Only the proof of this bound uses $g$.
+
+Put $d=[v-x]_{2n+1}$ and $s=\chi_{>0}(d)$.
+Replace the last Right term by
+\[
+ \frac{s\exp(v)+(1-s)H(x)}{sd+(1-s)}.
+\]
+For $d>0$ it is $\exp(v)/d$.
+For $d\le0$ it is $H(x)$ with denominator $1$.
+Both denominators use only earlier operations.
+To make the first denominator positive even off its prescribed assignments, write it as $[\max(w-x,0)]_n$.
+For each $n$ we may first compose the Taylor polynomial with the strict step to evaluate the selector on the affine argument $v-x$ or $x-w$.
+Only the exponential recurses, on the indicated option.
+
+For any set representation of $x$ the resulting sides are sets, indexed by the natural numbers and the individual option sets, with $0$ always present on the Left.
+Every original bound remains and every additional Right bound exceeds $\exp(x)$.
+Thus $\exp(x)$ still separates the sides, and every separator satisfies the original bounds.
+It follows that $\exp(x)$ is still simplest.
+Induction on the canonical inputs therefore recovers the exponential, and the same comparison on arbitrary representations proves uniformity.
+
+The following facts summarize the main results of Chapter 10 of \cite{Gonshor}:
+\begin{fact}\label{expfacts}
+\begin{enumerate}
+\item \(\exp\) is a monotonic function onto \(\sur_{>0}\);
+\item \(\exp\upharpoonright\R\) is the real exponential function.
+\item \(\exp(x+y)=\exp(x)\exp(y)\) for all \(x,y\in \sur\); furthermore, \(\exp\) is an isomorphism between ordered abelian groups \((\sur,+,<)\) and \((\sur_{>0},\cdot,<)\).
+\item \(\exp\) is not a $<_s$-hierarchy preserving map.
+\item For \(x\in \sur_{>0}\), \(\exp(\omega(x))=\omega(\omega(g(x)))\), where \(g:\sur_{>0}\to \sur\) defined by \[g(x):=\game{c(x),g(x^L)}{g(x^R)},\] with \(c(x)\) the unique number such that \(\omega(c(x))\sim x\).
+In the recursive calls to $g$ take only $x^L>0$.
+Every $x^R$ is already positive.
+\begin{itemize}
+    \item for every positive integer $n$, $g(n)=n$;
+    \item for every positive ordinal $\alpha$, we have $g(\alpha)=\alpha+1$ if $\epsilon_\gamma\le\alpha<\epsilon_\gamma+\omega$ for some ordinal $\gamma$, and $g(\alpha)=\alpha$ otherwise;
+    \item if $\beta\in\ord$ and $n$ is a positive integer, then $g(2^{-n}\omega^{-\beta})=-\beta+2^{-n}$
+    \item if $x\ge 1, g(x)\ge x$;
+    \item if $\epsilon_\gamma+\omega\le x\le\alpha<\epsilon_{\gamma+1}$ for ordinals $\gamma,\alpha$, then $g(x)=x$;
+    \item if $1\le x\le\alpha<\epsilon_0$ for an ordinal $\alpha$, then $g(x)=x$ \cite[Theorem~10.17, p.~181]{Gonshor}.
+    \item for all x, if $y$ such that $y=\omega(y)$ and $y\le x\le y+n$ for some $n\in \omega$, then the sign sequence of $(x)$ is the sign sequence $(y)$ concatenated by the sequence $S$, and the sign sequence of $g(x)$ is $(y)\frown \langle 1,0\rangle\frown S$.
+    \item $g(x)=x$ if and only if $x$ is one of the following two forms:
+ \begin{enumerate}
+     \item $x$ is less than some ordinal $\alpha<\epsilon_0$, and $x>\frac{n}{\omega}$ for all integers $n$.
+     \item the sign sequence of $x$ begins with at least $\epsilon_0$ many pluses and the first string in the sequence such that initial segment of $x$ which terminates at the end of the string is not a generalized epsilon is a string of pluses.
+     Furthermore, if $\alpha$ is the number of pluses, choose\footnote{Such an $\epsilon$ exists since the least upper bound of an epsilon number is also an epsilon number.}
+     $\epsilon$ to be the largest number of pluses such that $\epsilon\le \alpha$ and the sequence obtained by replacing the final string of $\alpha$ pluses by $\epsilon$ pluses is a generalized epsilon number.
+     Then $x> \epsilon+n$ for all integers by $n$.%\textcolor{red}{This should be rewritten for some clarity, it is very confusing.}
+ \end{enumerate}\end{itemize}
+%\item For every $a\in \sur_{>0}$, $\exp(\omega^a)=\omega^{\omega^b}$ for some $b\in \sur$
+\end{enumerate}
+\end{fact}
+Every fact pertaining to function $g(x)$ follows by induction from the recursive definition Gonshor presents, which is the content of Theorem 10.11 of \cite{Gonshor}, provided below in full:
+\begin{theorem}
+Let \(a=\normform{\alpha}{i}{a}{r}>0\) and put \(c=a_0\), the unique surreal number such that \(a\sim \omega^c\).
+Taking only positive Left options $a_L$ in the recursive calls, we have
+\[g(a):=\game{c,g(a_L)}{g(a_R)}.\]
+\end{theorem}
+\begin{proof}
+From our earlier work, we have for positive surreal numbers \(x\) that
+\[\exp(\omega^x)=\omega^{\omega^{g(x)}}\]
+so we identify \(G(a)=\omega^{g(a)}\) by the theorem where \(g\) was introduced.\\
+
+Now, we define \(G(0)=0\), and then from the proof where \(g\) was introduced, by cofinality we find that
+\[G(a):=\game{rG(a_L)+na}{sG(a_R)}=\game{0,rG(a_L)+na}{sG(a_R)}.\]
+
+The option $a_L=0$ contributes $na$ since $G(0)=0$.
+For positive options $a^o$ we substitute $G(a^o)=\omega^{g(a^o)}$ and obtain
+\[G(a)=\game{0,na,r\omega^{g(a_L)}+na}{s\omega^{g(a_R)}}.\]
+
+Since \(na\) will be equicofinal with \(n\omega^c\) and \(r\omega^{g(a_L)}+na\) will be equicofinal with \(r\omega^{g(a_L)}+n\omega^c\) and thus equicofinal with
+\[n\omega^{\max(g(a_L),c)},\]
+we find that
+\[G(a)=\game{0,n\omega^c,n\omega^{\max(g(a_L),c)}}{s\omega^{g(a_R)}}.\]
+Thus, with \(G(a)=\omega^{g(a)}\), by our definition of the \(\omega\) map and cofinality we have
+\[g(a)=\game{c,\max(g(a_L),c)}{g(a_R)}=\game{c,g(a_L)}{g(a_R)}\]
+\end{proof}
+\begin{exmp}
+We quickly verify that \(\exp (\omega^\frac{1}{\omega})=\omega\) using \(g\) as follows.
+By induction, assume that \(g(2^{-n})=2^{-n}\).
+Then
+\[g(2^{-n-1})=g(\game{0}{2^{-n}})=\game{0}{g(2^{-n})}=\game{0}{2^{-n}}=2^{-n-1}\]
+whence
+\[g(\omega^{-1})=g(\game{0}{2^{-n}})=\game{-1}{2^{-n}}=0.\]
+Thus
+\[\exp(\omega^{\frac{1}{\omega}})=\omega^{\omega^0}=\omega.\]
+\end{exmp}
+Sharp-eyed readers may immediately ask whether the definition
+\[g(a):=\game{c,g(a_L)}{g(a_R)}\] 
+is genetic in the sense of Section~\ref{Properties of Genetic Functions}.
+For $a>0$ the cut uses the leading exponent $c(a)=\operatorname{ind}(a)$, characterized by $a\sim\omega^{c(a)}$.
+This characterization has no solution at zero, and uniformity of the cut does not supply $c$ as a previously admitted genetic operation.
+% We check this with the following Lemma
+% \begin{lem}
+% Let $c(x)$ be the map that sends $x$ to the unique simplest $c$ such that $x$ and $\omega^c$ are in the same archimedean class.
+% Then $c(x)$ is a genetic function.
+% \end{lem}
+% \begin{proof}
+% We first recognize that $c(x)$ is
+% \end{proof}
+We prove the following generalized linearity property of \(\exp\) following \cite[Theorem~10.13, pp.~173--175]{Gonshor}.
+\begin{theorem}
+If  \(a_i>0\) for all \(i\in \alpha\), then
+\[\exp(\normform{\alpha}{i}{a}{r})=\omega^y\]
+where 
+\[y=\normform{\alpha}{i}{g(a)}{r}\]
+with \(g(a)_i=g(a_i)\).
+\end{theorem}
+\begin{proof}
+Write \(A=\omega^a\) and \(B=\omega^{g(a)}\) for \(a>0\).
+By Fact~\ref{expfacts}(5), \(\exp A=\omega^B\).
+Exponential growth at the positive infinite \(A\) gives \(\omega^B>A^m=\omega^{ma}\) for every positive integer \(m\).
+Thus \(B>ma\), so \(na<tB\) for every \(n<\omega\) and every positive real \(t\).
+
+We first prove \(\exp(rA)=\omega^{rB}\) for real \(r\).
+The two homomorphism laws give this for integers and then for rationals by uniqueness of positive roots.
+For irrational \(r\), let \(p,q\) range over dyadics with \(p<r<q\).
+For either monomial \(M=A,B\) we have \(rM=\game{pM}{qM}\).
+Indeed, density forces every separator to have leading term \(rM\), a truncation and hence a simplicity predecessor or the separator itself.
+The omega map therefore gives
+\(\omega^{rB}=\game{0,\omega^{pB}}{\omega^{qB}}\):
+a larger lower exponent absorbs every positive integer factor, and a smaller upper exponent absorbs every power of two in the denominator.
+
+In the exponential cut for \(rA\), both distances \((r-p)A,(q-r)A\) are positive infinite.
+For either distance \(d\), the odd partial sum \([-d]_{2n+1}\) is negative by its leading term, so the guarded options are absent.
+Also \(1\le[d]_n<A^{n+1}\), since \(d/A\) is bounded by a positive real.
+Thus the lower and upper options satisfy
+\[
+ \omega^{pB}[(r-p)A]_n<\omega^{pB+(n+1)a}<\omega^{rB}
+ <\omega^{qB-(n+1)a}<\frac{\omega^{qB}}{[(q-r)A]_n}.
+\]
+At \(n=0\) the options include all bounds of the omega cut above.
+Its simplest separator still separates the enlarged cut, proving the real coefficient case.
+Now induct on \(\alpha\). The empty sum gives \(\exp(0)=1\).
+At a successor, apply the real coefficient case to the last term and use both homomorphism laws.
+Let \(\alpha\) be a nonzero limit and write \(X\) for the input and \(Y\) for the proposed exponent.
+For \(\gamma<\alpha\) put
+\[
+ X_\gamma=\sum_{i\le\gamma}\omega^{a_i}r_i,\quad
+ Y_\gamma=\sum_{i\le\gamma}\omega^{g(a_i)}r_i,\quad
+ A=\omega^{a_\gamma},\quad B=\omega^{g(a_\gamma)}.
+\]
+Since \(g\) is strictly increasing, both tails have strictly lower exponents than their respective last prefix terms.
+Hence \((X-X_\gamma)/A\) and \((Y-Y_\gamma)/B\) are infinitesimal.
+With \(\gamma<\alpha\) and \(s\in\R_{>0}\) varying, we obtain
+\[
+ X=\game{X_\gamma-sA}{X_\gamma+sA},\qquad
+ Y=\game{Y_\gamma-sB}{Y_\gamma+sB}.
+\]
+Indeed, every separator agrees through each indicated term, so the whole series is a truncation of the separator.
+As before, the omega cut for \(\omega^Y\) has lower bounds \(0,\omega^{Y_\gamma-sB}\) and upper bounds \(\omega^{Y_\gamma+sB}\), since we can halve \(s\).
+Since \(\gamma+1<\alpha\), induction and the real coefficient case give \(\exp(X_\gamma\pm sA)=\omega^{Y_\gamma\pm sB}\).
+Each distance \(d=sA\pm(X-X_\gamma)\) is positive infinite with \(d/A\) infinitely close to \(s\).
+Thus the same polynomial estimates apply, now with \(a=a_\gamma\).
+At the exponent level, \((n+1)a<sB/2\) gives
+\[
+ Y_\gamma-sB+(n+1)a<Y_\gamma-sB/2<Y<Y_\gamma+sB/2<Y_\gamma+sB-(n+1)a.
+\]
+Applying the omega map shows that \(\omega^Y\) separates all exponential options.
+Again \(n=0\) supplies the entire indicated omega cut, so simplicity gives \(\exp X=\omega^Y\).
+\end{proof}
+\begin{rem}
+As a consequence of this result, studying the complexity of \(\exp x\) amounts to studying the growth of \(g\).
+In particular, these results are essential for proving that $VR(\exp)=0$.
+\end{rem}
+We conclude this section by providing an explicit genetic definition for \emph{log}:
+\begin{defn}
+We will first define $\log\circ\omega$ as an entire-genetic function:
+\[
+\begin{aligned}
+ &\log\circ\omega(x)=\log(\omega^x)\\
+ &\quad=\game{
+  \begin{gathered}
+   \log(\omega^{x^L})+n,\\
+   \log(\omega^{x^R})-\omega^{\frac{x^R-x}{n}}
+  \end{gathered}
+ }{
+  \begin{gathered}
+   \log(\omega^{x^R})-n,\\
+   \log(\omega^{x^L})+\omega^{\frac{x-x^L}{n}}
+  \end{gathered}
+ },
+\end{aligned}
+\]
+where $n$ runs through all positive integers.
+By Theorem 10.8 of \cite{Gonshor}, one finds that $\log(x)$ is defined for all positive surreal numbers $x$, with Corollary 10.3 of \cite{Gonshor} confirming that $\exp$ is onto the class of all positive surreal numbers and $\log$ as the appropriate inverse function.\\
+For nonzero $x$ with Conway normal form $x=\sum_{i<\alpha}\omega^{a_i}r_i$, write $\operatorname{ind}(x)=a_0$ for its leading Conway exponent.
+The earlier Ressayre value is $\ell(x)=\log(\omega^{\operatorname{ind}(x)})$.
+In practice, for $x>0$, we factor the Conway normal form into
+\[x=\omega^{\operatorname{ind}(x)}r_0(1+\epsilon),\]
+and then compute
+\[\log(x)=\log(\omega^{\operatorname{ind}(x)})+\log(r_0)+\log(1+\epsilon),\]
+where $\log(r_0)$ is the standard log for the real numbers and $\log(1+\epsilon)$ is given by the power series expansion \[\log(1+\epsilon)=\sum\limits_{n\ge 1}\cfrac{(-1)^{n+1}\epsilon^n}{n},\] given that $\epsilon$ is an infinitesimal number.
+\end{defn}
+% B092. Accepted Proposition 23, pp. 200--201, main.tex lines 3546--3549.
+\begin{prop}\label{prop:log-omega-rank}
+$VR(\log\circ \omega)=0$.
+\end{prop}
+\begin{proof}
+Let $\alpha$ be an epsilon number.
+For $x\in\sur(\alpha)$, $\omega^x$ is positive and belongs to $\sur(\alpha)$ by Proposition~\ref{vrk0funcs}.
+The positive logarithm carries this value into $\sur(\alpha)$ by van den Dries and Ehrlich \cite[Corollary~5.5, p.~187]{vdDEhr00}, read with \cite[p.~295]{vdDEhr01Erratum}.
+Thus $\log\circ\omega$ preserves every epsilon tree, giving both $VR$ and $BVR$ zero.
+\end{proof}
+\begin{rem}
+While $\log$ itself is not an entire genetic function, one can still reason about $\log\circ\omega$ as an entire genetic function with the notion of Veblen rank.
+Furthermore, as we see later on in this section, $\exp$ and $\log$ iterates can be used to define entire genetic functions $\kappa$ and $\lambda$, which in turn can be used to define the \emph{Berarducci-Mantova} derivative, which endows the surreal numbers with a real differential algebraic structure.
+\end{rem}
+While $\log$ is interesting in its own right, Gonshor introduces the definition of $\log$ to study growth properties of $\exp$, and in particular, to establish that $\exp$ is the correct notion of an natural exponential operation for the surreal numbers.
+In particular, the growth rate of $\log$ can be studied with a genetic function $h:\sur\to \sur_{>0}$ which is the natural inverse to the $g$ function used for studying the growth rate of $\exp$, as seen with the following definition summarizing several results in Ch 10 of \cite{Gonshor}.
+\begin{defn}
+Let $a\in \sur^\times$ have the following Cantor normal form: $\sum\limits_{\nu a}\omega^{a_i}r_i$.\\
+Then
+\[\log(\omega^a)=\log\left(\prod\limits_{\nu a}(\omega^{\omega^{a_i}})^{r_i}\right)=\sum\limits_{\nu a}\omega^{h(a_i)}r_i\]
+where
+\[h(a)=\game{0,h(a^L)}{h(a^R),\cfrac{\omega^a}{2^n}}.\]
+Many of the results listed above as Facts about $\exp$ and $g$ are consequences of $h=g^{-1}$.
+\end{defn}
+\begin{prop}
+The function \[h(a)=\game{0,h(a^L)}{h(a^R),\cfrac{\omega^a}{2^n}}\] is genetic in the sense of Section \ref{Properties of Genetic Functions}.
+In particular, it is an entire recursively defined function satisfying the order and cofinality properties.
+\end{prop}
+\begin{proof}
+The order properties follow immediately by induction, and the proof of cofinality follows from the proof of uniformity found in Ch 10 \cite{Gonshor}.
+\end{proof}
+\input{sections/06_examples_of_genetic_functions/03a_restored_h_g_rank.tex}
+%\subsubsection{The Uniformity of the Natural Log}
+%\label{surreal numbers as functions: uniformity of log}
+%Having seen that the task of studying \(\exp\) reduces to studying \(g\),
+%we naturally ought to ask is there something similar that we can use
+%to study \(\log\)? \\
+%The answer is yes, but before we define an \(h\) function that acts as the inverse of \(g\), we need to check that we can obtain \(\log \omega^a)\) using representations of \(a=\game{a_L}{a_R}=F|G\).\\
+Having studied $\exp$ and $g$ implicitly with the application of $\log$ and $h$, it is natural to ask if we can study $\log$ as a genetic function.
+We give above an inductive construction for $\log$, but before we can conclude $\log$ is genetic, we need to verify the uniformity property holds.
+\begin{theorem}\label{loguniform}
+The uniformity theorem is valid for the natural log function.
+\end{theorem}
+\begin{proof}
+We summarize the proof, which can be found in \cite{Gonshor}.
+The following inequalities are derived from standard order of magnitude arguments and properties we have established about the \(\omega\) map: For lower elements \(a_L<x<a\), we have \(\log(\omega^x)+n\ge \log(\omega^{a_L})+n\) and \(\log(\omega^x)+\omega^{\frac{a-x}{n}}\le \log(\omega^{a_L})+\omega^{\frac{a-a_L}{n}}\).
+For upper elements \(a<x<a_R\), we have \(\log(\omega^x)+n\le \log(\omega^{a_R})+n\) and \(\log(\omega^x)-\omega^{\frac{x-a}{n}}\ge \log(\omega^{a_R})-\omega^{\frac{a_R-a}{n}}\). Subtracting \(2n\) from both sides of the first inequality gives the Right option comparison \(\log(\omega^x)-n\le \log(\omega^{a_R})-n\).
+As with almost all uniformity theorem proofs, the rest of the proof is handled by the use of the inverse cofinality theorem and an application of the cofinality theorems after these inequalities have been established.
+\end{proof}
+The details of the proof of Theorem \ref{loguniform} can be filled out with the following facts, summarizing several Theorems and Corollaries of Chapter 10.B and 10.C in \cite{Gonshor}. 
+\begin{fact}\label{logfacts}
+\begin{enumerate}
+    \item For all $a>b$, $\log(\omega^a)-\log(\omega^b)\in \sur_{>0}^{>0};$
+    \item For all $a>b$, $\log(\omega^a)-\log(\omega^b)<\omega^{\cfrac{a-b}{n}}$ for all positive integers $n$;
+    \item For $a>0$, $\log(\omega^a)<\omega^{\frac{a}{n}}$;
+    \item For all $a$, $\exp(\log(\omega^a))=\omega^a$;
+    \item For all $a$, $\log( \omega^{\omega^a})$ is a power of $\omega$ (as seen in the previous definition where we introduced the $h$ functions).
+\end{enumerate}
+\end{fact}
+\begin{rem}
+For $\log$ itself we use the domain convention of Lemma~\ref{inversevr}.
+Both ranks are zero on $\sur_{>0}$ by the same positive logarithm closure.
+In an iterate of $\log$ each successive argument must still be positive.
+\end{rem}

@@ -1,0 +1,107 @@
+\subsubsection{Nested truncation and standard forms}
+\label{surreal numbers as functions: nested truncation and standard forms}
+As observed above, we have that the \(\omega\) map monotonically preserves simplicity, but that the \(\exp\) map does not (as will be made clearer once we have \(\log\) defined).
+However, there are a subclass of numbers where \(\exp\) is a monotonic map preserving simplicity, as the following theorem from \cite{BM00} shows
+\begin{theorem}
+If \(a,b\in \mathbb{J}\) and \(a\unlhd b\), then \(\exp(a)\le_s\exp(b)\).
+\end{theorem}
+In general, the above result is not sufficient for studying \(\exp\) and \(\le_s\).
+The authors \cite{BM00} remedied this by introducing the notion of \textbf{nested truncation} and a corresponding rank.
+
+\begin{defn}
+A finite sum of surreal numbers \(y=x_1+x_2+\cdots+x_n\) is in \textbf{standard form} if \(S(x_1)>S(x_2)>\cdots> S(x_n)\).
+
+For \(x\in \sur^\times\), set \(\sgn(x)=1\) if \(x>0\) and \(\sgn(x)=-1\) otherwise.
+
+We then inductively define ranks \(\nrk_n\) on \(\sur^\times\) over \(n\in\omega\) as follows:
+\begin{enumerate}
+\item \(x\nrk_0 y\) if \(x\unlhd y\);
+\item \(x\nrk_{n+1} y\) if there are \(a\nrk_n b\) with \(a,b\in\mathbb{J}^*\), and \(z,w\in \sur\) and \(r\in \R^\times\) such that \[x=z+\sgn(r)\exp(a)\]\[y=z+r\exp(b)+w\] where both sums are in standard form.
+\end{enumerate}
+
+We say \(x\nrk y\), or that \(x\) is a \textbf{nested truncation of y} if there is an \(n\) such that \(x\nrk_n y\).
+\end{defn}
+The strict part of \(\nrk\), given by \(y\nrk x\) with \(y\ne x\), induces a foundation rank.
+Indeed, by \cite[Theorem~4.26, p.~23]{BM00}, such a predecessor satisfies \(y<_s x\), hence \(\iota(y)<\iota(x)\).
+Its predecessors form a subset of the set of proper initial segments of its sign sequence.
+Following \cite[Definition~4.27, p.~24]{BM00}, we therefore define:
+\begin{defn}
+For all \(x\in \sur^\times\), the \textbf{nested truncation rank}, \(NR(x)\) is defined by
+\[NR(x):=\sup \{NR(y)+1\mid y\in\sur^\times,\ y\nrk x,\ y\ne x\}\]
+With \(NR(0)=0\) and \(\sup\varnothing=0\).
+\end{defn}
+\begin{rem}
+Real numbers have no proper nonzero nested truncations, so all real numbers have nested truncation rank \(0\) \cite[following Definition~4.27, p.~24]{BM00}.
+\end{rem}
+\begin{theorem}
+\(\nrk\) partially orders \(\sur^\times\).
+\end{theorem}
+\begin{proof}
+It is immediate that \(\nrk\) is reflexive since \(x\unlhd x\) for all \(x\).
+
+We prove antisymmetry as follows.
+Suppose for some \(n\) that \(x\nrk_n y\) and \(y\nrk x\).
+Immediately o.t. S(x) = o.t. S(y).
+Proceeding by induction on n, for n=0,  we have \(x=y\).
+For \(n>0\), write x and y in the standard forms as above with \(a\nrk_{n-1} b\).
+By the observation on order types, we have that \(w=0\) and by the hypothesis that \(y\nrk x\), we have that \(r=\sgn(r)\), and \(b\nrk a\).
+But then by our inductive hypothesis, we have \(a=b\), and hence \(x=y\).
+
+
+For transitivity we prove by induction on \(n\), for all \(m\in\omega\), that
+\[
+ x\nrk_n y\ \land\ y\nrk_m z
+ \quad\Longrightarrow\quad x\nrk_n z\ \lor\ x\nrk_m z.
+\]
+If \(m=0\), then \(y\unlhd z\).
+Extending \(y\) by a tail preserves the witness to \(x\nrk_n y\), including the case of ordinary truncation.
+Thus \(x\nrk_n z\).
+If \(m>0\), write in standard form
+\[
+ y=u+\sgn(r)\exp(b),\qquad z=u+r\exp(c)+w,
+\]
+where \(b,c\in\mathbb J^*\) and \(b\nrk_{m-1}c\).
+If \(n=0\), either \(x=y\) or \(x\) omits the last term of \(y\).
+In the first case \(x\nrk_m z\).
+In the second, \(x\unlhd u\unlhd z\), so \(x\nrk_0 z\).
+
+Suppose \(n>0\).
+The witness to \(x\nrk_n y\) selects a term of \(y\).
+If it lies in \(u\), the term and all its predecessors are unchanged in \(z\), so \(x\nrk_n z\).
+Otherwise it is the last term of \(y\).
+By uniqueness of the Ressayre form and \(\sgn(\sgn(r))=\sgn(r)\), we then have
+\[
+ x=u+\sgn(r)\exp(a),\qquad a\in\mathbb J^*,\qquad a\nrk_{n-1}b.
+\]
+Induction gives \(a\nrk_{n-1}c\) or \(a\nrk_{m-1}c\).
+The existing standard forms of \(x\) and \(z\) now give \(x\nrk_n z\) or \(x\nrk_m z\), respectively.
+Thus \(x\nrk z\) in every case.
+\end{proof}
+Berarducci and Mantova \cite{BM00} establish the following facts on \(\nrk\):
+\begin{fact}
+\begin{enumerate}
+\item For all \(x,y\in \sur^\times\) and \(z\in \sur\), if \(z+x\) and \(z+y\) are in standard form, then \(x\nrk y\iff x+z\nrk y+z\).
+\item For all \(x\in \sur^\times\), and \(\mathfrak{m}\in \mathfrak{M}\), if \(x\nrk \mathfrak{m}\), then \(x\in\mathfrak{M}\).
+\item \(\nrk\) is the smallest transitive relation such that: 
+\begin{itemize}
+\item for all \(x,y\in \sur^\times\), \(x\unlhd y\Rightarrow x\nrk y\);
+\item for all \(a,b\in \mathbb{J}^*, a\nrk b\) implies that \(\exp(a)\nrk \exp(b)\) and \(-\exp(a)\nrk -\exp(b)\);
+\item for all \(\mathfrak{m}\in \mathfrak{M}^{\ne 1}\) and \(r\in \R^\times\), \(\sgn(r)\mathfrak{m}\nrk r\mathfrak{m}\);
+\item \(\forall x,y\in \sur^\times\), and \(z\in \sur\), if \(z+x,z+y\) are both in standard form, then if \(x\nrk y\), then \(z+x\nrk z+y\).
+\end{itemize}
+\item For all \(x\in \sur\), the class \(\{y\in \sur\mid x\unlhd y\}\) is convex.
+\item For all \(x\in \sur^\times\), the class \(\{y\in \sur^\times\mid x\nrk y\}\) is convex.
+\item \(\mathbb{J}\) is closed under \(\unlhd\) and \(\nrk\).
+Namely, for all \(x\in \sur^\times\) and \(a\in \mathbb{J}^*\), if \(x\nrk a\), then \(x\in \mathbb{J}^*\).
+\item \(x\nrk y\) implies that \(x\le_s y\), implying that \(\nrk\) is well-founded in its strict part, so that \(\nrk\) has an associated ordinal rank which we'll call our \textbf{nested tree rank}.
+\end{enumerate}
+\end{fact}
+We state without proof several facts regarding the nested truncation rank:
+\begin{fact}
+\begin{enumerate}
+\item For all \(x\in \sur\), \(NR(x)=NR(-x)\).
+\item For all \(a\in \mathbb{J}\), \(NR(a)=NR(\pm \exp(a))\).
+\item For all \(\mathfrak{m}\in \mathfrak{M}^{\ne 1}\), and \(r\in \R^\times\), if \(r\ne \pm 1\), then \(NR(r\mathfrak{m})=NR(\mathfrak{m})+1>NR(\mathfrak{m})\).
+\item If \(x\ne 0\), and if \(r\mathfrak{m}\) is a term of \(x\), then \(NR(r\mathfrak{m})\le NR(x)\) and if \(\mathfrak{m}\) is not minimal in \(S(x)\), then \(NR(r\mathfrak{m})<NR(x)\).
+\end{enumerate}
+\end{fact}

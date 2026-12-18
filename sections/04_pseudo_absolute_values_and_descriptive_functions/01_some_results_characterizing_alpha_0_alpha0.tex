@@ -1,0 +1,242 @@
+\subsection{Some results characterizing $\alpha_0$}\label{alpha0}
+We first introduce the following definition:
+\begin{defn}
+% Definition 58, accepted dissertation p. 145 (PDF p. 155):
+% restore the maximal ordinal truncation clause and specify its index.
+For $a=\sum_{i<\nu a}\omega^{a_i}r_i$, let $n_a$ be the length of the longest initial segment for which $(a_i,r_i)\in\ord\times\Z^+$ for every $i<n_a$.
+The \textbf{ordinal head} of $a$ is $H_a=\sum_{i<n_a}\omega^{a_i}r_i$, the maximal truncation of $a$ that is an ordinal.
+\end{defn}
+\begin{rem}
+Since there is no infinite strictly decreasing sequence of ordinals, $n_a\in\omega$.
+\end{rem}
+\begin{theorem}\label{alphanulldef}
+For every $a\in\sur$, if $n_a=\nu a$, then $\alpha_0(a)=H_a=a$.
+In particular, $\alpha_0(0)=0$.
+Otherwise let $(a_{n_a},r_{n_a})$ be the first pair outside $\ord\times\Z^+$.
+Then
+\[\alpha_0(a)=\left\{\begin{matrix}\sum\limits_{i<n_a}\omega^{a_i}r_i+\omega^{\alpha_0(a_{n_a})}&a_{n_a}\in \sur\backslash \ord\land r_{n_a}>0\\\sum\limits_{i<n_a}\omega^{a_i}r_i+\omega^{a_{n_a}}\alpha_0(r_{n_a})&a_{n_a}\in \ord \land r_{n_a}\in \R_{>0}\backslash\Z^+\\
+\sum\limits_{i<n_a}\omega^{a_i}r_i&r_{n_a}<0
+\end{matrix}\right.\]
+\end{theorem}
+\begin{proof}
+Let $\delta$ be the length of the initial run of plus signs of $a$, with length zero for the empty sequence.
+Every ordinal below $\delta$ ends where $a$ still has a plus sign.
+At $\delta$ the sequence of $a$ ends or has a minus sign.
+Thus
+\[
+ \alpha_0(a)=\delta=\min\{\gamma\in\ord\mid a\le\gamma\}.
+\]
+If the head exhausts the normal form, $a$ is an ordinal and the assertion follows.
+
+Otherwise write $x=a_{n_a}$ and $r=r_{n_a}$.
+Compare coefficients in decreasing order of exponents, taking absent coefficients as zero.
+Any ordinal differing from $H_a$ above $x$ is ordered relative to $a$ by that first difference.
+If $r<0$, then $a<H_a$ and every ordinal below $H_a$ first differs from it above $x$, so is below $a$.
+
+Suppose $r>0$.
+If $x$ is an ordinal, $r$ is nonintegral.
+Keeping the head fixed, the least integer coefficient at $x$ exceeding $r$ is $\lceil r\rceil=\alpha_0(r)$.
+Taking no lower terms gives the least ordinal above $a$.
+If $x$ is not an ordinal, an ordinal cannot have a term at $x$.
+To exceed $a$ it must increase a coefficient above $x$.
+The least possible exponent for this increase is $\alpha_0(x)$, and the least increase is one.
+All head exponents are at least $\alpha_0(x)$, so the result is $H_a+\omega^{\alpha_0(x)}$, including when the last head coefficient increases by one.
+\end{proof}
+Throughout this subsection, sums and products of ordinal values are taken in the surreal field and hence are natural sums and products.
+\begin{corollary}\label{alphanulllb}
+For all $a,b\in\sur$ with $a,b\ge0$,
+\[
+ \max\{H_a,H_b\}\le\max\{\alpha_0(a),\alpha_0(b)\}\le\alpha_0(a+b).
+\]
+Consequently $H_a+H_b\le 2\alpha_0(a+b)$.
+The factor $2$ is the least ordinal $C$ for which some fixed ordinal $D$ gives $H_a+H_b\le C\alpha_0(a+b)+D$ for all such inputs.
+\end{corollary}
+\begin{proof}
+Theorem~\ref{alphanulldef} gives $H_x\le\alpha_0(x)$ in every case.
+As the least ordinal majorant, $\alpha_0$ is monotone.
+Both $a$ and $b$ are at most $a+b$, so each head is at most $\alpha_0(a+b)$.
+
+Given $D$, choose an ordinal $\delta$ with $\omega^\delta>D$ and take
+\[
+ a=\omega^{\delta+1}-\omega^\delta,\qquad b=\omega^\delta.
+\]
+These are positive, and the negative term of $a$ cancels $b$.
+Hence
+\[
+ H_a+H_b=\omega^{\delta+1}+\omega^\delta
+ >\omega^{\delta+1}+D=\alpha_0(a+b)+D.
+\]
+This excludes every $C<2$ even on strictly positive inputs.
+\end{proof}
+\begin{rem}
+Without a sign restriction no ordinal-valued function of $a+b$ can bound $H_a+H_b$ from above.
+For $a=\gamma$ and $b=-\gamma$ with $\gamma$ an arbitrary ordinal, the sum is zero while the sum of the heads is $\gamma$.
+\end{rem}
+  We will need some of the results to prove facts about intervals of reduction:
+  \begin{lem}\label{alphanullrealceil} For all $r,s\in \R_{>0}$, $\alpha_0(r+s)\le\alpha_0(r)+\alpha_0(s)$.
+    \end{lem}
+    \begin{proof}
+    This follows immediately after observing that for all positive non-integral reals,  $\alpha_0(r)=\lfloor r\rfloor +1=\lceil r\rceil$, and otherwise, $\alpha_0(r)=\lfloor r\rfloor =\lceil r\rceil$.
+    From here, we note that \[\lceil r+s\rceil \le \lceil r\rceil+\lceil s\rceil\]
+    \end{proof}
+  \begin{theorem}[Properties of $\alpha_0$]\label{alphanullprops} Below are a few properties of $\alpha_0$:
+  \begin{enumerate}
+  \item if $\phi(a)=1$ and $\beta_0(a)=0$, then $\alpha_0(a)=a$ is an ordinal;
+  \item $\alpha_0$ is idempotent;
+  \item For all $a\in \sur$, $\alpha_0(a+1)\le \alpha_0(a)+1$;
+  \item  $\alpha_0(a+b)\le \alpha_0(a)+\alpha_0(b)$;
+  \end{enumerate}
+  \end{theorem}
+  \begin{proof}
+  \begin{enumerate}
+      \item This is immediate, as $\alpha_0:\sur\to \ord$;
+      \item Following (1), this is immediate, as $\alpha_0\upharpoonright_\ord = \mbox{id}_\ord$;
+      \item Apply (4) below with $b=1$, since $\alpha_0(1)=1$.
+      \item For arbitrary $a,b\in\sur$,
+      \[
+       a+b\le\alpha_0(a)+\alpha_0(b).
+      \]
+      The right-hand side is an ordinal.
+      The least ordinal majorant of $a+b$ is therefore at most this sum.
+  \end{enumerate}
+  \end{proof}
+
+\begin{corollary}\label{cor:ordinal-majorant-interval}
+For all nonnegative $a,b\in\sur$,
+\[
+ \alpha_0(a+b)\in
+ [\max\{\alpha_0(a),\alpha_0(b)\},\,\alpha_0(a)+\alpha_0(b)].
+\]
+\end{corollary}
+\begin{proof}
+Combine Corollary~\ref{alphanulllb} and Theorem~\ref{alphanullprops}(4).
+\end{proof}
+
+The initial run of plus signs has length zero on every negative number.
+To measure magnitude for either sign, put
+\[
+ \mathcal A(a)=\alpha_0(|a|)=\max\{\alpha_0(a),\alpha_0(-a)\},
+\]
+where the second equality follows by monotonicity.
+
+\newtheorem{ordinalmajoranttheorem}{Theorem}
+\renewcommand{\theordinalmajoranttheorem}{\Alph{ordinalmajoranttheorem}}
+\begin{ordinalmajoranttheorem}[Least ordinal majorant of absolute value]
+\label{thm:ordinal-majorant-pav}
+The map $\mathcal A:\sur\to\ord$ is the pointwise least pseudo-absolute value with ordinal values satisfying $|a|\le\mathcal A(a)$ for all $a$.
+For arbitrary $a,b\in\sur$,
+\[
+ \alpha_0\bigl(|\mathcal A(a)-\mathcal A(b)|\bigr)
+ \le\mathcal A(a+b)\le\mathcal A(a)+\mathcal A(b).
+\]
+Here the difference is taken in the surreal field.
+\end{ordinalmajoranttheorem}
+\begin{proof}
+Since $0\le|a|\le\mathcal A(a)$ and $\mathcal A(0)=0$, $\mathcal A(a)=0$ holds exactly when $a=0$.
+Moreover,
+\[
+ \begin{aligned}
+ |ab|&=|a||b|\le\mathcal A(a)\mathcal A(b),\\
+ |a+b|&\le|a|+|b|\le\mathcal A(a)+\mathcal A(b).
+ \end{aligned}
+\]
+Both final bounds are ordinals.
+Taking least ordinal majorants on the left proves the two remaining pseudo-absolute value inequalities.
+Any ordinal-valued map majorizing $|a|$ also majorizes $\alpha_0(|a|)$ pointwise, which proves minimality.
+
+Finally, apply the sum inequality to $a=(a+b)+(-b)$ and to $b=(a+b)+(-a)$.
+Since $\mathcal A(-x)=\mathcal A(x)$, we obtain $|\mathcal A(a)-\mathcal A(b)|\le\mathcal A(a+b)$.
+Taking the least ordinal majorant on the left gives the asserted lower bound.
+\end{proof}
+
+We now characterize equality in Theorem~\ref{alphanullprops}(4) and determine which translations preserve the length of the initial plus run.
+Write $d(x)=\alpha_0(x)-x$, with subtraction in the surreal field.
+
+\begin{theorem}\label{alphanullub}
+Let $a,b\in\sur$, $A=\alpha_0(a)$ and $\Gamma=A+_s\alpha_0(b)$.
+Here $+_s$ is surreal addition, hence natural addition on ordinals.
+The variables $\gamma$ and $\xi$ below range over ordinals.
+\begin{enumerate}
+\item The deficit $d$ is nonnegative and vanishes exactly on ordinals.
+It is subadditive, with
+\[
+ d(a)+d(b)-d(a+b)=\Gamma-\alpha_0(a+b).
+\]
+If $a,b\le0$, then $\alpha_0(a+b)=\Gamma=A=0$.
+\item For all signs,
+\[
+\begin{aligned}
+ \alpha_0(a+b)=\Gamma
+ &\iff (\forall\gamma<\Gamma)\quad \gamma<a+b\\
+ &\iff (\forall\gamma<\Gamma)\quad d(a)+d(b)<\Gamma-\gamma.
+\end{aligned}
+\]
+For $\Gamma=0$ equality is automatic.
+For successor $\Gamma$ the test is $d(a)+d(b)<1$.
+\item For all signs,
+\[
+ \alpha_0(a+b)=A
+ \iff b\le d(a)\ \text{and}\ (\forall\gamma<A)\quad \gamma-a<b.
+\]
+If $b\ge0$, only $b\le d(a)$ is needed.
+For successor $A$ and arbitrary $b$ the test is $d(a)-1<b\le d(a)$.
+\item For $\Gamma>0$ let $\vartheta$ be one copy of the last monomial in its Cantor normal form.
+Then
+\[
+ \alpha_0(a+b)=\Gamma
+ \iff (\forall\xi<\vartheta)\quad d(a)+d(b)<\vartheta-\xi.
+\]
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+By Theorem~\ref{alphanulldef}, $\alpha_0(x)$ is the least ordinal majorizing $x$.
+This gives the sign and zero set of $d$, and $\alpha_0(x)=0$ precisely for $x\le0$.
+Expanding the deficits gives the identity in (1), whose right side is nonnegative by Theorem~\ref{alphanullprops}(4).
+
+For any ordinal $C$, the equality $\alpha_0(x)=C$ means precisely that $x\le C$ and $\gamma<x$ for every $\gamma<C$.
+Take $x=a+b$.
+For $C=\Gamma$ the upper bound is automatic and $\Gamma-(a+b)=d(a)+d(b)$, giving (2).
+For $C=A$ the upper bound says $b\le d(a)$, and subtracting $a$ gives the lower tests in (3).
+When $b\ge0$, every $\gamma<A$ already satisfies $\gamma<a\le a+b$.
+At zero there are no lower tests.
+At a successor it suffices to test the predecessor $C-1$, giving both strict lower boundaries.
+
+For (4), remove the last copy of $\vartheta$ to obtain $H=\Gamma-\vartheta$.
+For every $\xi\le \vartheta$, the ordinary ordinal sum $H+_o\xi$ equals $H+_s\xi$, since no exponent in the remaining head lies below that of $\vartheta$.
+Thus $H+_s\xi$ for $\xi<\vartheta$ enumerates the ordinal interval $[H,\Gamma)$.
+This family is cofinal below $\Gamma$, with a greatest member when $\vartheta=1$.
+Testing (2) there suffices, since every earlier ordinal is below $H$.
+Finally $\Gamma-(H+_s\xi)=\vartheta-\xi$.
+\end{proof}
+
+The bound for the first plus run does not extend to matching initial segments of several runs.
+
+\begin{theorem}\label{subsums}
+For $x\in\sur$ extend the sequence of plus-run lengths by zeros after its last pair or beyond its domain.
+Write $\gamma_\mu(x)=\bigoplus_{i\le\mu}\alpha_i(x)$, using ordinary ordinal summation.
+For all $a,b\in\sur$ and $\mu\in\ord$,
+\[
+ \gamma_0(a+b)\le\gamma_0(a)+_s\gamma_0(b),\qquad
+ \gamma_\mu(a+b)\le(a+b)^+\le a^++_s b^+.
+\]
+Already at $\mu=1$ no ordinal-valued function of $\gamma_1(a)$ and $\gamma_1(b)$ bounds $\gamma_1(a+b)$, even for positive inputs with equality in the first inequality.
+\end{theorem}
+\begin{proof}
+The first inequality is Theorem~\ref{alphanullprops}(4).
+The cumulative count is the order type of an initial segment of the plus signs.
+The total-plus bound is Lemma~3.4(1) of van den Dries and Ehrlich \cite[p.~179]{vdDEhr00}.
+
+For example, the sign sequences of $1/2$, $23/32$ and their sum $39/32$ are $+-$, $+-+-++$ and $++---++$.
+Their respective $\gamma_1$ values are $1$, $2$ and $4$.
+More generally, for an ordinal $\eta>0$ let $z$ have sign sequence $++---$ followed by $\eta$ plus signs.
+Comparing with $++---$ and $++--$ gives $9/8<z<5/4$.
+Put $a=1/2$ and $b=z-a$.
+Then $5/8<b<3/4$.
+The endpoints have sequences $+-+-$ and $+-+$, so $b$ begins with $+-+-+$.
+Consequently
+\[
+ \gamma_1(a)=1,\qquad \gamma_1(b)=2,\qquad
+ \gamma_1(a+b)=2+_o\eta.
+\]
+These output counts are unbounded, although $\alpha_0(a+b)=2=\alpha_0(a)+_s\alpha_0(b)$ throughout.
+\end{proof}

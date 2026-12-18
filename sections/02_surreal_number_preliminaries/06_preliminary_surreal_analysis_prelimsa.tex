@@ -1,0 +1,129 @@
+\subsection{Preliminary: Surreal Analysis}\label{prelimsa}
+The primary goal of this subsection is to reconcile the existing approaches to the analysis of surreal numbers and surreal-valued functions that exist in the literature  (specifically \cite{Alling}, \cite{Fornasiero}, and \cite{R-SS}) with the simplicity structure of the surreal binary tree that we will use to define surreal-valued genetic functions in Section \ref{geneticfunctions}.
+In particular, our definition of genetic functions extends our identification with simplicity as the minimal set theoretic realization of a cut defined by Left and Right option sets (a perspective developed in detail below).
+
+Intuitively, our goal means that we want to be able to reason about the limits of sequences of surreal numbers in a fashion analogous to real analysis, i.e. we want to have a meaningful ability to distinguish between convergent and divergent sequences.
+Specifically, we want a notion analogous to Cauchy convergence, which we can handle via the satisfaction of
+\[\forall \epsilon \exists \alpha ((m,n\ge \alpha)\rightarrow(|a_n-a_m|<\epsilon))\]
+and
+\[\forall \epsilon>0 \exists \delta >0 (|x-y|<\delta\rightarrow (|f(x)-f(y)|<\epsilon)\]
+for sequences of surreal numbers and for surreal-valued functions.
+
+There are two obstacles to this goal:
+\begin{enumerate}
+\item the existence of \textbf{gaps} in the surreal numbers;
+\item potential discrepancies between analyzing sequences of \(\ord\) length, with the satisfaction of first order sentences in elementary submodels with respect to sentences with functions symbols that are interpreted to be surreal-valued, even though we may interpret \(\epsilon\) as ranging over all positive \emph{surreal} numbers.
+\end{enumerate}
+
+Conway's discussion of gaps \cite{ONAG} leads us to consider sections of the entire surreal order.
+As in Correction~92 we can study their restrictions to sets of earlier birthdays and describe the two sides by predicates.
+Readers using $\cat{NBG}$ may take the sides as Class parameters.
+
+Given two sets $L,R$ of surreal numbers with $L<R$, there may be many numbers $x$ satisfying $L<x<R$.
+Conway's simplicity theorem gives a unique simplest one, denoted by $L\mid R$.
+For example, $0<x<1$ and $\frac14<x<\frac34$ admit different classes of solutions, yet
+\[
+  0\mid 1=\tfrac14\mid\tfrac34=\tfrac12.
+\]
+Every solution extends the simplest one in the simplicity tree.
+We shall see when the whole subtree occurs.
+
+Following Gonshor, we use cofinality and coinitiality to compare presentations with the canonical presentation of a number \cite[Theorems~2.6, 2.7 and 2.9, pp.~10, 12]{Gonshor}.
+This is particularly useful in genetic recursion.
+A change of input options can change the output options while preserving the simplest number between them.
+Overcoming our second obstacle amounts to extending the transfer principle from Robinson's non-standard analysis as it applies to all hyperreal number systems to the Class of surreal numbers proper.
+In non-standard analysis, propositions in the language \(\lang_{or}\) are true at a set-theoretic level with respect to internal sets; in extending non-standard analysis to \(\sur\), we must make sure that the interpretation of propositions is true at a Class theoretic level, which in our general setting will be the \(\cat{NBG}\) definable Class extending the underlying set (see Section \ref{prelim:mtwithclasses} for a discussion of interpreting the truth of formula in a Class).
+
+In Section~\ref{prelim:fundamentalsofsa} we distinguish the unrestricted order topology from the topology of Rubinstein-Salzedo and Swaminathan \cite{R-SS}.
+Their intermediate value theorem applies to functions continuous on a closed interval in the latter topology.
+Recalling from Section 2.2, a Class \(I\subseteq\cat{PG}\) is an interval if, for all \(x,y\in I\) and \(G\in\cat{PG}\), \(y\le G\le x\) implies \(G\in I\).
+For a densely linearly ordered subclass \(X\subseteq\cat{PG}\), such as \(\sur\), the same definition applies with \(I\subseteq X\) and \(G\) ranging over \(X\).
+Following Lurie's proof, we can bound every partizan game by an ordinal.
+In fact, we can bound every game with a surreal number.
+This leads to the following definition:
+
+     \begin{defn} For any $G\in \cat{PG}$, the \textbf{Dedekind section}\index{Dedekind sections} of $G$ in the sense of Conway \cite{ONAG} is defined as the pair of Classes $\langle \mathfrak{X},\mathfrak{Y}\rangle$ such that $\mathfrak{X}\cup\mathfrak{Y}=\sur$ and $\mathfrak{X}<\mathfrak{Y}$.
+     In particular, this means $\mathfrak{X},\mathfrak{Y}$ are intervals.
+
+We define the Left and (respectively Right) Dedekind sections as follows:
+\[\mathfrak{L}(G)=\langle \{x\in\sur\colon x\lhd\mid G\},\{x\in \sur\colon G\le x\}\rangle\]
+\[\mathfrak{R}(G)=\langle\{x\in \sur\colon x\le G\},\{x\in \sur\colon G\lhd\mid x\}\rangle\]
+ Sections $(\mathfrak{X},\mathfrak{Y})$ are \textbf{numeric} if they are of the form $\mathfrak{L}(G)$ or $\mathfrak{R}(G)$ for $G\in \sur$.
+\end{defn}
+\begin{rem}
+The definition of Dedekind sections in the sense of Conway is helpful for the studying the temperature theory of general Partizan games, as it can be shown that every partizan game $G$ is bounded by some ordinal $\alpha\in\ord$, i.e. $-\alpha\le G\le \alpha$.
+\end{rem}
+There is no particular reason why our analysis of the surreal numbers and Partizan games must stop with respect to the construction of games that have ordinal length.
+In particular, following Conway, we can consider the games created on Day \(\ord\) to be those with at least one option Class.
+This leads to the following definition:
+\begin{defn}
+Let $\mathfrak{L}$ and $\mathfrak{R}$ be two subclasses of $\sur$ such that $\mathfrak{L}\cup\mathfrak{R}=\sur$.
+Following \cite{ONAG}, if $\mathfrak{L}<\mathfrak{R}$, then a \textbf{gap}\index{gap} is defined if there does not also exist some $a\in \mathfrak{L}$ and $b\in\mathfrak{R}$ such that $a\ge b$.
+In these instances, we let $g$ denote the gap defined by $\mathfrak{L}|\mathfrak{R}$, such that $\mathfrak{L}<g<\mathfrak{R}$.
+\end{defn}
+Gaps can be understood as Dedekind sections on \(\sur\) itself.
+As mentioned above, they are born on day \(\ord\), while in terms of tree-rank, they're precisely branches of length \(\ord\).
+We will return to the tree-rank notion shortly.
+
+Furthermore, Conway \cite{ONAG} established that gaps have  normal forms of the following two types\index{Type I}\index{Type II}:
+ \begin{defn} All gaps $\mathfrak{g}$ are of one of the following two types:\footnote{Not a type in the sense of Model theory nor in the sense of Type theory.}
+\begin{itemize}
+    \item[\underline{Type I}] $\sum\limits_{\ord}\omega^{y_i}r_i$, where $(y_i)$ is a descending sequence of surreals, and $r_i$ are non-zero reals.
+    \item[\underline{Type II}] $\sum\limits_{\alpha}\omega^{y_i}r_i\oplus (\pm\omega^{\Theta})$, with $(y_i)$ and $(r_i)$ as above, and $\Theta$ a gap whose Right option Class contains all of the $y_i$, and $\oplus$ denotes the sum of a number $a$ and a gap $g$, i.e. $a\oplus g=\game{a+g^{\mathfrak{L}}}{a+g^\mathfrak{R}}$, and $\omega^{\Theta}=\game{0,a\omega^l}{b\omega^r}$, and $a,b\in \R_{>0}$, $l\in \mathfrak{L}_\Theta$, and $r\in \mathfrak{R}_\Theta$.
+\end{itemize}
+\end{defn}
+\begin{rem}
+The following are named gaps which are helpful in guiding the notions of limit and completion for the purpose of analyzing surreal-valued functions:
+\begin{enumerate}
+    \item $\ord=\sur|\emptyset=\omega^{\ord}$.
+    The Class of ordinals is the gap larger than all the surreal numbers- it is properly speaking, the surreal notion of infinity.
+    \item $\frac{1}{\ord}=\sur_{\le 0}|\sur_{>0}=\omega^{-\ord}$ is the gap between 0 and all positive numbers.
+ %However, this gap, and others like it are removed by the redefined Dedekind section, e.g. $(\sur_{\le 0}|\sur_{>0})=0$.
+    \item $\cat{Off}=\emptyset|\sur=-\ord$.
+    The gap smaller than all surreal numbers is the surreal notion of negative infinity.
+    \item $\infty=(\sur_{<0}\cup\sur^{\le 0})|\sur^{>0}_{>0}=\omega^{1/\ord}$.
+    This object is the infinity used in real analysis.
+    \item $\frac{1}{\infty}=\sur^{<0}|\sur^{\ge 0}_{>0}=\omega^{-1/\ord}$, the gap between the infinitesimals and the positive reals.
+\end{enumerate}
+\end{rem}
+Just as we may take the Dedekind completion of any linearly ordered set, we can take the Dedekind completion of \(\sur\):
+\begin{defn} The \textbf{Dedekind completion} of $\sur$, denoted by $\sur^\mathfrak{D}$, contains all numbers and (analytic) gaps, which we identify by their corresponding Dedekind representations.
+\end{defn}
+\begin{rem} The surreal numbers differ from $\R$ in the sense that the surreals are demonstrably not Dedekind complete, whereas the real numbers are.
+However, the basic arithmetic operations on $\sur^\mathfrak{D}$ other than negation must be defined differently from $\sur$.
+\end{rem}
+
+We will return to how exactly we may define \(\sur^\mathfrak{D}\) and what we mean by analytic gaps after we discuss cuts in greater detail.
+
+Following the exposition on Cuesta-Dutari cuts found in \cite{Alling}, we have the following definitions:
+\begin{defn}
+   For any linearly ordered set $X$, if $L,R\subseteq X$ and $L<R$, then the pair $(L,R)$ is a \textbf{Conway cut in $X$}\index{Conway cut}.
+   Whenever $(L,R)$ is a Conway cut such that $L\cup R=X$, then $(L,R)$ is a \textbf{Cuesta Dutari cut}\index{Cuesta-Dutari cut}.
+   Finally, if $(L,R)$ is a Cuesta-Dutari cut with both sides nonempty, then $(L,R)$ is a \textbf{Dedekind cut}\index{Dedekind cut} or cut for short.
+   For any Dedekind cut $(L,R)$ in $X$, if $L$ has a greatest element $a$ or $R$ has a least element $b$, then $(L,R)$ is \textbf{rational}, and $a$ or $b$ is a \textbf{cut point} of $(L,R)$.
+   Otherwise, $(L,R)$ is a \textbf{gap}\index{gap}.
+\end{defn}
+\begin{readerNote}
+For the full surreal order read these definitions using the two side predicates of Correction~92.
+We follow Ehrlich in taking the simplicity order as fundamental to the surreal tree \cite[Proposition~2.3]{Ehr02}.
+In the Cuesta--Dutari construction a cut exhausting the earlier tree determines a new number.
+In the Dedekind completion of a dense order a rational section is identified with its cut point.
+For instance the nonpositive and positive dyadics partition $O_\omega$.
+The simplest surreal above the former and below the latter is $1/\omega$, whereas the greatest nonpositive dyadic is zero.
+We shall specify the ambient order and distinguish these two uses of a cut.
+\end{readerNote}
+\begin{nota}
+Following the distinction between a cut and its value, write
+\[
+ (L\mid R)=\{l<x:l\in L\}\cup\{x<r:r\in R\},
+ \qquad
+ \mathscr S_A(L\mid R)=\{x\in A:L<x<R\}.
+\]
+Here each parameter names its own value.
+Parenthesized cuts are equal when their two families of conditions agree, including when a side is empty.
+For proper-Class sides the conditions are schematic.
+Omit $A$ for the ambient surreal order.
+If the interval is inhabited, $a=L\mid R$ means that $a$ belongs to it and $a\le_s b$ for every member $b$.
+Equality of these numbers alone need not give equality of the conditions or their realization classes.
+\end{nota}
+Cuesta-Dutari cuts are worth developing in some detail as they provide an alternate (and historically earlier) development of the surreal numbers.

@@ -1,0 +1,30 @@
+\begin{document}
+\maketitle
+\begin{abstract}
+Conway's surreal numbers, $\sur$, is a class-sized field that was originally introduced for the analysis of certain two-person games, but which has proven interesting from multiple (including model-theoretic) points of view.
+For instance, Gonshor \cite{Gonshor} showed that $\sur$ can be equipped with a natural exponential function, which Ehrlich and van den Dries \cite{vdDEhr00} showed makes $\sur$ into a class-sized model of the real field with exponentiation.
+Considering the truncated surreal numbers of height less than some ordinal results in a set-sized structure; Ehrlich and van Den Dries \cite{vdDEhr00} showed that the ordinals $\alpha$ such that truncation at $\alpha$ results in an exponential field that is a model of the reals with exponentiation were precisely the epsilon numbers.
+In recent years, various additional structures and functions on the surreal numbers have been considered in the literature (e.g. restricted analytic functions, derivations, logs, the $\omega$ map, valuations, etc) demonstrating that the surreal numbers form a universal object in the sense that set-sized models naturally embed as substructures.
+
+%  In particular, universality can readily be understood for several of these structures by considering the surreal numbers as a class-sized union of H-fields, such that the restriction to specific set-unions of H-fields corresponds to a given submodel.\\
+In this thesis we systematize earlier results from the literature of functions on surreal numbers and consider the generalization of results of Ehrlich and van den Dries regarding models of $\R_{\exp}$ to the wider class of \emph{ genetic functions}, which includes many examples of interest such as the class of restricted analytic functions, $\exp$ and $\log$, as well as the $\omega$ map and other recursively definable functions.
+We do so by first amending  %\james{I'd suggest the wording ``analyzing the inductive definition" rather than the word elaborating.}
+the construction of arbitrary genetic functions given in \cite{R-SS}, so that we may properly compose functions, and so that one can easily recover the definition of $\exp$.
+We then analyze our newly proposed inductive construction with two natural notions of complexity, that of \emph{generation}, which tracks the dependence on earlier genetic functions, and that of \emph{Veblen rank}, the dissertation's original fixed-epsilon-input growth invariant.
+We add \emph{Berenbeim--Veblen rank}, which measures preservation of Veblen-height trees.
+For a set $\mathcal{G}$ of admitted construction codes with joint evaluation, these bounds select a set-sized base structure from which we define an inductive theory $T_{\mathcal G}$.
+
+The revised rank section proves unary closure bounds for both invariants and, for ordinal-bounded ranks, the bridge $VR(f)\le BVR(f)\le VR(f)+1$.
+A BVR bound $\alpha$ supplies invariant trees $\sur(\varphi_{\alpha+1}(\gamma))$, including when $\alpha=0$.
+Rank zero for either invariant means preservation of every epsilon-height tree.
+Lettered BVR corollaries follow the corresponding preserved VR results, and a final remark explains their distinct partial behavior.
+For individual finite-arity adjunctions we obtain a common preservation level by induction on the chosen constructions.
+A two-valued function can nevertheless acquire its first positive value arbitrarily late.
+The true inductive fragment of a base tree can therefore fail in a larger invariant tree.
+We characterize elementary inclusions of whole trees by bounds on witnesses and ask when these bounds follow from the presentations.
+%The surreal numbers, denoted by $\sur$, were introduced in \cite{ONAG} as a real closed field. Gonshor showed that the surreal numbers carry an exponential and logarithmic map \cite{Gonshor}, while van den Dries and Ehrlich in \cite{vdDEhr00} showed that $\sur$ is a model of the elementary theory of the real numbers with an exponential functions, as well as a model of $\mathbb{R}_{an}$. Furthermore, Berarducci and Mantova provide in \cite{BM01} a construction of a differential operation on $\sur$ which endows $\sur$ with the structure of an ordered differential field. In each of these model-complete theories, each function symbol can be\emph{genetically} defined, and further $\sur$ is a saturated model of the respective theory. %Notably, each appears in the signature of model complete theories whose underlying universes are ordered abelian groups. 
+%The connection between the genetic definition of the surreal numbers, genetic functions, and the surreal numbers as a homogeneous universal embedding object has been explored in depth in \cite{Ehr01,Ehr02,Ehr03,Ehr04,Ehr05,Ehrlich1989}. In this paper, the connection between genetic definitions and model completeness is made explicit. Any first-order $\forall\exists$-theory $T$ whose signatures $\lang$ consist of $<$ interpreted as a linear order and function symbols $f$ that are genetically defined will have the satisfy the following: (i) if $\sur\models T$, then all models $\model{M}\models T$ are \emph{initial subtrees} of $\sur$; (ii) $T$ is model-complete.  Additionally, this paper further elaborates on the work presented in \cite{vdDEhr00, Gonshor, ONAG,BM01} by identifying covariant functors $S: \ord\to \modcat{T}$, where $\modcat{T}$ is the category of $\lang$ structures satisfying a given $\lang$ theory $T$. These functors and their corresponding theories T are related via a \emph{pseudo-absolute value} map $\surd$ and a corresponding notion of complexity, which we call the \emph{Veblen rank}.  %In particular, the objects of each category in question are von Neumann universes $V_{\alpha}\models T$.  
+\end{abstract}\pagebreak
+\input{sections/00_frontmatter/foreword}
+\tableofcontents
+\pagebreak

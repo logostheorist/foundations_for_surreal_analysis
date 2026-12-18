@@ -1,0 +1,431 @@
+\subsection{Preliminary: Pseudo-absolute Values}\label{pav}
+\begin{defn}
+Let $\varsigma:S_1\to S_2$ be a map between two semi-rings.
+We say $\varsigma$ is a \bf{pseudo-absolute value}\index{pseudo-absolute value} if the following holds:
+\begin{enumerate}
+    \item $\varsigma(x)=0\iff x=0$;
+    \item $\varsigma(xy)\le \varsigma(x)\varsigma(y)$;
+    \item $\varsigma(x+y)\le \varsigma(x)+\varsigma(y)$
+\end{enumerate}
+\end{defn}
+Pseudo-absolute values are of vital importance in the general analysis of surreal structures.
+It is an important open question that the length function, $\iota:\sur\to\ord$ is a pseudo-absolute value, as it is an open question whether $\iota(xy)\le\iota(x)\iota(y)$ for all $x,y\in\sur$.
+This is the alleged product lemma found in \cite{vdDEhr00} and \cite{Gonshor}.
+van den Dries and Ehrlich were able to prove a weaker inequality, $\iota(xy)\le \omega\iota(x)^2\iota(y)^2$ for their purposes, but we will provide a sharper result using several pseudo-absolute values.\\
+While the status of the product lemma is an open question, the following theorem can be found in both \cite{Gonshor} and \cite{vdDEhr00}:
+\begin{theorem}\label{iotathm} For all $a,b\in \sur$, $\iota(a+b)\le \iota(a)+\iota(b)$.
+\end{theorem}
+We now measure the complexity of addition by the number of sign pairs introduced in Section~\ref{prelimss}.
+Unlike length, this count can violate the triangle inequality even on dyadic rationals.
+For a surreal $x$, read its sign word in maximal blocks of pluses followed by maximal blocks of minuses.
+Let $\phi(x)$ be the order type of these pairs, with $\phi(0)=0$.
+Either at the start or at a limit of pairs, a minus can begin a pair with empty plus block.
+A final plus block may have empty minus block.
+Throughout the following theorem and proof $+_s$ is surreal addition (the natural sum on ordinals), and $+_o$ and $\cdot_o$ are ordinary ordinal addition and multiplication.
+For an ordinal $\theta$ let $L(\theta)$ be the infinite part of its Cantor normal form, obtained by deleting the term of exponent zero if present.
+Equivalently,
+\[
+ L(\theta)=\omega\cdot_o q
+ \quad\text{where}\quad \theta=(\omega\cdot_o q)+_o n,\qquad n<\omega.
+\]
+Write $\widehat\phi(x)=L(\phi(x))$ and let $E(x)$ be the set of positive exponents in the Cantor normal form of $\phi(x)$.
+
+\begin{theorem}\label{phithm}
+For the sign-sequence pair count on $\sur$ the following hold.
+\begin{enumerate}
+\item For all $a,b\in\sur$, $\widehat\phi(a+_s b)\le\widehat\phi(a)+_s\widehat\phi(b)$.
+\item Equivalently, for all $a,b\in\sur$, $\phi(a+_s b)<(\phi(a)+_s\phi(b))+_o\omega$.
+\item The least ordinal $\xi$ satisfying $\phi(a+_s b)\le(\phi(a)+_s\phi(b))+_s\xi$ for every pair of surreals $a,b$ is $\omega$.
+\item For every ordinal $\xi$ there are $a,b$ with $\phi(a)>\phi(b)$ and some $\alpha\in E(a)$, $\beta\in E(b)$ with $\alpha<\beta$, such that
+\[
+ \phi(a+_s b)>(\phi(a)+_o\phi(b))+_o\xi.
+\]
+\item If $\alpha\ge\beta$ for every $\alpha\in E(a)$ and $\beta\in E(b)$, then
+\[
+ \phi(a+_s b)<(\phi(a)+_o\phi(b))+_o\omega.
+\]
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+\textit{Finite remainders.}
+In this proof write $\rho\sim\sigma$ when $L(\rho)=L(\sigma)$.
+Natural addition adds corresponding Cantor coefficients, so $L(\rho+_s\sigma)=L(\rho)+_s L(\sigma)$.
+The next multiple of $\omega$ strictly above $\sigma$ is $L(\sigma)+_o\omega=\sigma+_o\omega$.
+Hence
+\[
+ L(\rho)\le L(\sigma)\quad\Longleftrightarrow\quad
+ \rho<\sigma+_o\omega.
+\]
+This proves the equivalence of (1) and (2).
+
+We shall use the following observation about ordinary ordinal sums.
+If corresponding summands in two sums over the same ordinal are nonzero and equivalent under $\sim$, the sums are equivalent.
+At a successor stage finite summands leave the infinite parts unchanged and infinite summands absorb the preceding finite tails.
+At a nonzero limit the two sequences of partial sums have equal suprema.
+Indeed, if the index is a limit $\lambda$ and $i<\lambda$, the two partial sums at $i$ differ by finitely many successor steps.
+Both sequences increase strictly, and $i+_o m<\lambda$ for every finite $m$.
+Thus each sequence is cofinal in the other.
+In particular, replacing each point of a well-order by a nonempty finite interval preserves $L$ of its order type.
+
+A run is a maximal nonempty convex interval of constant signs.
+The order types of the runs and of the pairs agree under $\sim$, since a pair groups one or two runs.
+The minus runs also give the same infinite part, since only a possible final plus-only pair is omitted.
+This includes words beginning with a minus or starting a new pair with a minus at a limit.
+
+\medskip
+\noindent\textit{An auxiliary count for (1).}
+Traverse the Conway normal form of $x$ in decreasing exponent order.
+For each exponent $e$, list in increasing length its prefixes ending at the first minus of a minus run.
+Record each distinct prefix only at its first occurrence in the traversal.
+Then append a separate block tagged by $e$, of order type $1$ for a dyadic coefficient and $\omega$ otherwise.
+Let $C(x)$ be the order type of this list, with $C(0)=0$.
+The support and all lists used here are sets.
+
+We claim $C(x)\sim\phi(x)$.
+Use Gonshor's Theorem~5.11(a), the reduction rules and Theorem~5.12 \cite[pp.~80, 84--85]{Gonshor} (PDF pp.~89, 93--94).
+In one exponent the minuses shared through their positions with earlier exponents form an initial segment of the minus occurrences.
+Indeed, sharing through one minus implies sharing through every preceding minus.
+Removing them leaves precisely the minus runs whose starts were newly recorded, with at most one additional partially retained run.
+The exceptional reduction after a nondyadic coefficient deletes at most one further minus.
+This last minus, when present, immediately follows the preceding exponent, so all earlier minuses were shared.
+Thus the discrepancy is at the beginning of the retained list.
+Deleting a single sign can remove just one singleton run and can join its two neighbors.
+These finite changes preserve the infinite part of the run count.
+
+Passing from the reduced exponent to the monomial prepends a plus and stretches each sign into a nonempty constant block.
+Sign reversal preserves the runs.
+The coefficient contributes finitely many further runs in the dyadic case, and $\omega$ in the nondyadic case, since a nondyadic real has length $\omega$ with both signs cofinal \cite[pp.~29, 33]{Gonshor} (PDF pp.~38, 42).
+A merge at the join does not change this comparison.
+Thus the run count of each term's contribution agrees under $\sim$ with the order type of its marks.
+Both are nonzero.
+Apply the observation about sums before joining runs across terms.
+
+No run of the concatenation can meet infinitely many terms.
+Otherwise it contains an $\omega$-sequence of consecutive whole monochromatic contributions, all with dyadic coefficients.
+For two consecutive exponents $e>f$ in this sequence, unless $f$ is a proper prefix of $e$, the first downward departure of $f$ is a minus (possibly just beyond the end of $e$).
+Every exponent extending that prefix of $f$ is below $e$, so the minus is new.
+It survives both reductions and gives a contribution with both signs, a contradiction.
+Thus successive exponents would have strictly decreasing ordinal lengths.
+Each merged run therefore groups only finitely many constituent runs.
+Applying the observation to this finite grouping proves $C(x)\sim\phi(x)$.
+
+\medskip
+\noindent\textit{Addition and cancellation.}
+In Conway normal form we add coefficients at each common exponent and discard zero coefficients.
+Order the union of the two supports by decreasing exponent.
+The exponents extending a fixed prefix form a convex interval in this order, by lexicographic comparison.
+Its prefix mark precedes all term blocks in that interval.
+Nested prefix marks occur shorter first and incomparable ones follow the order of their disjoint intervals.
+A term outside an interval precedes or follows the entire interval.
+Consequently restricting to any subset of the support only deletes marks, even if the first occurrence of a prefix is lost.
+Here we compare prefix marks and the positions of the term blocks before accounting for their sizes.
+
+Assign each prefix mark of $a+_s b$ to an input containing it.
+Assign each surviving term block to an input at that exponent with at least as many marks.
+This is possible since a nondyadic coefficient sum requires a nondyadic summand.
+The two resulting sublists embed respectively into the lists for $a,b$.
+At each initial cut of the output list, take the natural sum of the two sublist lengths up to that cut.
+This increases strictly as the cut moves to the right, since one length increases and neither decreases.
+Including the final cut gives
+\[
+ C(a+_s b)\le C(a)+_s C(b).
+\]
+By monotonicity of $L$ and the comparison just proved,
+\[
+ \widehat\phi(a+_s b)=L(C(a+_s b))
+ \le L(C(a))+_s L(C(b))
+ =\widehat\phi(a)+_s\widehat\phi(b).
+\]
+This proves (1).
+
+\medskip
+\noindent\textit{Sharpness in (3).}
+Part (2) suffices for the upper bound since ordinary addition is bounded by natural addition.
+For $n\ge1$, let $a_n,b_n$ be the positive dyadics with binary fractions consisting respectively of $n$ copies of $011110$ and $001100$, followed by zeros.
+The two six-bit integers are $30$ and $12$, whose sum $42$ has binary digits $101010$.
+Thus there is no carry between blocks.
+For a dyadic in $(0,1)$, discard the trailing binary zeros and the last $1$, translate the remaining $0,1$ to $-,+$ and prepend $+-$, by Gonshor's Theorem~4.2 \cite[p.~29]{Gonshor}.
+Each input has $n$ remaining runs of ones, while the sum has the alternating sign word $(+-)^{3n}$.
+Thus the counts are $n+1,n+1,3n$.
+Given $k<\omega$, choosing $n=k+3$ excludes a uniform correction of $k$.
+The output count is unbounded in the finite ordinals even when both input counts equal one.
+For $n\ge 1$, take the ordinal with terms $\omega^{2n-1},\omega^{2n-3},\ldots,\omega$ and the negative of the ordinal with terms $\omega^{2n-2},\ldots,1$ (even exponents).
+Their sum has $2n$ alternating constant runs, since the exponents are ordinals and the coefficients alternate between $1$ and $-1$.
+Its pair count is $n$.
+
+\medskip
+\noindent\textit{Absorption in (4) and (5).}
+Given an ordinal $\xi$, put $\delta=\xi+_o1$, $\lambda=\omega^\delta$ and $\kappa=\omega^{\delta+_o1}$.
+Since $\xi\le\omega^\xi<\omega^{\xi+_o1}$, we have $\xi<\lambda<\kappa$.
+Take exponents $u>v>w$ with sign words
+\[
+ (+++-)\frown(+-)^\kappa,\qquad
+ (++-)\frown(+-)^\kappa,\qquad
+ (+-)\frown(+-)^\lambda,
+\]
+where powers of words denote ordinal repetition.
+Let $a=\omega^u+_s\omega^w$ and $b=\omega^v$.
+The words disagree before sharing any minus, so there is no reduction.
+Stretching the signs preserves the alternating runs, and the finite prefixes are absorbed by the limit repetitions.
+The successive contributions concatenate in decreasing exponent order.
+Hence
+\[
+ \phi(a)=\kappa+_o\lambda>\kappa=\phi(b),\qquad
+ \phi(a+_s b)=(\kappa+_o\kappa)+_o\lambda.
+\]
+Here $\delta\in E(a)$ and $\delta+_o1\in E(b)$.
+Since $\lambda+_o\kappa=\kappa$, the ordinary sum of the two input counts loses $\lambda$.
+In particular,
+\[
+ (\phi(a)+_o\phi(b))+_o\xi
+ =(\kappa+_o\kappa)+_o\xi
+ <(\kappa+_o\kappa)+_o\lambda=\phi(a+_s b),
+\]
+which proves (4).
+
+Under the hypothesis of (5), no positive-exponent term of the first count is absorbed.
+Terms of equal exponent combine by adding their finite coefficients.
+Thus $L(\phi(a)+_o\phi(b))=L(\phi(a)+_s\phi(b))$, also when either positive support is empty.
+Now apply (1) and the opening equivalence.
+\end{proof}
+
+\medskip
+\noindent\textbf{Why (4) and (5) are compatible.}
+The order of the two counts compares their leading terms first.
+Part (5) compares even the smallest positive exponent of the first count with the largest of the second, when both exist.
+For example, with $\xi=\omega$ the construction gives $\phi(a)=\omega^{\omega+_o2}+_o\omega^{\omega+_o1}$ and $\phi(b)=\omega^{\omega+_o2}$.
+The ordinary sum absorbs the entire $\omega^{\omega+_o1}$ term, while the interleaved support places this term last.
+The same argument works for every $\xi>\omega$.
+In particular, ordering the inputs by $\phi$ alone cannot replace the hypothesis of (5).
+
+We now turn to the support in Conway normal form.
+Write $S(x)$ for the set of exponents with nonzero coefficient, $c_x(e)$ for the coefficient at $e$ (zero off the support), and $\nu(x)=\operatorname{ot}(S(x),>)$.
+We keep the notation of Theorem~\ref{phithm}.
+Thus $+_s,\cdot_s$ restrict to natural sum and product on ordinals, whereas $+_o,\cdot_o$ denote ordinary ordinal arithmetic.
+We use juxtaposition for surreal multiplication.
+
+\medskip
+\noindent\textbf{Lemma A (merged supports).}
+If $X,Y$ are reverse well-ordered sets of surreals of respective decreasing order types $\alpha,\beta$, then $X\cup Y$ has decreasing order type at most $\alpha+_s\beta$.
+\begin{proof}
+Every nonempty subset of the union has a greatest element, obtained by taking the larger of the available maxima in $X$ and $Y$.
+Assign each point to one set containing it.
+At each initial cut take the natural sum of the order types of the two assigned suborders before the cut.
+As in the proof of Theorem~\ref{phithm}, this sum increases strictly with the cut.
+Its final value is at most $\alpha+_s\beta$, proving the assertion.
+\end{proof}
+
+\medskip
+\noindent\textbf{Lemma B (sumsets).}
+With the same hypotheses, the set $X+_sY=\{u+_s v:u\in X,\ v\in Y\}$ is reverse well-ordered of decreasing order type at most $\alpha\cdot_s\beta$.
+Each sum has only finitely many representations.
+\begin{proof}
+Index $X,Y$ in decreasing order.
+An infinite sequence of representations of the same sum with strictly increasing first indices would have strictly decreasing second indices.
+This proves finiteness, since each first index determines the second uniquely.
+
+Choose one pair of indices for each distinct sum.
+In decreasing order of the sums, an earlier pair $(i,j)$ and a later pair $(k,l)$ satisfy $i<k$ or $j<l$.
+An infinite strictly increasing sequence of sums would give, on passing twice to infinite subsequences, nondecreasing indices in both coordinates, a contradiction.
+Here every sequence of ordinals has an infinite nondecreasing subsequence, obtained by successively taking the minimum of the remaining tail.
+This proves reverse well-ordering.
+
+We bound the length of any well-ordered list of pairs satisfying the displayed order condition by induction on $\alpha$ and then on $\beta$.
+Empty factors are immediate.
+If $\alpha$ is not a single power of $\omega$, split off one copy of its leading Cantor monomial.
+The two successive intervals have smaller order types $\alpha_0,\alpha_1$ with $\alpha_0+_o\alpha_1=\alpha_0+_s\alpha_1=\alpha$.
+Split the list by these intervals in its first coordinate.
+By induction, Lemma~A applied to the positions (in their list order), and distributivity of natural multiplication, the bound is
+\[
+ (\alpha_0\cdot_s\beta)+_s(\alpha_1\cdot_s\beta)
+ =\alpha\cdot_s\beta.
+\]
+The same argument applies to the second coordinate.
+
+Suppose both factors are powers of $\omega$.
+Before a pair $(p,q)$ every pair has first index below $p$ or second index below $q$.
+The preceding segment therefore has order type at most $(p\cdot_s\beta)+_s(\alpha\cdot_s q)$, by induction and the same merge argument.
+This is strictly below $\alpha\cdot_s\beta$.
+Indeed, writing $\alpha=\omega^\rho$ and $\beta=\omega^\sigma$, all Cantor exponents in the bound are below $\rho+_s\sigma$.
+No pair can therefore occupy position $\alpha\cdot_s\beta$.
+\end{proof}
+
+\medskip
+\noindent\textbf{Lemma C (support arithmetic).}
+In Conway normal form
+\[
+\begin{aligned}
+ c_{a+_s b}(e)&=c_a(e)+c_b(e),\\
+ c_{ab}(e)&=\sum_{\substack{u\in S(a),\,v\in S(b)\\u+_s v=e}}
+                   c_a(u)c_b(v).
+\end{aligned}
+\]
+In particular $S(a+_s b)\subseteq S(a)\cup S(b)$ and $S(ab)\subseteq S(a)+_sS(b)$.
+\begin{proof}
+These are the coefficient rules for addition and multiplication of Conway normal forms.
+In the product, $\omega^u\omega^v =\omega^{u+_s v}$, and Lemma~B ensures that the products at a given exponent form a finite sum.
+Cancellation can only remove exponents from the indicated sets.
+
+For a direct explanation of the support inclusion from simplicity, write $m=\omega^e$ for an active monomial of $ab$.
+The truncation $z$ retaining only terms above $m$ is shorter than $ab$, and $|ab-z|$ is bounded by a finite multiple of $m$.
+The recursive product cut gives shorter $a',b'$ with
+\[
+ |a-a'|\,|b-b'|\le |ab-z|.
+\]
+Indeed, on the side containing $z$, take the simplest point of the closed interval between $z$ and $ab$.
+It differs from $ab$ and is covered by an option on that side.
+Otherwise simplicity would make $ab$ at least as simple as that point.
+Use the canonical input cuts and subtract the option from $ab$ to obtain the inequality.
+
+Some active monomial of $a$ is bounded by a finite multiple of $|a-a'|$.
+Otherwise truncating $a$ above the Archimedean class of this difference would leave $a$ unchanged, although $a'$ belongs to the same truncation class and is shorter.
+Likewise for $b$.
+Write $p,q$ for the two monomials so obtained.
+Then $pq\le m$ since monomials are the simplest positive representatives of their Archimedean classes.
+Equality supplies the desired pair.
+If $pq<m$, truncate $a,b$ strictly above $p,q$, obtaining $a_0,b_0$.
+The product $(a-a_0)(b-b_0)$ is infinitesimal relative to $m$.
+Thus the coefficient at $e$ survives in at least one of $a_0b,ab_0,a_0b_0$.
+Induction on the natural sum of the input lengths finishes the inclusion, since truncation only removes terms.
+\end{proof}
+
+\begin{theorem}\label{nuthm}
+For all $a,b\in\sur$, $\nu(a+_s b)\le\nu(a)+_s\nu(b)$.
+\end{theorem}
+\begin{proof}
+Apply Lemma~A to the support inclusion of Lemma~C.
+\end{proof}
+
+\begin{rem}
+Disjointness alone does not give equality.
+Take $a=1$ and $b=\sum_{1\le n<\omega}\omega^{-n}$.
+Then $\nu(a+_s b)=\omega<1+_s\omega=\omega+_o1$.
+Conversely, take
+\[
+ a=\sum_{n<\omega}\omega^{-n},\qquad
+ b=1+\sum_{n<\omega}\omega^{-(\omega+_o n)}.
+\]
+Exponent zero occurs in both supports, yet the merged support consists of two consecutive blocks of type $\omega$, giving $\nu(a+_s b)=\omega\cdot_o2=\nu(a)+_s\nu(b)$.
+\end{rem}
+
+\begin{theorem}\label{nupav}
+The support order type $\nu:\sur\to\ord$ is a pseudo-absolute value.
+In particular $\nu(ab)\le\nu(a)\cdot_s\nu(b)$.
+\end{theorem}
+\begin{proof}
+Only zero has empty support.
+Lemmas~B and~C give the product inequality, and Theorem~\ref{nuthm} gives the addition inequality.
+The support estimate also occurs in the proof of \cite[Corollary~4.3, p.~181]{vdDEhr00} (PDF p.~9), with the natural arithmetic convention of p.~175 (PDF p.~3).
+\end{proof}
+
+The pair count $\phi$ fails to be a pseudo-absolute value.
+For example, $a=9/4$ and $b=9/8$ each have one pair, whereas $ab=81/32$ has two.
+The next theorem measures how far the product can depart from the proposed multiplicative estimate.
+
+\begin{theorem}\label{thm:pair-product}
+Put $A=\widehat\phi(a)$ and $B=\widehat\phi(b)$ for $a,b\in\sur$.
+\begin{enumerate}
+\item If $\phi(a),\phi(b)<\omega$, then $\phi(ab)<\omega$.
+\item $\displaystyle\sup\{\phi(ab):a,b\in\sur,\ \phi(a)=\phi(b)=1\}=\omega$.
+\item For each positive integer $n$ there are $a,b$ with $\phi(a)=\omega$, $\phi(b)=1$ and $\phi(ab)=\widehat\phi(ab)=\omega\cdot_o n$.
+\item For all $a,b$,
+\[
+ \phi(ab)<
+ \big((A+_s B)+_o\omega\big)\cdot_o
+ \big((A+_o\omega)\cdot_s(B+_o\omega)\big).
+\]
+\item For every infinite cardinal $\kappa$, if $|\phi(a)|,|\phi(b)|\le\kappa$, then $|\phi(ab)|\le\kappa$.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+By Theorem~\ref{phithm} the auxiliary list for $x$ has order type $C(x)$ satisfying $L(C(x))=\widehat\phi(x)$.
+Its first coefficient mark at each exponent witnesses $\nu(x)\le C(x)$.
+For $u\in S(x)$, each prefix ending at the start of a minus run of $u$ occurs in the list, possibly at an earlier term.
+These marks occur in increasing order of prefix length, since every exponent sharing a longer prefix shares all the shorter ones.
+Only a final plus-only pair can lack such a mark.
+Thus
+\[
+ \phi(u)\le C(x)+_o1,\qquad
+ \widehat\phi(u)\le\widehat\phi(x).
+\]
+
+\medskip
+\noindent\textit{Finite closure and sharpness.}
+It follows that $\phi(x)$ is finite precisely when the support is finite, every coefficient is dyadic and every exponent has finite pair count.
+Indeed, a nondyadic coefficient contributes $\omega$ marks, and conversely the three conditions give a finite list.
+For finite input counts, Lemma~C gives a finite product support and dyadic product coefficients.
+Each product exponent is a sum of two exponents of finite pair count, so has finite pair count by Theorem~\ref{phithm}(2).
+This proves (1).
+
+For $n\ge1$ put
+\[
+ a_n=\frac{4^n-1}{3},\qquad b_n=2^{1-2n},\qquad
+ a_nb_n=\sum_{j=1}^{n}2^{-(2j-1)}.
+\]
+The positive integer $a_n$ and the inverse power of two $b_n$ each have one pair.
+The product has alternating binary digits starting and ending with $1$.
+By the dyadic rule used in Theorem~\ref{phithm}, its sign word is $(+-)^n$.
+Together with (1) this gives (2).
+
+\medskip
+\noindent\textit{An infinite obstruction.}
+Let $r$ have sign word $(+-)^\omega$ and put
+\[
+ a=\omega^r,\qquad b_n=\sum_{j<n}\omega^j,\qquad
+ ab_n=\sum_{j<n}\omega^{j+_s r},
+\]
+where the terms are read in decreasing exponent order.
+Here $0<r<1$ and $b_n$ is a positive ordinal for $n>0$.
+Adding a natural number $j$ to $r$ prepends $j$ plus signs.
+Indeed, the two bounding integers become $j$ and $j+1$, and each successive dyadic bisection is translated by $j$.
+The infinite path selects the translated real.
+Thus distinct exponents first turn to a minus at distinct finite positions and share no minus prefix.
+No coefficient calls for the exceptional reduction.
+By the sign expansion used in Theorem~\ref{phithm}, each term starts with a plus block and contributes $\omega$ alternating pairs, with both signs cofinal and no final run.
+Concatenation therefore gives exactly $\omega\cdot_o n$ pairs.
+The single term $a$ has $\omega$ pairs, proving (3).
+The same reasoning works for $r=1/3$, since its sign word also starts with $+-$ and both signs occur cofinally.
+In particular, for any finite $m$, taking $n=m+1$ defeats even the proposed strict bound
+\[
+ \phi(ab)<\big(m\cdot_s\phi(a)\cdot_s\phi(b)\big)+_o\omega.
+\]
+
+\medskip
+\noindent\textit{The ordinal estimate.}
+Put $D=(A+_s B)+_o\omega$ and $\alpha=(A+_o\omega)\cdot_s(B+_o\omega)$.
+Since $\nu(a)\le C(a)<A+_o\omega$, and likewise for $b$, Theorem~\ref{nupav} yields $\nu(ab)<\alpha$.
+For any $e=u+_s v$ in the product support, take $u\in S(a)$ and $v\in S(b)$ as in Lemma~C.
+Then
+\[
+ \widehat\phi(e)\le\widehat\phi(u)+_s\widehat\phi(v)
+ \le A+_s B
+\]
+by Theorem~\ref{phithm}(1).
+The newly recorded minus prefixes at $e$ have order type at most $\phi(e)$, and the coefficient contributes at most $\omega$ marks.
+Thus that term contributes at most $\phi(e)+_o\omega=\widehat\phi(e)+_o\omega\le D$.
+In decreasing support order this gives $C(ab)\le D\cdot_o\nu(ab)$.
+Consequently
+\[
+\begin{aligned}
+ \phi(ab)&<C(ab)+_o\omega\\
+ &\le D\cdot_o\big(\nu(ab)+_o1\big)
+ \le D\cdot_o \alpha.
+\end{aligned}
+\]
+This proves (4).
+We do not assert optimality of this bound.
+
+\medskip
+\noindent\textit{Cardinal preservation.}
+Suppose $|\phi(a)|,|\phi(b)|\le\kappa$ with $\kappa$ infinite.
+Then $|\nu(a)|,|\nu(b)|\le\kappa$ by the bounds above.
+By Lemma~C the product support has cardinality at most $\kappa\cdot\kappa=\kappa$.
+Also $|D|\le\kappa$.
+Indeed the initial ordinal of the successor cardinal is additively indecomposable, hence a power of $\omega$ and closed under natural sums of smaller ordinals.
+Now apply the preceding bound through $D\cdot_o(\nu(ab)+_o1)$ to obtain (5).
+\end{proof}
+
+Both $\nu(a)$ and $\phi(a)$ are at most $\iota(a)$.
+The support order type is a pseudo-absolute value, whereas the pair count can grow arbitrarily large on products of two inputs of one pair each.
+Even a single pair permits arbitrarily large length, as the positive ordinals show.
+For the subtrees considered in Section~\ref{surdpav}, we will use the leading monomial of the length.

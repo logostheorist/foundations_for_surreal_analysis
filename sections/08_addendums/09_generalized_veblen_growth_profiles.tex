@@ -1,0 +1,348 @@
+\subsection{Generalized Veblen growth profiles}%
+\label{addendum:generalized-veblen-growth}
+
+The distinction between output growth and preservation of a tree suggests a common framework for the two ranks of Section~\ref{Veblen}.
+This addendum develops that framework for total unary surreal Class functions; genetic constructibility is not a hypothesis of the results below.
+The additional problem for genetic functions is to establish the appropriate ordinal bounds from their admitted constructions.
+Throughout,
+\[
+ \sur(\alpha)=\{x\in\sur:\iota(x)<\alpha\}
+\]
+has a strict length cutoff and is a set for every ordinal $\alpha$.
+All sums of indices are ordinary ordinal sums, in the displayed order.
+In particular, $a+b$ is not replaced by $b+a$ or by a natural sum.
+We fix $f$ as a Class parameter; no collection with all Class functions as members is being formed.
+
+\begin{defn}\label{def:generalized-veblen-growth}
+For a total unary Class function $f:\sur\to\sur$, define
+\begin{equation}\label{eq:generalized-veblen-growth-truth}
+ \theta_f(a,b;\gamma)=
+ \mathbf{1}\!\left[
+ f\bigl(\sur(\varphi_b(\gamma))\bigr)
+ \subseteq\sur(\varphi_{a+b}(\gamma))
+ \right].
+\end{equation}
+The brackets denote the truth-value indicator, with values in $\{0,1\}$.
+Thus $\theta_f$ is a Class function of ordinal parameters in the framework of Section~\ref{prelim:mtwithclasses}; the displayed inclusion is a predicate abbreviation.
+This truth-value construction does not assert a genetic presentation for $\theta_f$.
+
+The \textbf{generalized local Veblen growth coordinate} is
+\[
+ V(f;b,\gamma)=
+ \min\{a:\theta_f(a,b;\gamma)=1\}.
+\]
+For a fixed input index $b$, put
+\[
+ V_b(f):=\sup_{\gamma\in\ord}V(f;b,\gamma).
+\]
+Use the marker $\ord$ when this supremum is not ordinal-bounded.
+The semicolon separates the input-tree coordinate $b$ from the parameter $\gamma$.
+We retain the original unqualified rank $VR(f)$, rather than assigning that notation a new supremum or infimum over $b$.
+\end{defn}
+
+\begin{revisionprop}\label{prop:generalized-veblen-growth-local}
+Every $V(f;b,\gamma)$ is an ordinal.
+For all ordinal $a,b,\gamma$,
+\[
+ \theta_f(a,b;\gamma)=1
+ \quad\Longleftrightarrow\quad V(f;b,\gamma)\le a.
+\]
+Consequently, for an ordinal $a$,
+\begin{equation}\label{eq:generalized-veblen-growth-uniform-bound}
+ V_b(f)\le a
+ \quad\Longleftrightarrow\quad
+ \forall\gamma\ \theta_f(a,b;\gamma)=1.
+\end{equation}
+In particular, when $V_b(f)$ is an ordinal, it equals the least $a$ for which the right-hand side holds.
+\end{revisionprop}
+\begin{proof}
+Class replacement makes $f(\sur(\varphi_b(\gamma)))$ a set, whose lengths have an ordinal bound.
+For fixed $b,\gamma$, the output cutoffs $\varphi_{a+b}(\gamma)$ are cofinal in the ordinals as $a$ varies: $a\le a+b$, and the Veblen hierarchy is cofinal in its index.
+Hence a successful $a$ exists and has a least value.
+Ordinary ordinal addition is nondecreasing in its left argument, and the Veblen hierarchy is nondecreasing in its index at a fixed parameter.
+Successful values of $a$ therefore form a tail.
+This proves the local equivalence.
+Taking the supremum of the local minima proves \eqref{eq:generalized-veblen-growth-uniform-bound}, including the case where the supremum is a limit ordinal.
+\end{proof}
+
+\medskip
+\noindent\textbf{Stability of the truth profile.}
+For fixed $a,b$, the relevant truth profile is the Class function
+\[
+ \gamma\longmapsto\theta_f(a,b;\gamma):\ord\longrightarrow\{0,1\}.
+\]
+We call this profile \emph{stable} when it is constant on all ordinal parameters.
+The truncation conclusions concern the constant value $1$, which we call \emph{uniform truth}.
+Recursive definitions may specify the functions and predicates under investigation; constancy of their truth profiles is a further property to establish.
+
+Constancy of the least local rank is sufficient for this form of stability.
+Indeed, if $V(f;b,\gamma)=c$ for every $\gamma$, then Proposition~\ref{prop:generalized-veblen-growth-local} gives
+\[
+ \theta_f(a,b;\gamma)=
+ \begin{cases}
+  0,&a<c,\\
+  1,&c\le a,
+ \end{cases}
+\]
+independently of $\gamma$.
+This sufficient condition is stronger than uniform truth at one particular $a$.
+For example, for $C(x)=\epsilon_0$ and $b=1$,
+\[
+ V(C;1,0)=1,\qquad V(C;1,\gamma)=0\quad(\gamma>0),
+\]
+but $\theta_C(1,1;\gamma)=1$ for every $\gamma$.
+We will also see that an everywhere constant local-rank profile must have value zero.
+
+Constancy on a cofinal Class or subsequence of parameters is a different assertion.
+The profile in $\gamma$ need not be monotone, so such constancy alone does not establish uniform truth on all ordinals.
+In particular, the subsequence dichotomy of Proposition~\ref{vrpseudomono}, or its BVR corollary, cannot replace the universal quantifier in \eqref{eq:generalized-veblen-growth-uniform-bound}.
+An additional argument controlling the omitted parameters would be required.
+
+\medskip
+\noindent\textbf{Uniform implications between growth and preservation.}
+For the following statements abbreviate
+\[
+ \begin{aligned}
+ Q_d(f)&\quad\Longleftrightarrow\quad
+       \forall\gamma\ \theta_f(0,d;\gamma)=1,\\
+ G_{a,b}(f)&\quad\Longleftrightarrow\quad
+       \forall\gamma\ \theta_f(a,b;\gamma)=1.
+ \end{aligned}
+\]
+These are predicates, not additional Class objects.
+The three forms of inclusion discussed here are respectively the truth profiles
+\[
+ \theta_f(0,a;\gamma),\qquad
+ \theta_f(a,b;\gamma),\qquad
+ \theta_f(0,a+b;\gamma).
+\]
+Thus preservation is the zero-growth row of the same construction, and the third form is the first at index $a+b$.
+
+\begin{revisionprop}\label{prop:generalized-veblen-growth-ratchet}
+For ordinal $a,b$,
+\[
+ Q_a(f)\ \Longrightarrow\ Q_{a+b}(f)
+ \ \Longrightarrow\ G_{a,b}(f)
+ \ \Longrightarrow\ Q_{a+b+1}(f).
+\]
+In general $G_{a,b}(f)$ does not imply $Q_{a+b}(f)$.
+\end{revisionprop}
+\begin{proof}
+Global preservation is upward closed in its index.
+If $d<e$ and $\alpha=\varphi_e(\gamma)$, then $\varphi_d(\alpha)=\alpha$; applying $Q_d(f)$ at parameter $\alpha$ gives preservation of $\sur(\alpha)$.
+Since $a\le a+b$, this proves the first implication.
+Since $b\le a+b$, restricting the preserved input tree proves the second.
+For the last implication set $h=a+b$ and $\alpha=\varphi_{h+1}(\gamma)$.
+Both $b$ and $h$ are less than $h+1$, so
+\[
+ \varphi_b(\alpha)=\alpha=\varphi_h(\alpha).
+\]
+Apply $G_{a,b}(f)$ at parameter $\alpha$.
+
+For the claimed failure take $a=b=1$, $H=\varphi_2(0)$ and $s=H\chi_{\ge\epsilon_0}$, using the admitted step functions of Section~\ref{primitivecharacteristicfunctions}.
+At $\gamma=0$ it vanishes on $\sur(\epsilon_0)$, and for $\gamma>0$ its outputs are below $\varphi_2(\gamma)$.
+Thus $G_{1,1}(s)$ holds.
+Nevertheless, $\epsilon_0\in\sur(H)$ and $s(\epsilon_0)=H\notin\sur(H)$, so $Q_2(s)$ fails.
+The strict cutoff is essential at this boundary.
+\end{proof}
+
+\begin{revisioncorollary}\label{cor:generalized-veblen-growth-local-constancy}
+An ordinal bound $V_b(f)\le a$ implies that the local rank is zero for cofinally many ordinal parameters $\gamma$.
+Consequently, for fixed $b$, the local-rank profile is constant on all ordinals if and only if it is identically zero, equivalently if and only if $V_b(f)=0$.
+\end{revisioncorollary}
+\begin{proof}
+Put $h=a+b$.
+For each ordinal $\delta$, $\alpha=\varphi_{h+1}(\delta)$ is fixed by both $\varphi_b$ and $\varphi_h$.
+Applying the uniform bound at parameter $\alpha$ therefore proves that $f$ preserves $\sur(\alpha)$.
+At this same parameter the input tree for the local rank is $\sur(\varphi_b(\alpha))=\sur(\alpha)$, so the output bound with growth index $0$ succeeds.
+Thus $V(f;b,\alpha)=0$.
+These parameters $\alpha$ are cofinal in the ordinals.
+If every local rank has the same ordinal value $c$, then $V_b(f)=c$, and the preceding argument forces $c=0$.
+The converse and the remaining equivalence follow from the definition as a supremum of nonnegative ordinals.
+\end{proof}
+
+More precisely, if $V_b(f)=r$ is an ordinal, then for every $a<r$ the truth profile $\theta_f(a,b;\cdot)$ takes both values: it is false at some parameter by \eqref{eq:generalized-veblen-growth-uniform-bound}, but true at cofinally many parameters by the corollary.
+For $a\ge r$ it is identically true.
+Thus, within a bounded coordinate, $V_b(f)$ is exactly the threshold at which the truth profiles become constant.
+
+This corollary sharpens the sufficient condition stated above.
+Positive global growth bounds need not arise from a positive constant local rank; indeed such an everywhere constant positive local rank is excluded.
+Stability of the chosen inclusion predicate, rather than constancy of its least local witness, is the primary notion.
+
+\begin{revisionprop}\label{prop:generalized-veblen-growth-profile}
+The global profile $b\mapsto V_b(f)$ is nonincreasing.
+More precisely, if $d<b$ and $V_d(f)\le a$, then $V_b(f)\le a$.
+\end{revisionprop}
+\begin{proof}
+Put $\alpha=\varphi_{a+b}(\gamma)$.
+Ordinary ordinal addition is strictly increasing in its right argument, so $a+d<a+b$; also $d<b\le a+b$.
+Hence
+\[
+ \varphi_d(\alpha)=\alpha=\varphi_{a+d}(\alpha).
+\]
+The uniform $d$-bound, applied at parameter $\alpha$, proves preservation of $\sur(\alpha)$.
+Since $\varphi_b(\gamma)\le \alpha$, restricting the input proves the required $b$-bound.
+If the earlier global rank is unbounded, the nonincreasing inequality with the marker on its right is automatic.
+\end{proof}
+
+This conclusion uses uniformity over $\gamma$ and is not a monotonicity claim about the individual partial profiles in $b$.
+For example, $s=\epsilon_0\chi_{\ge1}$ satisfies
+\[
+ \bigl(V(s;0,0),V(s;1,0),V(s;2,0)\bigr)=(0,1,0).
+\]
+The first input tree is $\sur(1)$ and misses the threshold; the next admits it but excludes its image $\epsilon_0$; the third contains both.
+
+\begin{revisioncorollary}\label{cor:generalized-veblen-growth-coordinates}
+The original VR and the normalized BVR are recovered by
+\[
+ \begin{gathered}
+ VR(f,\gamma)=V(f;1,\gamma),\qquad VR(f)=V_1(f),\\
+ BVR(f)=\min\{a:V_{a+1}(f)=0\}.
+ \end{gathered}
+\]
+The minimum has the unbounded marker if no such ordinal exists.
+Furthermore,
+\[
+ \sup_{b\ge1}V_b(f)=V_1(f),\qquad
+ \sup_{b\in\ord}V_b(f)=V_0(f).
+\]
+If any $V_b(f)$ is ordinal-bounded, then $\inf_{b\in\ord}V_b(f)=0$; otherwise every $V_b(f)$ has the unbounded marker.
+\end{revisioncorollary}
+\begin{proof}
+The coordinate $b=1$ has input $\varphi_1(\gamma)=\epsilon_\gamma$ and output $\varphi_{a+1}(\gamma)$, exactly the original VR definition.
+Also $V_b(f)=0$ holds exactly when $Q_b(f)$ holds.
+The formula for BVR is therefore its global preservation characterization in Definition~\ref{def:berenbeim-veblen-rank}.
+The two supremum identities follow from Proposition~\ref{prop:generalized-veblen-growth-profile}.
+
+If $V_b(f)\le a$, Proposition~\ref{prop:generalized-veblen-growth-ratchet} gives $Q_{a+b+1}(f)$, so $V_{a+b+1}(f)=0$ and the infimum is zero.
+Conversely, an ordinal preserving level $e$ supplies an ordinal bound at every input index: for $c=\max\{b,e\}$, $Q_c(f)$ and restriction give a bound with growth index $c$, since $b\le c\le c+b$.
+Thus an ordinal bound at one coordinate implies ordinal bounds at all coordinates; if none exists, every global coordinate is unbounded.
+\end{proof}
+
+The point of the generalization is consequently the profile itself, rather than a new scalar obtained by either aggregation.
+Including $b=0$ changes the input base to $\sur(\omega^\gamma)$: the constant function $1$ has $V_0=1$ but $V_b=0$ for all $b\ge1$, although it preserves every epsilon-height tree.
+Taking the infimum loses the magnitude of any bounded rank.
+The relationship between the retained invariants is more informative: \textbf{original VR is the profile's epsilon-input coordinate, while BVR records its preservation onset}.
+The BVR formula uses the declared successor indexing; it does not mean ordinal subtraction.
+
+\medskip
+\noindent\textbf{A tower from a uniform growth bound.}
+\begin{revisionprop}\label{prop:generalized-veblen-growth-closure-tower}
+Suppose $G_{a,b}(f)$ and put $h=a+b$.
+For any ordinal $t$, define
+\[
+ \alpha_0=t,\qquad \alpha_{n+1}=\varphi_h(\alpha_n),\qquad
+ \alpha_\omega=\sup_{n<\omega}\alpha_n.
+\]
+Then
+\[
+ f(\sur(\alpha_n))\subseteq\sur(\alpha_{n+1}),\qquad
+ f(\sur(\alpha_\omega))\subseteq\sur(\alpha_\omega).
+\]
+Moreover, $\alpha_\omega$ is the least fixed point of $\varphi_h$ at least $t$.
+\end{revisionprop}
+\begin{proof}
+The sequence is nondecreasing because every ordinal Veblen function is at least the identity.
+Since $\alpha_n\le\varphi_b(\alpha_n)$, the growth bound at parameter $\alpha_n$ gives
+\[
+ f(\sur(\alpha_n))
+ \subseteq f(\sur(\varphi_b(\alpha_n)))
+ \subseteq\sur(\varphi_h(\alpha_n))=\sur(\alpha_{n+1}).
+\]
+For the strict length cutoff,
+\[
+ \sur(\alpha_\omega)=\bigcup_{n<\omega}\sur(\alpha_n).
+\]
+Indeed a length below the supremum is below some $\alpha_n$, and the reverse inclusion is immediate.
+Each $\alpha_n$, each tree, and their countable union are sets.
+The displayed mapping property at each stage therefore proves preservation of the union.
+If the ordinal iteration becomes constant, its value is fixed; otherwise normality at its supremum gives $\varphi_h(\alpha_\omega)=\alpha_\omega$.
+Finally, if $\beta\ge t$ is fixed by $\varphi_h$, induction gives $\alpha_n\le \beta$ for every $n$, hence $\alpha_\omega\le \beta$.
+\end{proof}
+
+The leastness assertion concerns the normal-function fixed point, not the least height whose tree is invariant under $f$.
+This tower describes a passage from uniform output growth to an invariant union.
+It does not by itself provide elementary embeddings, indiscernibles, or extension of partial isomorphisms; a connection with an Ehrenfeucht--Mostowski or back-and-forth construction would require additional model-theoretic data.
+
+\begin{revisionprop}\label{prop:majorant-deficit-surd}
+With $d(x)=\alpha_0(x)-x$ as in Theorem~\ref{alphanullub},
+\[
+ \rho(x)=\max\{\rho(\alpha_0(x)),\rho(d(x))\}.
+\]
+\end{revisionprop}
+\begin{proof}
+The initial plus run has length at most $\iota(x)$.
+Since ordinals have their own length, monotonicity of $S$ gives $\rho(\alpha_0(x))\le\rho(x)$.
+Negation does not change length.
+Apply Lemma~\ref{quasiultrametric} to $\alpha_0(x)-x$ to obtain $\rho(d(x))\le\rho(x)$, then to $\alpha_0(x)-d(x)=x$ for the reverse bound.
+\end{proof}
+
+\begin{revisioncorollary}\label{cor:majorant-deficit-ranks}
+For a total unary surreal Class function $f$, put $f_0=\alpha_0\circ f$ and $f_d=d\circ f$.
+For $R=VR$ and $R=BVR$,
+\[
+\begin{aligned}
+ R(f,\gamma)&=\max\{R(f_0,\gamma),R(f_d,\gamma)\},\\
+ R(f)&=\max\{R(f_0),R(f_d)\}.
+\end{aligned}
+\]
+\end{revisioncorollary}
+\begin{proof}
+At every output height $\vartheta=\varphi_{\beta+1}(\gamma)$ the strict birthday test is equivalent to $\rho<\vartheta$ because $\vartheta$ is a power of $\omega$.
+Proposition~\ref{prop:majorant-deficit-surd} therefore splits the output test into the two component tests on the same input.
+For VR, keep the input tree $\sur(\epsilon_\gamma)$ fixed.
+The two upward closed sets of successful indices first intersect at the larger of their minima.
+
+For BVR, the input tree at each index is $\sur(\vartheta)$ itself.
+The failure indices of $f$ are the union of those for $f_0$ and $f_d$.
+Taking the supremum of their successors gives the larger partial rank, including the empty supremum $0$ and the unbounded marker $\ord$.
+Taking suprema over $\gamma$ gives both global identities.
+Applying the result to the identity function gives rank zero for each component operator.
+This argument gives no genetic presentation of either operator.
+\end{proof}
+
+\begin{revisionprop}\label{prop:unary-option-bound}
+Let $f$ be a total unary surreal Class function.
+Fix a set $I$ of primitive indices and a joint evaluation Class $(i,t)\mapsto G_i(t)$ for total unary primitives.
+Include every named constant as a constant function and every ancestor used in evaluating the options.
+
+Suppose that at each $x$, $f(x)$ is the simplest separator of two sets of options, either of which may be empty.
+Require each option to be the value of a finite term formed from $x$, earlier inputs $y$ with $\iota(y)<\iota(x)$, and calls $f(y)$ on such inputs, using the $G_i$ and field operations with nonzero denominators.
+For ordinals $m,M$ we then have
+\[
+\begin{aligned}
+ (\forall i\in I\ BVR(G_i)\le m)&\implies VR(f)\le BVR(f)\le m+1,\\
+ (\forall i\in I\ VR(G_i)\le M)&\implies VR(f)\le BVR(f)\le M+2.
+\end{aligned}
+\]
+\end{revisionprop}
+\begin{proof}
+By the first bound each $G_i$ preserves $\sur(\varphi_{m+1}(g))$.
+These heights are epsilon numbers, so the trees are subfields by van den Dries and Ehrlich \cite[Corollary~4.9, p.~184]{vdDEhr00}, read with \cite[p.~295]{vdDEhr01Erratum}.
+
+Put $\upsilon_\beta=\varphi_{m+1}(\beta+1)$.
+We prove by induction on $\beta=\iota(x)$ that $\iota(f(x))\le \upsilon_\beta$.
+We have $\beta<\upsilon_\beta$, and at every earlier birthday $\xi<\beta$ the induction hypothesis bounds the recursive value's length by $\upsilon_\xi<\upsilon_\beta$.
+Induction on the finite terms therefore places every option in $\sur(\upsilon_\beta)$.
+Taking representations of least birthday for the options gives a cut of birthday at most $\upsilon_\beta$, since the supremum of the successors of their birthdays is at most $\upsilon_\beta$.
+Simplicity gives the asserted bound even when those birthdays are cofinal in $\upsilon_\beta$.
+
+Now let $\vartheta=\varphi_{m+2}(\gamma)$.
+If $\beta<\vartheta$, then $\beta+1<\vartheta$ since $\vartheta$ is a limit.
+Hence
+\[
+ \iota(f(x))\le \upsilon_\beta<\varphi_{m+1}(\vartheta)=\vartheta.
+\]
+This gives $BVR(f)\le m+1$.
+Proposition~\ref{prop:vr-bvr-bridge} gives $VR(f)\le BVR(f)$ and, under the second primitive bound, allows us to take $m=M+1$.
+\end{proof}
+
+\medskip
+\noindent\textbf{Scope and prospective questions.}
+These results concern specified total unary Class functions.
+They do not establish bounded ranks for all admitted genetic functions, repair finite-arity recursion, or settle the ancestor and model theory obligations in Section~\ref{Veblen}.
+Definability of $\theta_f$ alone supplies neither a genetic presentation nor a uniform bound.
+
+Prospective forcing questions ask whether these truth profiles, local minima or uniform bounds are preserved between a specified ground model and extension.
+Such comparisons must fix the interpretation of $f$, the surreal trees and any new inputs.
+No absoluteness, forcing change of rank or independence result is asserted here.

@@ -1,0 +1,19 @@
+-- Individual adjunction and recursion
+-- One fresh symbol recurses on smaller tuples. Earlier functions, slots and partial domains must match the chosen presentation.
+
+import SurrealAnalysis.Adjunction.GeneticSyntax
+import SurrealAnalysis.Adjunction.GeneticAdmission
+import SurrealAnalysis.Adjunction.P2CompoundSyntax
+import SurrealAnalysis.Adjunction.P2CompoundRecursion
+import SurrealAnalysis.Adjunction.P2CompoundAffine
+import SurrealAnalysis.Adjunction.P2CompoundRing
+import SurrealAnalysis.Adjunction.P2CompoundOmega
+import SurrealAnalysis.Adjunction.P2CompoundMultiplication
+import SurrealAnalysis.Adjunction.P2CompoundAdjunction
+import SurrealAnalysis.Adjunction.P2CompoundHalf
+import SurrealAnalysis.Adjunction.P2CompoundBasic
+import SurrealAnalysis.Adjunction.P2CompoundPolynomial
+import SurrealAnalysis.Adjunction.P2CompoundDomains
+import SurrealAnalysis.Adjunction.P2CompoundInterpret
+import SurrealAnalysis.Adjunction.P2CompoundSeries
+import SurrealAnalysis.Adjunction.P2SignCompile

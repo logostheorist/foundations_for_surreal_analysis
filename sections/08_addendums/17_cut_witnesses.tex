@@ -1,0 +1,72 @@
+\subsection{Witnesses for cuts on birthday trees}
+\label{sec:cut-witnesses}
+
+For $g(x)=x^2$ on $(-2,2)$ the sublevel set at $1$ contains $0$, while $-3/2$ lies in its complement.
+Thus even on an epsilon tree the sublevel set and its complement, in that order, need not form a separated pair.
+The local split on p.~\pageref{nota:local-cuts} asks, at each threshold $t$, whether the trace has a member strictly above $t$.
+The answer depends on which witnesses are available.
+
+\medskip
+\noindent\textbf{A fixed lower Class.}
+Let $D$ be an initial segment of the linear order of $\sur$.
+For each $\gamma$ put
+\[
+ d_\gamma=(D\cap A_\gamma)\mid(A_\gamma\setminus D).
+\]
+This exhaustive cut gives a number of birthday $\vartheta_\gamma$ by the argument following Proposition~\ref{prop:birthday-refinement}.
+For $\gamma<\delta$ every earlier option retains its side, so $d_\delta$ realizes the earlier timely cut.
+Hence $d_\gamma\sqsubset d_\delta$ by Proposition~\ref{prop:timely-cone}.
+In particular we may take $D=\{t:\exists x\in X\ (t<x)\}$.
+Testing this predicate in the full order before restricting to $A_\gamma$ allows witnesses of arbitrary birthday.
+
+For the level set $X=\{n:n<\omega\}$ in Proposition~\ref{restored:sup-property-conjecture}, every witness already lies in every epsilon tree.
+Thus the local split coincides with the restriction of the fixed lower class $D=\{t:\exists n<\omega\ (t<n)\}$.
+Its codes form a strict simplicity chain.
+Given $l\in D$ and $r\notin D$, both eventually belong to the tree and then $l<S_\gamma(X)<r$.
+The chain approaches the same analytic gap $\infty$ as $\omega^{x^2}$ at zero.
+Thus even exact agreement on every earlier tree can coexist with failure of the sup property.
+
+\medskip
+\noindent\textbf{A level set with a late witness.}
+Take $\vartheta=\epsilon_0$, $\upsilon=\epsilon_1$ and put
+\[
+ c=\{t\in O_\vartheta:t\le0\}\mid\{t\in O_\vartheta:t>0\}.
+\]
+Again $\iota(c)=\vartheta$, so $0<c<1$ and $c\in O_\upsilon\setminus O_\vartheta$.
+Use the genetic presentation with one Left term independent of the option variables and no Right terms,
+\[
+ g_c(x)=\{-[x(x-c)]^2\}\mid\emptyset .
+\]
+At $0$ and $c$ the Left option is zero, giving $1$.
+Elsewhere it is negative, giving $0$ by simplicity.
+Thus both $VR(g_c)$ and $BVR(g_c)$ are zero.
+The level class $X=\{x:-1<x<1,\ g_c(x)\ge1\}$ is $\{0,c\}$.
+With $\alpha=0$ in the definition of the local cuts its first two traces are $\{0\}$ and $\{0,c\}$.
+The threshold $0$ moves from Right to Left, so $S_0(X)<0<S_1(X)$ and the proper prefix condition of Theorem~\ref{restored:local-sup-coherence} fails.
+The interval $(0,1)$ also isolates $c$ in the larger trace and contains no member of the smaller one.
+
+Here we restrict the interpreted function $g_c$ to the smaller tree.
+The coefficient $c$ of its presentation lies outside that tree.
+The example concerns bounds on the output function alone.
+Additional hypotheses controlling the coefficients and ancestors require a separate analysis.
+
+\begin{cutthm}
+Let $X$ be a fixed Class given by a formula with set parameters.
+For every $\gamma$ there is $\delta>\gamma$ such that for all $\eta\ge\delta$,
+\[
+ L_\eta(X)\cap A_\gamma
+   =\{t\in A_\gamma:\exists x\in X\ (t<x)\}.
+\]
+\end{cutthm}
+\begin{proof}
+For each $t$ on the right let $\beta_t$ be the least birthday of such a witness.
+To obtain the minimum one may first bound birthdays by that of any witness.
+Replacement on this subset of $A_\gamma$ collects the ordinals $\beta_t+1$ into a set.
+Choose $\delta>\gamma$ with $\vartheta_\delta$ at least their supremum, taking the empty supremum to be zero.
+At every stage $\eta\ge\delta$ each positive test then has a witness in $A_\eta$.
+The reverse inclusion follows from $X_\eta\subseteq X$.
+\end{proof}
+Thus comparison with every member of a fixed earlier tree stabilizes uniformly.
+The stage providing the witnesses can be later than the tree being tested.
+To reflect witnesses into that tree itself one needs the corresponding strict birthday bounds there.
+For arbitrary first-order formulas in coherent set structures this is the issue addressed in Proposition~\ref{prop:witness-criterion}.

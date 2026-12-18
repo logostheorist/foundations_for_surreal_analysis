@@ -1,0 +1,249 @@
+\subsubsection{Dedekind representations and the Dedekind Completion}
+\label{prelim:dedekindreps}
+\begin{defn} For every $a\in \sur$, the \textbf{Dedekind representation} of $a$ is the cut $(\mathfrak{L}_a|\mathfrak{R}_a)$, where $\mathfrak{L}_a=\{y\in \sur\colon y<a\}$ and $\mathfrak{R}_a=\{y\in \sur\colon a<y\}$.
+\end{defn}
+In $\cat{NBG}$ the two sides are definable Classes with parameter $a$.
+Their joint description by predicates also makes sense under the convention of Correction~92.
+To compare the construction by birthdays with the sections used in analysis \cite{R-SS}, we first follow a single number through the stages.
+
+\begin{cutprop}\label{prop:birthday-refinement}
+Let $\alpha=\iota(a)$.
+For $\beta\ge\alpha$ split $O_\beta$ into the sides $L_\beta(a)=\{x\in O_\beta:x<a\}$ and $R_\beta(a)=\{x\in O_\beta:a<x\}$, omitting $a$ itself.
+At $\alpha$ this is a Cuesta--Dutari cut of $O_\alpha$.
+At every such stage $L_\beta(a)\mid R_\beta(a)=a$.
+The ambient realization intervals decrease from $\mathcal S(a)$ and have intersection $\{a\}$.
+\end{cutprop}
+\begin{proof}
+At $\alpha$ the sides exhaust the earlier tree and include the canonical predecessors.
+Hence $a$ is simplest, and timeliness gives the first interval by Proposition~\ref{prop:timely-cone}.
+Enlarging the sides retains $a$ and only removes realizations.
+Every $b\ne a$ enters one of the sides by the first stage under consideration with $\beta>\iota(b)$.
+\end{proof}
+Conversely, every exhaustive cut of $O_\alpha$ has a simplest ambient realization born on day $\alpha$.
+Its option birthdays give the upper bound $\alpha$, and exhaustion excludes every earlier birthday.
+This applies also at day zero and at limit days.
+It is an important result that $\sur$ is not Dedekind complete.
+In particular, we can see this when examining $\inf$ and $\sup$ over the Class of $\sur$ with respect to unbounded \emph{sets}.
+
+For example, consider the set $A=\{-\frac{1}{n+1}\colon n\in \omega\}$.
+Intuitively in $\R$, we would say $\sup A=0$.
+However, $-\frac{1}{\omega}$ is strictly less than $0$ and strictly greater than $-\frac{1}{n}$.
+In fact, there's an entire class of values that we can say is rooted at $0$ that would be above $-\frac{1}{n+1}$ for all $n\in\omega$ and below 0.
+So there is no least upper bound for $A$ in $\sur$.
+That is, $\sup A=\mathfrak{g}$ for a gap $\mathfrak{g}$.
+
+%Before proceeding, we need to clarify what we mean by $\inf$ and $\sup$ given that we're moving between \emph{sets} and \emph{proper Classes}, and $\sur$ is a dense linear ordering, which in princip
+
+%\begin{defn}
+%Let $A\subset \sur$. If $A$ is a set, then let $\alpha$ denote the least limit ordinal such that $A\subseteq \sur(\alpha)$, i.e. $\forall a\in A$, $\iota a<\alpha$. Then we define $\inf A$ to be the unique $x\in \sur(\alpha+1)$ such that for all $y\in \sur(\alpha+1)$ 
+
+%be denoted by $\mu$, which is to be defined as the simplest object such that
+%\[\forall a\in A (\mu \le a \land \iota \mu \le \bigcup\{\iota a\colon a\in A\}.\]
+%Let $\sup A$ be similarly defined as the simplest $\sigma$ such that
+%\[\forall a \in A (a\le \sigma) \land \iota \sigma \le \bigcup \{\}\]
+
+%\end{defn}
+
+%\begin{rem}
+%This
+%\end{rem}
+
+To assist in our analysis, we will introduce the following values
+
+\begin{defn}
+For all $A\subseteq \sur$, we define the classes
+\[\mathfrak{L}_{\rsup A}=\{y\in \sur\colon \exists a\in A (y\le a)\}\]
+\[\mathfrak{R}_{\rinf A}=\{y\in \sur\colon \exists a\in A (a\le y)\}\]
+\end{defn}
+
+We now state and prove several novel, if elementary theorems, that will inform our re-derivation of the results of \cite{R-SS} in Section \ref{prelim:fundamentalsofsa}.
+
+\begin{theorem}\label{cofinaldedekindclass}
+For all $a\in \sur$, and every $(F|G)\in \mathfrak{E}^*$ such that $F|G=a$,  $(\mathfrak{L}_a,\mathfrak{R}_a)$ is cofinal in $(F,G)$.
+\end{theorem}
+
+\begin{proof}
+This immediately follows from $F\subset \mathfrak{L}_a$ and $G\subset \mathfrak{R}_a$.
+\end{proof}
+\begin{theorem}\label{nestedrelatives}
+Suppose $A\subseteq B\subseteq\sur$.
+Then
+\[\mathfrak{L}_{\rsup A}\subseteq\mathfrak{L}_{\rsup B}\]
+and
+\[\mathfrak{R}_{\rinf A}\subseteq\mathfrak{R}_{\rinf B}.\]
+\end{theorem}
+\begin{proof}
+If $x\in\mathfrak{L}_{\rsup A}$, there is an $a\in A$ with $x\le a$.
+Since $a\in B$, the same witness gives $x\in\mathfrak{L}_{\rsup B}$.
+Similarly, if $x\in\mathfrak{R}_{\rinf A}$, some $a\in A\subseteq B$ satisfies $a\le x$, so $x\in\mathfrak{R}_{\rinf B}$.
+\end{proof}
+
+The Class interval $\mathscr{S}(F|G)$ is the object that shrinks.
+This interpretation follows the treatment of Dedekind Classes by Rubinstein-Salzedo and Swaminathan \cite[Definition~17, p.~20]{R-SS}.
+The fraktur Classes above are the downward and upward closures of the option families.
+Their relationship to the realization interval is
+\[
+\mathscr{S}(F|G)=\sur\setminus
+ \bigl(\mathfrak{L}_{\rsup F}\cup\mathfrak{R}_{\rinf G}\bigr).
+\]
+Indeed, $x$ lies outside both closures precisely when $f<x$ for every $f\in F$ and $x<g$ for every $g\in G$.
+Consequently, for cuts with $F\subseteq F'$ and $G\subseteq G'$, we have
+\[
+\mathscr{S}(F'|G')\subseteq\mathscr{S}(F|G).
+\]
+Thus enlarging the option families expands both side closures and shrinks the complementary realization Class interval.
+No surreal-valued infimum or supremum is required for this argument.
+
+\begin{theorem}\label{cutsequencetheorem}
+Let $(F_\alpha\mid G_\alpha)$ be a uniformly given ordinal sequence of set cuts with increasing sides and $F_\alpha<G_\beta$ for all $\alpha,\beta$.
+Write $F,G$ for the respective unions.
+Then
+\[
+ \mathscr S(F\mid G)=
+ \bigcap_{\alpha\in\ord}\mathscr S(F_\alpha\mid G_\alpha).
+\]
+The simplest values form a chain in the simplicity order.
+This intersection is empty precisely when the downward closure of $F$ and the upward closure of $G$ exhaust $\sur$.
+\end{theorem}
+\begin{proof}
+Each inequality in the union occurs at some stage.
+Satisfying all of them is therefore equivalent to membership in every interval.
+Each later simplest value realizes the earlier cut and hence extends its simplest value by Proposition~\ref{prop:timely-cone}.
+Apply the complement identity above.
+The unions and intersection here abbreviate predicates with ordinal quantifiers.
+\end{proof}
+
+\begin{defn}\phantomsection\label{def:extended-cuts} For a separated presentation $c=(F\mid G)$ in $\mathfrak E^*$ put
+\[
+ K(c)=(\mathfrak L_{\rsup F}\mid\mathfrak R_{\rinf G}).
+\]
+For a family $\mathfrak X$ of cuts, $[\mathfrak X]$ denotes schematically the extended values obtained by taking the simplest realization when one exists and retaining the exhaustive section of closed sides otherwise.
+This is the sense in which we allow branches continuing through every ordinal stage.
+We keep the number and section cases distinct.
+
+The \textbf{Cuesta--Dutari operator} evaluates the closed sides of each $c\in\mathfrak E^*$ in the full surreal order,
+\[
+ c^{\mathfrak N}=
+ \begin{cases}
+ F\mid G & \mathscr S(c)\ne\emptyset,\\
+ K(c) & \mathscr S(c)=\emptyset .
+ \end{cases}
+\]
+The first line uses $\mathscr S(K(c))=\mathscr S(c)$.
+Both cases give values in $[\mathfrak E^*\setminus\mathfrak E]$.
+Indeed the strict Dedekind sides present any numerical value, and an exhaustive section of $\sur$ must have a proper-Class side.
+For a number $a$ put $J(a)=(\mathfrak L_a\mid\mathfrak R_a)$, and for an exhaustive section $v$ let $J(v)$ be its own presentation.
+The \textbf{Dedekind operator} takes the value of this representative: $c^{\mathfrak D}=J(c^{\mathfrak N})^{\mathfrak N}$.
+Here and below the exponent on $J(v)$ acts on the whole cut.
+\end{defn}
+
+\begin{readerNote}
+A Cuesta--Dutari cut of an earlier tree is evaluated in the larger surreal order when constructing numbers.
+For example, splitting $O_2$ into $\{-1,0\}$ and $\{1\}$ gives $\frac12$.
+Both sides have an endpoint, so a rule selecting the cut point would even be ambiguous here.
+We keep the construction of \cite[Section~4.02]{Alling} separate from the following convention for analysis.
+\end{readerNote}
+
+\begin{defn}[Analytic projection]\phantomsection\label{def:analytic-projection} On the full surreal order define $\pi$ to fix each number and to send a rational exhaustive section to its cut point, the greatest Left or least Right member.
+It fixes every other section.
+Use $\pi(c^{\mathfrak D})$ as the analytic value and $J(\pi(c^{\mathfrak D}))$ as its representative.
+An \textbf{analytic gap}\index{analytic gap} is an exhaustive section with both sides nonempty and neither cut point.
+The two sections with an empty side are the external endpoints $\cat{Off}$ and $\ord$.
+\end{defn}
+
+\begin{theorem}\label{thm:cut-invariance}
+The operators $\mathfrak N,\mathfrak D$ are well defined.
+Mutual cofinality of the Left families and mutual coinitiality of the Right families preserve both values.
+On numerical presentations equality of the simplest numbers already suffices.
+\end{theorem}
+\begin{proof}
+The two families of inequalities determine their respective closures.
+These are disjoint by separation.
+If the interval is inhabited, Proposition~\ref{prop:timely-cone} and its proof give a unique simplest member.
+Otherwise the closures exhaust $\sur$.
+Mutual domination in the indicated directions is equivalent to equality of the respective closures, by transitivity of $\le$.
+Thus $\mathfrak N$ is well defined and so is evaluation after $J$.
+For equal numerical values the representative is the same strict pair, regardless of the presenting intervals.
+
+Density precludes both a greatest Left and a least Right member of an exhaustive section.
+Hence $\pi$ is single-valued as well.
+\end{proof}
+
+\begin{theorem}\label{numbersvgapsoperations}
+The value $c^{\mathfrak N}$ is a section exactly when the sides of $K(c)$ exhaust $\sur$.
+Furthermore,
+\[
+ K(c)=J(c^{\mathfrak N})
+ \quad\Longleftrightarrow\quad |\mathscr S(c)|\le 1 .
+\]
+\end{theorem}
+\begin{proof}
+Exhaustion is equivalent to emptiness by the complement identity.
+In this case the pair is retained.
+Otherwise put $a=F\mid G$.
+Separation at $a$ gives
+\[
+ \begin{aligned}
+ \mathfrak L_{\rsup F}&=\{x:x<a\ \land\ x\notin\mathscr S(c)\},\\
+ \mathfrak R_{\rinf G}&=\{x:a<x\ \land\ x\notin\mathscr S(c)\}.
+ \end{aligned}
+\]
+Thus the sides are precisely the strict sides of $a$ if and only if $\mathscr S(c)=\{a\}$.
+For an empty interval the realizations alone cannot recover the boundary.
+\end{proof}
+
+\begin{theorem}\label{c-d-doperatorsequiv}
+For every extended value $v$, $J(v)^{\mathfrak N}=v$.
+Hence $c^{\mathfrak D}=c^{\mathfrak N}$.
+The analytic projection is idempotent and $\pi(c^{\mathfrak D})=c^{\mathfrak N}$ exactly when $c^{\mathfrak N}$ is not a rational exhaustive section.
+\end{theorem}
+\begin{proof}
+The strict sides of a number leave precisely that number between them.
+An exhaustive section is already closed on both sides.
+This proves the first two assertions.
+The only values changed by $\pi$ are rational sections, which it sends to numbers and hence fixes on a second application.
+\end{proof}
+
+\begin{rem}
+For the analytic completion $\sur^{\mathfrak D}$ we take the numbers and the analytic gaps, adjoining the two external endpoints when specified.
+Thus the distinct sections
+\[
+ (\{x:x\le a\}\mid\{x:a<x\}),\qquad
+ (\{x:x<a\}\mid\{x:a\le x\})
+\]
+both project to $a$, although neither has a realization in $\sur$.
+In particular the section $1/\ord$ projects to zero.
+We continue to use the unprojected sections in the study of Conway's gaps.
+\end{rem}
+In \cite{R-SS}, the authors show that $\ord$-length sequences are necessary in order to obtain a standard $\delta\epsilon$ notion of convergence.
+Namely, by Theorem 16 in \cite{R-SS}, for any $a\in \sur$, there do not exist eventually non-constant sequences $(t_n)$ of limit-ordinal length $\alpha$ such that for every surreal $\e>0$, there is a $\beta\in \alpha$ such for all $\gamma\ge \beta$, $|t_\gamma-a|<\e$.
+See \cite{R-SS,Fornasiero} for a full discussion on the pathologies that arise when considering non-ordinal length sequences, but following Sikorski, we need sequences of length $\ord$ to obtain convergence for nontrivial sequences of surreal numbers, as convergent nontrivial sequences must at least be of length $\omega_\mu$ in fields with character $\omega_\mu$, where $\omega_\mu$ is an initial regular ordinal (and $\sur$ has character $\ord$).\\
+\begin{defn}
+Let $\mathfrak{A}$ be a sequence of surreal numbers of $\ord$ length.
+Let
+\[X=\left\{p\in\sur\colon p<\sup\left(\bigcup\limits_{i\in \ord}\bigcap\limits_{j\ge i}\mathfrak{L}_{a_j}\right)\right\}\]
+\[Y=\left\{q\in\sur\colon q>\inf\left(\bigcup\limits_{i\in \ord}\bigcap\limits_{j\ge i}\mathfrak{R}_{a_j}\right)\right\}\]
+When these sides are separated, the proposed analytic limit of $\mathfrak A$ is
+\[
+ \mathscr L(\mathfrak A)=\pi\bigl((X\mid Y)^{\mathfrak D}\bigr).
+\]
+This construction is distinct from the order convergence test in Theorem~\ref{thm:stage-order-limit}.
+\(\mathfrak{A}\) is a \textbf{Cauchy sequence}\index{Cauchy sequence} if for every surreal \(\epsilon>0\), there exists \(\alpha\in \ord\) such that for all \(i,j\in \ord\backslash \alpha\), \(|a_i-a_j|<\epsilon\).
+\end{defn}
+%Finally, we have that a limit is defined whenever the representations are invariant under the \(\mathfrak{D}\) operation, i.e. for an \(\ord\) length sequence \(\mathfrak{A}\), let
+%\begin{eqnarray*}\mathscr{L}(\mathfrak{A})&:=&(X|Y)
+%\end{eqnarray*}
+%where
+%\[X=\left\{p\in\sur\colon p<\sup\left(\bigcup\limits_{i\in \ord}\bigcap\limits_{j\ge i}\mathfrak{L}_{a_j}\right)\right\}\]
+%\[Y=\left\{q\in\sur\colon q>\inf\left(\bigcup\limits_{i\in \ord}\bigcap\limits_{j\ge i}\mathfrak{R}_{a_j}\right)\right\}\]
+%If \(\mathscr{L}(\mathfrak{A})^\mathfrak{D}=\mathscr{L}(\mathfrak{A})\), then the Left and Right options form a proper Dedekind cut, and the limit will be defined. Otherwise, we say that the limit is undefined.\\
+
+%\begin{rem}
+One immediate consequence of the above definition is that $\sur^\mathfrak{D}$ will not contain certain kinds of Type II gaps.
+In particular, the definition given above omits gaps like $\frac{1}{\ord}$.
+An immediate motivation for this is that we wish to preserve the intuition that a sequence like $(\frac{1}{\alpha+1})_{\alpha\in\ord}$ ought to converge to 0 under the classical $\epsilon$-$\delta$ definition of a limit. %However, this $\ord$-length sequences would converge to the gap $\frac{1}{\ord}$ under the definition of limit $\mathscr{L}$, while under the definition $\mathscr{L}^\mathfrak{D}$, it will converge to 0 as expected.  Otherwise, the definition above preserves all other Type I and Type II gaps.
+%\end{rem}
+%\begin{rem}
+%Unless otherwise specified, we will mean by $\mathscr{L}$ the projection along the second coordinate of $\mathscr{L}^\mathfrak{D}$, i.e. the limit will not be the corresponding quasi-Cuesta-Dutari cut, but the number or gap determined by the game whose Left and Right options are determined by the cut. 
+%\end{rem}
+

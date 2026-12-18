@@ -1,0 +1,125 @@
+% Restoration R04: accepted pp.185--187.
+\subsection{Extending the notion of Nested Truncation Rank}\label{generalnrk}
+Berarducci and Mantova introduced nested truncation in their study of the surreal exponential and the transserial Hahn field structure of $\sur$ \cite[Section~4, especially Definitions~4.3 and~4.27, pp.~17 and~24]{BM00}.
+In view of our interest in $\mathcal G$-structured Hahn fields (Section~\ref{TGtheories}), we extend their finite-level relations to an arbitrary entire unary genetic function $g$.
+Whether the resulting relation is a partial order and whether it admits a foundation rank are separate questions.
+
+\begin{defn}
+Let $g\in\mathscr G$ be entire.
+In testing a sum for standard form, omit zero summands and require that every monomial of each remaining summand exceed every monomial of every later summand.
+For $x,y\in\sur^\times$ define the relations $\nrgene{g}{n}$ by induction on $n\in\omega$.
+\begin{enumerate}
+\item $x\nrgene{g}{0}y$ if and only if $x\unlhd y$.
+\item $x\nrgene{g}{n+1}y$ if and only if there are $a,b\in\mathbb J^*$ with $a\nrgene{g}{n}b$, $z,w\in\sur$ and $r\in\R^\times$ such that both sums
+\[
+ x=z+\sgn(r)g(a),\qquad y=z+rg(b)+w
+\]
+are in standard form.
+\end{enumerate}
+
+We call $x$ a \textbf{nested $g$-truncation} of $y$ and write $x\nrgene{g}{}y$ if $x\nrgene{g}{n}y$ for some $n\in\omega$.
+For the rank we delete the diagonal, putting
+\[
+ y\prec_g x\quad\Longleftrightarrow\quad
+ y\nrgene{g}{}x\ \text{ and }\ y\ne x,\qquad
+ P_g(x)=\{y\in\sur^\times\mid y\prec_g x\}.
+\]
+If $\prec_g$ is well-founded and each $P_g(x)$ is a set, define the \textbf{nested $g$-truncation rank} by
+\[
+ NR_g(0)=0,\qquad NR_g(x)=\sup\{NR_g(y)+1\mid y\in P_g(x)\}
+ \quad(x\ne0),
+\]
+where $\sup\varnothing=0$.
+\end{defn}
+
+\noindent\textbf{Existence of the rank.}
+In NBG, fix $x\ne0$ and put $X_0=\{x\}$ and
+\[
+ X_{n+1}=X_n\cup\bigcup_{u\in X_n} P_g(u).
+\]
+By Class replacement and union, each $X_n$ is a set, as is $X=\bigcup_{n<\omega}X_n$.
+Every predecessor of a member of $X$ belongs to $X$.
+Well-founded recursion on $X$ therefore gives a unique ordinal value at $x$.
+Two such recursions agree on the intersection of their domains, since it too is closed under predecessors.
+This defines $NR_g$ on the whole Class.
+
+It suffices that $y\prec_g x$ imply $y<_s x$.
+Indeed, the proper sign prefixes of $x$ form a set, and each has birthday less than $\iota(x)$.
+Induction on birthday now gives $NR_g(x)\le\iota(x)$, since $NR_g(y)+1\le\iota(y)+1\le\iota(x)$ for each predecessor $y$.
+For $g=\exp$ this simplicity criterion follows from \cite[Theorem~4.26, pp.~23--24]{BM00}.
+
+\medskip
+\noindent\textbf{A cycle.}
+Write $U=\chi_{\ge 0}$ and take $g(t)=1+U(t)$.
+Put $A=\omega^2$ and $B=\omega^2+\omega$.
+Both $A\unlhd B$ and $-A\unlhd -B$ are proper truncations in $\mathbb J^*$.
+With $z=w=0$ the first successor clause gives
+\[
+ \begin{array}{c|c|cc}
+ (a,b)&r&x=\sgn(r)g(a)&y=rg(b)\\ \hline
+ (-A,-B)&2&1&2\\
+ (A,B)&1/2&2&1
+ \end{array}
+\]
+Each sum has just one term.
+Thus $1\prec_g 2$ and $2\prec_g 1$, contradicting both antisymmetry of $\nrgene{g}{}$ and the strict decrease of any ordinal rank along predecessors.
+Even requiring proper inner truncations would leave this cycle intact.
+
+\medskip
+\noindent\textbf{A proper Class of predecessors.}
+Using the omega map, the unit step and closure under arithmetic and composition (Sections~\ref{ordinalzoo} and \ref{primitivecharacteristicfunctions}), form the entire genetic function
+\[
+ h(t)=1+(t-1)U(t-\omega^t)U(\omega^t-t).
+\]
+It equals $t$ when $\omega^t=t$ and $1$ otherwise.
+For every epsilon ordinal $E$, take $a=E=\omega^E$ and $b=E+\omega$.
+Then $a$ is a proper truncation of $b$ in $\mathbb J^*$.
+Since $b$ has two monomials, $b\ne\omega^b$.
+Taking $r=1$ and $z=w=0$ yields $E\prec_h 1$.
+Hence $P_h(1)$ contains a proper Class of ordinals.
+This shows why we check the size of predecessor collections separately.
+Their size alone does not determine whether the predecessor ranks are bounded.
+
+\medskip
+For the unit step itself, the first successor clause can change a coefficient even when the inner truncation is proper.
+\begin{exmp}
+Let $g=\chi_{\ge 0}$, with values $0$ and $1$.
+Take $a=\omega^2$ and $b=\omega^2+\omega$ in $\mathbb J^*$.
+Truncating $b$ at the monomial $\omega$ gives $a$, so $a\nrgene{g}{0}b$ and $a\ne b$.
+With $z=w=0$ and $r=2$ the two sums reduce to single terms in standard form,
+\[
+ x=\sgn(2)g(a)=1,\qquad y=2g(b)=2.
+\]
+Hence $1\nrgene{g}{1}2$, whereas $1\not\unlhd 2$.
+An ordinary truncation of $2$ either drops its sole term or keeps the coefficient $2$.
+The same calculation holds for the sign function since both inner arguments are positive.
+\end{exmp}
+
+\begin{rem}
+For both the unit step and the sign function the rank exists and
+\[
+ NR_g(1)=0,\qquad NR_g(2)=1.
+\]
+Indeed, a nonzero ordinary truncation preserves the leading sign.
+Thus for either function, whenever $a,b\in\mathbb J^*$ and $a\unlhd b$, we have $g(a)=g(b)\in\{0,1,-1\}$.
+
+We prove by induction on $n$ that if $x\nrgene{g}{n}y$, then either $x\unlhd y$ or $y$ has a nonzero real term $c$ and $x$ is obtained by retaining the terms above the monomial $1$, replacing $c$ by $\sgn(c)$ and dropping the infinitesimal tail.
+Level zero is immediate.
+At a successor level the inner target $b$ is purely infinite, so has no real term.
+The induction hypothesis gives $a\unlhd b$.
+If $g(a)=g(b)=0$, then $x=z$ and $y=z+w$ in standard form, whence $x\unlhd y$.
+Here it is essential to compare the surviving summands.
+Merely comparing adjacent supports in $z+0+w$ would impose no restriction on $z$ and $w$.
+Otherwise $c=rg(b)\ne0$ and $\sgn(r)g(a)=\sgn(c)$, as required.
+
+Ordinary truncation gives $x\le_s y$ \cite[Proposition~2.8, p.~11]{BM00}.
+In the other case $\sgn(c)\le_s c$ by the first sign of $c$.
+Adding the common head in standard form preserves simplicity \cite[Proposition~4.22, p.~21]{BM00}, so
+\[
+ x=z+\sgn(c)\le_s z+c\le_s y,
+\]
+where the last comparison is again ordinary truncation.
+Thus every distinct predecessor is strictly simpler.
+The number $1$ has no proper nonzero sign prefix, and the only such prefix of $2$ is $1$.
+The example gives $1\prec_g 2$ for both functions, which proves the displayed ranks.
+\end{rem}

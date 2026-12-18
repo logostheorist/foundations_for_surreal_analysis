@@ -1,0 +1,116 @@
+\subsection{The log-atomic numbers: $\kappa$ and $\lambda$ maps}
+%%%%%% Kappa and lambda
+Following \cite{MMat01,BM00,BM01}, we also describe two additional maps necessary for studying log-atomic numbers and the Berarducci-Mantova derivative.
+While the Berarducci-Mantova derivative will not be genetic in the sense described in this paper, several of the related functions are, and have properties that are worth investigating further.
+
+First, we define the log-atomic numbers as follows:
+\begin{defn}
+Let $a\in \sur$ with $a>\N$.
+We say $a$ is \textbf{log-atomic}\index{log-atomic number} if for all $n\in \N$, there is a $b_n\in \sur$ such that for the $n$-fold iterate of $\log$ we have \[\log^{(n)}(a)=\omega^{b_n}.\]
+We denote the class of log-atomic numbers by $\mathbb{L}$.
+\end{defn}
+\begin{prop}
+Let $\mathbb{E}=\epsilon"\ord$ denote the class of epsilon numbers.
+Then $\mathbb{E}\subsetneq\mathbb{L}$
+\end{prop}
+\begin{proof}
+This follows from the Fact \ref{logfacts}.
+\end{proof}
+Write $\exp_n$ and $\log_n$ for the $n$-fold iterates, including the identity at $n=0$.
+All finite logarithms of a positive infinite number remain positive infinite.
+We use the exp-log comparison of \cite[Definition~5.19 and Proposition~5.20, p.~29]{BM00}.
+\begin{defn}
+For any two \(x,y\in \sur\) such that \(x,y>\N\):
+\begin{enumerate}
+\item \(x\kpreceq y\) if \(x\le \exp_n(y)\) for some \(n\in \N\);
+\item \(x\kprec y\) if \(x<\log_n (y)\) for all \(n\in \N\);
+\item \(x \kasymp y\) if \(\log_n(y)\le x\le \exp_n(y)\) for some \(n\in \N\).
+\end{enumerate}
+One may make the upper inequality strict by increasing $n$.
+We say that $x$ and $y$ belong to the same \textbf{exp-log class}\index{exp-log class} if $x\kasymp y$.
+\end{defn}
+\begin{prop}
+\(\kasymp\) is an equivalence relation.
+\end{prop}
+\begin{prop}
+If $x,y>\N$ and $x\logasymp y$, that is, $\log_n(x)\sim\log_n(y)$ for some $n$, then $x\kasymp y$.
+\end{prop}
+The finer classes are the levels defined below.
+We first parametrize the exp-log classes.
+\begin{defn}
+For the canonical options of $x\in\sur$ put
+\[\kappa(x):=\game{\exp_n(0),\exp_n(\kappa(x^L))}{\log_n(\kappa(x^R))}\]
+where $n\in\N$.
+The first Left family is present even when $x$ has no Left options.
+\end{defn}
+By \cite[Definition~5.21, Remark~5.22 and Theorem~5.23, p.~29]{BM00}, $\kappa$ is defined on all of $\sur$ and selects the simplest members of the exp-log classes.
+Its values are log-atomic.
+\begin{rem}
+We have $\kappa(0)=\omega$ and $\kappa(1)=\epsilon_0$.
+\end{rem}
+\input{sections/06_examples_of_genetic_functions/06a_restored_kappa_rank.tex}
+See also \cite[Remark~5.22 through Proposition~5.24, p.~29]{BM00}.
+\begin{fact}
+\begin{enumerate}
+\item \(x\le_s y\) if and only if \(\kappa(x)\le_s \kappa(y)\).
+\item For all \(x>\N\), there exists \(\kappa(y)\le_s x\) such that \(\kappa(y)\kasymp x\), so each \(\kappa(y)\) is the simplest element in its respective equivalence Class.
+\item \(x<y\) implies that \(\kappa(x)\kprec \kappa(y)\).
+\item Each $\log_n(\kappa(x))$ is a monomial of the form $\omega^{\omega^y}$ for some $y$.
+\item \(\kappa(\sur)\subset \mathbb{L}\).
+\item There are numbers in \(\mathbb{L}\) which cannot be obtained from \(\kappa(\sur)\) by finitely many applications of \(\log\) and \(\exp\)
+\end{enumerate}
+\end{fact}
+% B161. The Left family requires a positive infinite separator.
+For the pre-derivation we need the negative ordinal indices.
+By \cite[Remark~5.25, p.~30]{BM00}, for $\alpha\in\ord$ we have
+\[
+ \kappa(-\alpha)=
+ \game{m}{\log_n(\kappa(-\beta))}
+ \qquad(m,n\in\N,\ \beta<\alpha).
+\]
+Indeed the canonical Right options of $-\alpha$ are the $-\beta$ for $\beta<\alpha$, and there are no Left options.
+The real sequence $\exp_n(0)$ and the naturals are mutually cofinal.
+Thus $\kappa(-\alpha)$ is the simplest positive infinite number below every indicated Right option.
+At $\alpha=0$ only the naturals remain on the Left and the Right side is empty.
+
+\begin{prop}
+The sequence $\langle\kappa(-\alpha)\mid\alpha\in\ord\rangle$ is decreasing and coinitial in the positive infinite numbers.
+In particular $\mathbb L$ is coinitial there.
+\end{prop}
+\begin{proof}
+Given $x>\N$, choose $y$ with $\kappa(y)\kasymp x$.
+Choose an ordinal $\alpha$ with $-\alpha<y$.
+Then $\kappa(-\alpha)\kprec\kappa(y)$, hence $\kappa(-\alpha)<x$.
+Strict decrease follows from strict increase of $\kappa$.
+See \cite[Proposition~5.26, p.~30]{BM00}.
+\end{proof}
+
+% Restoration R11, Definition 78 and Remark 33, p. 208. B079.
+\begin{defn}
+For $a,b>\N$ we say that $a$ and $b$ have the same \textbf{level}\index{level} if $\log_n(a)\sim\log_n(b)$ for some $n\in\N$.
+A $\lambda$-number is the simplest member of its level.
+For the canonical options of $x\in\sur$ put
+\[
+ \lambda(x)=
+ \game{k,\ \exp_h\bigl(k\log_h(\lambda(x^L))\bigr)}
+      {\exp_h\bigl(\tfrac1k\log_h(\lambda(x^R))\bigr)} .
+\]
+Here $h$ and $k$ vary independently over the positive integers.
+The constant Left family uses only $k$.
+\end{defn}
+Berarducci and Mantova prove that this recursion defines an increasing map on all surreal inputs, uniform under changes of presentation \cite[Definition~5.12 through Corollary~5.15, pp.~27--28]{BM00}.
+Every level has a unique representative of this form, and $x\le_s y$ if and only if $\lambda(x)\le_s\lambda(y)$ \cite[Remark~5.14 and Proposition~5.16, p.~28]{BM00}.
+
+\begin{rem}
+We have $\lambda(0)=\omega$, $\lambda(1)=\exp(\omega)$ and $\lambda(n)=\exp_n(\omega)$ for $n\in\N$ \cite[Remark~5.18, pp.~28--29]{BM00}.
+We verify $\lambda(\omega)=\epsilon_0$ in the proof of Proposition~\ref{lambdavr1}.
+\end{rem}
+\begin{theorem}
+The $\lambda$-numbers are exactly the log-atomic numbers.
+\end{theorem}
+\begin{proof}
+This is \cite[Corollaries~5.9 and~5.17, pp.~26--28]{BM00}.
+\end{proof}
+
+\input{sections/06_examples_of_genetic_functions/06b_restored_lambda_rank.tex}
+\input{sections/06_examples_of_genetic_functions/06c_restored_log_atomic_closure.tex}

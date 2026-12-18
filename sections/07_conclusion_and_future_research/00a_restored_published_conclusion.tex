@@ -1,0 +1,114 @@
+% Restoration R10: accepted printed pp.225--228, physical PDF pp.235--238.
+% PDF transcription. Existing Conjectures 1--2 are retained in the preceding revision subsection.
+\medskip
+\noindent\textbf{Further conjectures and qualifications in the accepted dissertation.}
+The next two questions concern endpoints of level classes and coherence of their approximations on birthday trees.
+
+\stepcounter{conj}% Reserve the published number of Conjecture 3.
+\begin{cutprop}\label{restored:sup-property-conjecture}
+Under the set-indexed adjunction rule of Section~\ref{geneticdefinable}, an entire genetic function can fail the sup property of \cite[Definition~3.2]{Fornasiero2006RecursiveDO}, even with both ranks zero.
+\end{cutprop}
+\begin{proof}
+Conjecture~3 in the accepted dissertation proposed that every entire genetic function has this property.
+Consider the function
+\[
+ P(x)=\{-(x-n)^2:n<\omega\}\mid\emptyset .
+\]
+The identity and natural constants suffice to form these polynomial option terms.
+Each term depends only on $x$, so every presentation of $x$ gives exactly the displayed Left set.
+At a nonnegative integer one option is zero and all others are negative.
+The simplest number above them is $1$.
+Elsewhere all options are negative and the simplest number above them is $0$.
+Thus $P$ is entire and uniform.
+Both values belong to every epsilon tree, giving $VR(P)=BVR(P)=0$.
+
+Taking $a=-1$, $b=\omega$ and $c=1$ gives
+\[
+ X=\{x:-1<x<\omega,\ P(x)\ge1\}=\{n:n<\omega\}.
+\]
+If $s$ bounds $X$ above, then $n+1\le s$ for every $n<\omega$.
+Hence $s-1$ is a strictly smaller upper bound.
+Since $X$ is nonempty and bounded it has neither external endpoint as supremum.
+\end{proof}
+\begin{readerNote}
+The endpoints of the interval bound the level class.
+The gap above the finite numbers is the obstruction to a numerical supremum here.
+By Theorem~\ref{thm:stage-order-limit} the local approximations $S_\gamma(X)$ therefore have no order limit in $\sur\cup\{\cat{Off},\ord\}$, even though each extends every earlier one in the simplicity tree (Section~\ref{sec:cut-witnesses}).
+The same characteristic function appears with a different presentation in Proposition~\ref{prop:witness-naturals}.
+Which restrictions on the admitted presentations ensure the sup property?
+\end{readerNote}
+Conjecture~4 in the accepted text left $S_\gamma$ undefined.
+For the local cuts defined on p.~\pageref{nota:local-cuts} we have the following criterion.
+Write $\sqsubset$ for proper sign extension, with the shorter sequence on the left.
+\stepcounter{conj}% Reserve the published number of Conjecture 4.
+\begin{cutthm}\label{restored:local-sup-coherence}
+For $\gamma<\delta$, $S_\gamma(X)\sqsubset S_\delta(X)$ if and only if for every $t\in A_\gamma$,
+\[
+ (\exists x\in X_\delta\ (t<x))\ \Longrightarrow\
+ (\exists x\in X_\gamma\ (t<x)).
+\]
+\end{cutthm}
+\begin{proof}
+Since $X_\gamma\subseteq X_\delta$, every old Left option remains on the Left.
+The condition says that every old Right option remains on the Right.
+Together these say exactly that $S_\delta(X)$ realizes the earlier split, since its comparison with each old element is determined by that element's side at stage $\delta$.
+The earlier split is timely by Proposition~\ref{goodnotation}.
+Apply Proposition~\ref{prop:timely-cone} and use $\vartheta_\gamma<\vartheta_\delta$ to obtain proper extension.
+\end{proof}
+Section~\ref{sec:cut-witnesses} gives a counterexample to unconditional extension and a positive result for restrictions of a fixed lower Class.
+
+\medskip
+\noindent\textbf{Simplicity and the Veblen hierarchy.}
+Conjecture~5 in the accepted dissertation proposed that the only non-trivial functions preserving strict simplicity are the Veblen functions.
+The term \emph{non-trivial} was left unspecified.
+\stepcounter{conj}% Reserve the published number of Conjecture 5.
+\begin{cutprop}\label{restored:simplicity-veblen}
+The condition
+\[
+ a<_s b\quad\Longrightarrow\quad f(a)<_s f(b)
+\]
+does not characterize the Veblen functions, even among strictly increasing entire genetic functions.
+\end{cutprop}
+\begin{proof}
+First, negation interchanges the two signs at every position, so it preserves proper prefixes.
+It reverses the linear order.
+
+For an increasing example put $\Omega(x)=\omega^x$ and $f=\Omega\circ\Omega$.
+The omega map is strictly increasing, entire and genetic.
+Its uniformity permits the composition.
+Twice applying preservation of proper prefixes by $\Omega$ gives the required implication.
+Yet $f(0)=\omega$, while $\varphi_0(0)=1$ and $\varphi_\alpha(0)$ for $\alpha>0$ is a fixed point of $\varphi_0$.
+Since $\omega^\omega>\omega$, none of these values is $\omega$.
+\end{proof}
+Which further conditions on a simplicity preserving function single out the Veblen hierarchy?
+More generally, how do the analogous preservation conditions for nested truncation depend on the choice of rank?
+
+We seek conditions under which the monomials of $\Gamma_{\mathcal G}$ can be described using $\mathcal G$.
+For a proposed Hahn representation of a set model $M$, distinguish the comparisons imposed by the option terms from the atomic diagram of $M$.
+Each equation $g(c_{\bar a})=c_b$ must hold at the corresponding series, with all distinct names kept distinct and all relation literals respected.
+Option inequalities alone need not pick out that series.
+See the \hyperref[par:genetic-diagrams]{diagram conventions} in Section~\ref{TGtheories}.
+
+In particular, we wish to find constraints on $\mathcal G$ so that models of $T_{\mathcal G}$ have natural interpretations as Hahn series.
+This leads to the following conjecture:
+\begin{conj}\label{restored:structured-hahn}
+$A\models T_{\mathcal G}$ is isomorphic to an initial substructure of $\sur$ if and only if $A$ is isomorphic to a cross-sectional, truncation closed subfield of a $\mathcal G$-structured Hahn field.
+\end{conj}
+We also would like to see if similar notions of genetic function can be defined for the characteristic $p$ case by using the generalization of minimal excludent described in \cite{Onp}.
+Similarly, we are interested in finding a recursive construction of the $p$-adic fields that corresponds to the natural tree structure.
+Indeed, we suspect that such constructions naturally can be found by carefully amending the definition of multiplication when isolating possible ring structures inside $\mathbf{PG}$.
+
+Finally, while in the course of writing this dissertation the author believed to have found a proof that all genetic functions correspondingly defined Jonsson theories when taking the inductive fragment of theory of the minimal truncated tree corresponding to the Veblen rank of $g$, the actual details of the proof failed in a general setting precisely because there was no clear way to establish what we anticipate is the equivalent condition of being truncation closed and cross-sectional.
+Indeed, further work needs to be done spelling out the connections between the model theory of valued fields and the various proposed structures above.
+Our goal is to determine which genetic expansions of $\sur$ are absolutely saturated models of complete model-complete theories.
+For a J\'onsson theory we can instead ask for an absolutely homogeneous universal model.
+These questions coincide under the hypotheses of Ehrlich's Corollary~2 (Section~\ref{prelim:mtwithclasses}).
+In general even amalgamation can fail, as Theorem~\ref{thm:historical-universal} shows.
+
+While there are indeed many potential future directions, we find the above to be sufficient first steps for future research in applying the results of this dissertation.
+
+\medskip
+\noindent\textit{Revision.}
+Lemma~\ref{tgjep} settles joint embedding for the true fragment.
+Proposition~\ref{prop:marked-span} shows why the hoped-for J\'onsson conclusion fails in general.
+Criteria on the operations and their witnesses that suffice for amalgamation remain of interest.

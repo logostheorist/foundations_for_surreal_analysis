@@ -1,0 +1,68 @@
+\subsubsection{Dense Linear Orders}\label{add:dlo}
+In the language $\lang=\{<\}$ there are no operations to interpret.
+Write \textsc{DLO} for the theory of dense linear orders without endpoints.
+The surreal order has both properties by simplicity, using respectively two singleton bounds or just one bound.
+We prove the representation and elementarity assertions separately.
+
+\paragraph{Initial representation.}
+Let $(A,<)$ be \emph{any} set-sized linear order.
+Using Choice, enumerate its elements without repetition as $(a_\xi)_{\xi<\kappa}$.
+This well-order of enumeration need not agree with $<$.
+At stage $\xi$ let $L_\xi$ and $R_\xi$ be the images of all earlier points below and above $a_\xi$, respectively.
+Put
+\[
+                 f(a_\xi)=\game{L_\xi}{R_\xi}.
+\]
+Both sides are sets and either may be empty.
+They partition the earlier image and $L_\xi<R_\xi$ by induction.
+The simplest separator therefore extends the order embedding by one new value \cite[Theorem~11, p.~23]{ONAG}, \cite[Theorem~2.1, pp.~4--7]{Gonshor}.
+
+Suppose the earlier image is initial and put $x=f(a_\xi)$.
+No proper sign prefix $p$ of $x$ separates the two sides, since it would be simpler than $x$.
+If $p<x$, there is consequently an $l\in L_\xi$ with $p\le l<x$.
+Every point between $p$ and $x$ extends $p$, by lexicographic comparison.
+Thus $p$ is a prefix of $l$ and is already in the image.
+If $x<p$, use $x<r\le p$ for some $r\in R_\xi$ in the same way.
+At limits take the union of the prior maps.
+The union is an order embedding with initial image.
+This proves the assertion, starting from the empty map.
+Compare Ehrlich's representation of a given lexicographically ordered binary tree by signs \cite[Propositions~2.2--2.3, p.~6]{Ehr02}.
+
+The usual copies of $\Q$ and $\R$ are already initial.
+Every proper prefix of a real has finite length and represents a dyadic rational, including the empty prefix $0$ when the real is nonzero.
+Similarly the proper prefixes of an integer are integers.
+The common height of $\Q$ and $\R$ is $\omega+1$, since $1/3$ has birthday $\omega$.
+The tree $\sur(\omega+1)$ has endpoints $-\omega,\omega$.
+The larger tree $\sur(\omega^2)$ satisfies \textsc{DLO}.
+Indeed, at any positive limit height $\alpha$ the simplest separator of finite sets $L<R$ in $\sur(\alpha)$ has birthday at most $\sup_{z\in L\cup R}(\iota(z)+1)<\alpha$.
+
+\paragraph{Why the back step fails.}
+Cantor's back-and-forth for two countable models uses finite partial maps \cite[Theorem~2.4.1, pp.~48--49]{Mar01}.
+A dense order without endpoints has no ordinal order type.
+Even reading the proposed size comparison as one of cardinals, the least height giving a tree of size at least $|\R|$ is $\omega+1$.
+Exhausting this target would require an isomorphism onto an order with endpoints.
+More specifically, after the identity on the dyadics has been built, all predecessors of $\omega$ are present.
+Each finite set of lower bounds has a real upper bound, but no real lies above all the dyadics.
+Thus listing predecessors first cannot justify the proposed extension.
+
+\paragraph{Witnesses and quantifier elimination.}
+Let $A\subseteq B$ be any inclusion of models of \textsc{DLO}.
+Suppose $B\models\theta(\bar b,\bar a)$, with $\bar a$ from $A$ and $\theta$ quantifier-free.
+Record all comparisons and equalities among these entries.
+Keep the distinct parameters fixed and place each witness equal to a parameter at that parameter.
+Each remaining block of equal entries needs one point.
+In each interval between successive parameters choose the required finite number of distinct points in increasing order by density.
+On the two outer rays use absence of endpoints.
+With no parameters start anywhere and continue upward.
+This gives a tuple in $A$ with exactly the same comparisons, so it satisfies $\theta$.
+
+Indeed, each complete finite order pattern is expressed by a conjunction of equalities and strict inequalities.
+To eliminate $\exists\bar y$ from $\theta(\bar y,\bar x)$, take the disjunction of the restrictions to $\bar x$ of all patterns satisfying $\theta$.
+There are finitely many.
+The construction just given realizes every such extension of a parameter pattern in any model.
+Use truth and falsity for the two possible sentence values.
+Induction on formulas now gives quantifier elimination, so every embedding is elementary \cite[Theorem~3.1.3, pp.~72--73]{Mar01}.
+
+Suppose now that $A$ is itself an initial copy in $\sur$.
+For finite sets of bounds $L,R\subseteq A$ with $L<R$, density and absence of endpoints give some witness in $A$.
+By Gonshor's Theorem~2.1 the simplest surreal separator is a prefix of this witness, so initiality puts that separator in $A$ as well.

@@ -1,0 +1,189 @@
+\subsection{The $\surd$ pseudo-absolute value}\label{surdpav}
+% Restored from the accepted dissertation, pp. 153--154 (PDF 163--164),
+% Section 4.2 and Definition 59. Transcription with Correction 73.
+The surd measures complexity by retaining a single leading power of $\omega$ in the Cantor normal form of a birthday.
+We first recall three families of nonzero limit ordinals.
+
+\begin{defn}
+A gamma ordinal $\gamma$ is additively indecomposable, so $x+_o y<\gamma$ for all $x,y<\gamma$.
+A delta ordinal $\delta$ is multiplicatively indecomposable, so $x\cdot_o y<\delta$ for all $x,y<\delta$.
+An epsilon ordinal $\epsilon$ satisfies $\omega^\epsilon=\epsilon$.
+The operations in these conditions are ordinary ordinal operations.
+\end{defn}
+
+\begin{defn}
+Set $S(0)=0$.
+For a positive ordinal $\xi$ write its Cantor normal form as a finite ordinary ordinal sum of powers of $\omega$ in nonincreasing order, allowing repetitions.
+If the first exponent is $\delta$, set $S(\xi)=\omega^\delta$.
+Define
+\[
+ \xi\sim_\Gamma\eta\quad\Longleftrightarrow\quad S(\xi)=S(\eta).
+\]
+\end{defn}
+This is an equivalence relation.
+The class of zero is $\{0\}$.
+Every other class has least member its common leading monomial, which is $1$ for the positive finite ordinals.
+
+\begin{rem}
+The ordinal surd $\surd\xi=S(\xi)$ is the simplest ordinal in $[\xi]_{\sim_\Gamma}$, since simplicity on ordinals agrees with their order.
+For $x\in\sur$ put $\rho(x)=S(\iota(x))$.
+For every ordinal $\delta$,
+\[
+ S(\omega^\delta)=\omega^\delta,\qquad
+ \rho(x)<\omega^\delta\iff\iota(x)<\omega^\delta.
+\]
+Indeed $S(\xi)\le\xi$, and if $\xi\ge\omega^\delta$ its leading monomial is at least $\omega^\delta$.
+\end{rem}
+{The following are some immediate lemma concerning $\surd$:}
+{\begin{lem}\label{quasiultrametric} For all $a,b\in \sur$, \[\surd\iota(a+b)\le \max\{\surd\iota a,\surd \iota b\}.\]
+\end{lem}}
+\begin{proof}
+{First, $\iota(a+b)\le \iota(a)+\iota(b)$, from which we derive \[\surd(\iota(a+b))\le \surd(\iota a + \iota b).\]
+We see that $\surd(\iota a+\iota(b))= \max\{\surd(\iota a),\surd(\iota b)\}$ follows because $\surd(\iota a+\iota b)$ is the leading term of the Cantor normal form of $\iota a+\iota b$, which by the descending order of the Cantor normal form must belong to either $\iota a$ or $\iota b$, which in turn is $\surd \iota a$ or $\surd \iota b$.}
+\end{proof}
+{\begin{rem}The argument above, and throughout this dissertation, uses the convention that the Cantor normal form of an ordinal $\alpha$ be written in terms $\omega^{\alpha_i}$ such that $\alpha_i\ge \alpha_{i+1}$ for $i\in N\alpha$, where $N\alpha\in \omega$ denotes the number of summands in the normal form.
+These arguments can be modified to handle the alternate conventions where the Cantor normal form consists of terms $\omega^{\alpha_i}n_i$ such that $n_i\in \omega$ and $\alpha_i>\alpha_{i+1}$.
+However, it is more convenient to use the former convention, especially when we partition the sign sequence into the constituent parts contributing to each summand.
+For example, $\omega\frac{1}{2}$ has the sign sequence $\langle \omega,\omega\rangle.$
+It has length $\omega2$, but when analyzing the sequence, we may find it useful to first note that $\omega$ contributes to the first summand of the Cantor normal form, and that the coefficient $\frac{1}{2}$ contributes to the second term.
+In contrast, $\omega 2+\pi$ has length $\omega 3$, and we find that the final term in the first convention is contributed entirely by $\pi$.
+In the latter convention, we would need to decompose the $n_i$ term, as opposed to examining the $i^{th}$ term of the sum.
+\end{rem}}
+{We further make the following observation regarding $\surd\iota$:}
+{\begin{theorem}\label{surdvalue}$\surd:\ord\to\Gamma"\ord\cup\{0,1\}$ is an extended absolute value, namely:
+\begin{enumerate}
+    \item $\surd x=0 \iff x=0$;
+    \item $\surd xy=\surd x\surd y$;
+    \item the triangle inequality holds.
+\end{enumerate}
+\end{theorem}}
+{\begin{proof} \begin{enumerate}
+    \item In the reverse direction, if $x=0$, then $\surd 0=0$.
+    In the forward direction, if $\surd x=0$, then the leading term of the Cantor normal form is $0$.
+    But then $x=0$ since the exponent of the terms of the Cantor normal form are $\omega^{\alpha_i}$ such that $\alpha_i\ge \alpha_{i+1}$ or $0$.
+    \item Let $x=\sum \omega^{\alpha_i}$ and $y=\sum \omega^{\beta_j}$.
+    Then $\surd xy=\omega^{\alpha_0+\beta_0}=\omega^{\alpha_0}\omega^{\beta_0}=\surd x\surd y.$
+    \item This follows by weakening Lemma \ref{quasiultrametric}.
+\end{enumerate}\end{proof}}
+It remains to be shown that we can extend $\surd$ to an extended absolute value on the surreals by way of $\surd\iota$.
+Conditions (1) and (3) are immediate, and so it can be extended to a quasi-metric.
+What would need to be shown is that $\surd\iota(xy)=\surd\iota x\surd\iota y$ for all $x,y\in\sur$.
+By Theorem \ref{surdvalue}, this follows immediately whenever $\iota (xy)=\iota x\iota(y)$.
+However, this will not hold in general.
+Consider reciprocals, $x=\omega$ and $y=\omega^{-1}$.
+It is known that $\iota x=\omega$ and $\iota y=\omega$, while $\iota xy=1$.
+So we have $\surd\iota xy=1<\omega^2=\surd\iota x\surd \iota y$.
+So it is clear that $\surd$ can't be extended to an absolute value on $\sur$ by pre-composing with $\iota$.
+However, we may be able to prove that it can be extended to a pseudo-absolute value, i.e. that $\surd\iota(xy)\le\surd\iota x\surd \iota y$, and from there, we can use that to study the complexity of surreal-valued functions.
+Toward this end, we will need several results:
+\begin{theorem}\label{surdred}
+\begin{enumerate}
+    \item For all $a\in \sur$, there is no pair $b,c\in\sur$ such that $\surd\iota b,\surd\iota c<\surd \iota a$, and $b+c=a$.
+    \item For all $a\in \sur$, if $\surd\iota(a)\in \Delta"\ord$, then there is no pair $b,c\in\sur$ such that $\surd\iota b,\surd\iota c<\surd \iota a$, and $bc=a$.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+\begin{enumerate}
+    \item This follows immediately from Lemma \ref{quasiultrametric}, since $\surd \iota a<\surd \iota a$ otherwise. 
+    \item Put $\alpha=\rho(a)$.
+    Since $\alpha$ is a delta ordinal, it is a power of $\omega$.
+    The cutoff test gives $\iota(b),\iota(c)<\alpha$.
+    By van den Dries and Ehrlich \cite[Corollary~4.4, p.~182]{vdDEhr00}, $\sur(\alpha)$ is a subring, including when $\alpha=\omega$.
+    Thus $\iota(bc)<\alpha\le\iota(a)$, and $bc\ne a$.
+\end{enumerate}
+\end{proof}
+% vdDEhr00, journal version, pp. 181--182 (PDF 9--10).
+% Corollary 4.4 precedes Lemma 4.5. See vdDEhr01Erratum p. 295 (PDF 1).
+By van den Dries and Ehrlich \cite[Lemma~4.1, p.~181]{vdDEhr00}, $\iota(x)\le\iota(\omega^x)\le\omega^{\iota(x)}$ for every $x\in\sur$.
+\begin{corollary}\label{surdredcor}
+Let $a,b,c\in\sur$ and $\alpha=\rho(a)$.
+If $\rho(b),\rho(c)<\alpha$, then
+\[
+ \rho(\omega^{b+c})<\omega^\alpha\le\omega^{\iota(a)}.
+\]
+\end{corollary}
+\begin{proof}
+The hypotheses force $\alpha>0$, so $\alpha$ is a power of $\omega$.
+Lemma~\ref{quasiultrametric} gives $\rho(b+c)\le\max\{\rho(b),\rho(c)\}<\alpha$.
+Thus $\iota(b+c)<\alpha$.
+By the birthday estimate and strict increase of ordinal exponentiation with base $\omega$,
+\[
+ \rho(\omega^{b+c})\le\iota(\omega^{b+c})
+ \le\omega^{\iota(b+c)}<\omega^\alpha\le\omega^{\iota(a)}.
+\]
+\end{proof}
+\begin{theorem}[Product bounds for the surd]\label{surdiotapav}
+For all $a,b\in\sur$,
+\[\rho(ab)\le\rho(a)\cdot_s\rho(b).\]
+Thus $\rho$ is a pseudo-absolute value.
+For $a,b\in\sur$ each collected term $t$ in the normal form of $ab$ satisfies $\rho(t)\le\rho(a)\cdot_s\rho(b)$.
+Moreover,
+\[
+ \begin{aligned}
+ \rho(ab)&\le\rho(a)\cdot_s\rho(b) &&\text{if }\nu(ab)<\omega,\\
+ \rho(ab)&\le\omega\cdot_s\rho(a)^2\cdot_s\rho(b)^2
+     &&\text{for arbitrary supports}.
+ \end{aligned}
+\]
+Here products and squares of ordinal bounds use natural arithmetic.
+
+More generally, put $P=\rho(a)\cdot_s\rho(b)$.
+Partition the collected nonzero terms of $ab$, in support order, into finitely many consecutive blocks $B_j$.
+Let $\lambda_j$ be the order type of $B_j$ and $D_j$ an ordinal upper bound on the birthdays of its individual terms.
+Then
+\[
+ \bigl(\forall j\quad S(\lambda_j)\cdot_s S(D_j)\le P\bigr)
+ \quad\Longrightarrow\quad \rho(ab)\le P .
+\]
+The blocks themselves may be infinite.
+\end{theorem}
+\begin{proof}
+The unrestricted inequality is proved in Section~\ref{addendum:surd-proof}.
+The zero criterion and Lemma~\ref{quasiultrametric} give the other pseudo-absolute value conditions.
+The following arguments retain independent term, finite-support and block estimates.
+
+Write $u_i=\omega^{a_i}r_i$ and $v_j=\omega^{b_j}s_j$ for the terms of $a$ and $b$.
+For an exponent $z$, put $F_z=\{(i,j):a_i+b_j=z\}$.
+By the convolution formula of Lemma~C in Section~\ref{pav}, this fiber is finite and its contribution is
+\[
+ t_z=\sum_{(i,j)\in F_z}u_i v_j
+     =\omega^z\sum_{(i,j)\in F_z}r_i s_j.
+\]
+Omit $t_z$ from the support if the coefficient sum vanishes.
+
+By van den Dries and Ehrlich \cite[Proposition~3.6 and Lemma~4.2(2), pp.~180--181]{vdDEhr00},
+\[
+ \iota(u_i v_j)\le\iota(u_i)\cdot_s\iota(v_j)
+                 \le\iota(a)\cdot_s\iota(b).
+\]
+Apply the monotone map $S$ and Theorem~\ref{surdvalue} to obtain $\rho(u_i v_j)\le\rho(a)\cdot_s\rho(b)$.
+By Lemma~\ref{quasiultrametric} the same holds for the finite sum $t_z$.
+When the output support is finite, sum the surviving terms and apply the lemma again.
+An empty sum has surd zero, covering zero factors and complete cancellation.
+
+For arbitrary supports, the weak product estimate \cite[Corollary~4.3, p.~181]{vdDEhr00} gives $\iota(ab)\le\omega\cdot_s\iota(a)^2\cdot_s\iota(b)^2$.
+Apply $S$ and use $S(\omega)=\omega$.
+
+For the block assertion let $w_j$ be the difference of the normal form truncations at the end and beginning of $B_j$.
+Its normal form consists of exactly the collected terms of that block.
+By \cite[Lemma~4.2(3), p.~181]{vdDEhr00},
+\[
+ \iota(w_j)\le\lambda_j\cdot_s D_j,\qquad
+ \rho(w_j)\le S(\lambda_j)\cdot_s S(D_j).
+\]
+The truncation differences telescope to $ab$.
+Apply Lemma~\ref{quasiultrametric} to this finite sum.
+In particular one can isolate finitely many exceptional terms as singleton blocks, using the collected-term bound for those blocks.
+\end{proof}
+
+Proposition~\ref{prop:residual-length} gives an independent proof of the individual term estimate.
+Proposition~\ref{prop:uniform-product-prefix} reduces the general question to one uniform finite multiple bounding all proper collected prefixes.
+
+For nonzero factors put $P=\rho(a)\cdot_s\rho(b)=\omega^\delta$.
+The unrestricted result gives $\iota(ab)<P\cdot_o\omega$ and hence one finite multiplier bounding every proper collected prefix.
+The stronger birthday estimate $\iota(ab)\le\iota(a)\cdot_s\iota(b)$ remains open.
+
+% Accepted dissertation p. 162 (PDF 172), closing convention of Section 4.2.
+In the following chapters, when the argument is a surreal number, we abbreviate $\surd\iota(x)$ by $\surd x$, that is, $\rho(x)$.
+On ordinal arguments the two conventions agree since $\iota(\xi)=\xi$.
+\pagebreak

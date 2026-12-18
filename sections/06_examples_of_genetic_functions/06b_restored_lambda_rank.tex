@@ -1,0 +1,38 @@
+% Restoration R07, accepted pp. 208--211. B124, with the B097 input.
+\begin{prop}\label{lambdavr1}
+For every $x\in\sur$,
+\[
+ \iota(\lambda(x))\le\epsilon_{\iota(x)},
+ \qquad VR(\lambda)=BVR(\lambda)=1.
+\]
+\end{prop}
+\begin{proof}
+Induct on $\alpha=\iota(x)$.
+For each canonical option $y$, $\iota(\lambda(y))\le\epsilon_{\iota(y)}<\epsilon_\alpha$.
+Every $\lambda(y)$ is positive infinite.
+Hence the finite iterates $\log_h(\lambda(y))$ are defined and stay in $K_{\epsilon_\alpha}$.
+For any positive integers $h,k$, that field contains $k$, its reciprocal and the two products
+\[
+ k\log_h(\lambda(x^L)),\qquad
+ k^{-1}\log_h(\lambda(x^R))
+\]
+whenever the respective option is present.
+Applying $\exp_h$ keeps each value in the same tree, by the closure used in Proposition~\ref{kappavr1}.
+The constant Left options also belong to the tree.
+Taking the simplest separator gives $\iota(\lambda(x))\le\epsilon_\alpha$.
+At $\vartheta=\varphi_2(\gamma)$ the strict inequality $\epsilon_{\iota(x)}<\vartheta$ again holds for every $x\in K_\vartheta$.
+Thus $VR(\lambda)\le BVR(\lambda)\le1$.
+
+We verify the lower bound at $\omega$.
+Its options are the naturals on the Left.
+Each $\lambda(n)=\exp_n(\omega)$ belongs to $K_{\epsilon_0}$, so the same option calculation, now with the single budget $\epsilon_0$, gives $\iota(\lambda(\omega))\le\epsilon_0$.
+Conversely $\lambda(\omega)$ exceeds every $\exp_n(\omega)$ by strict increase.
+These are the recursive Left options of $\kappa(1)$.
+It also exceeds every $\exp_n(0)$, and there are no Right options for $\kappa(1)$.
+Hence
+\[
+ \epsilon_0=\kappa(1)\le_s\lambda(\omega).
+\]
+The birthday bound forces equality.
+Since $\omega<\epsilon_0$, the first epsilon tree fails the rank-zero test.
+\end{proof}

@@ -1,0 +1,619 @@
+\subsection{Genetic Functions}\label{geneticdefinable}
+\begin{readerNote}
+For numbers, identical options give identical presentations.
+Mutual cofinality on the Left and mutual coinitiality on the Right give the same two side closures and hence the same class of realizations.
+Even when these classes differ, their simplest members may agree, as in $0\mid1=\frac14\mid\frac34$.
+
+Uniformity requires the same simplest output for every admitted presentation of a given input.
+The actual options still matter for recursion and for estimates obtained from the presentation.
+Theorem~\ref{counterexamplerss} illustrates what can go wrong.
+
+For a birthday tree $\sur(\alpha)$, Proposition~\ref{prop:cut-tree-test} asks whether any separator has birthday below $\alpha$.
+If so, the simplest separator belongs to that tree.
+This gives the test used for preservation by a genetic operation.
+Reflection of witnesses for general formulas requires the additional bounds discussed in Section~\ref{addendum:witness-complexity}.
+\end{readerNote}
+\begin{defn}
+We say that a representation of games of the form $\game{L}{R}$ is given by \textbf{genetic formula}, with the phrasing inspired by the fact that each game has a \emph{birthday}.
+The formulas $L$ and $R$ define the Left and Right options for a game, and modulo the notion of equality above, the game defined by $L$ and $R$ are the unique such game.
+Below are several genetic formulas defining \textbf{compounds}\index{compound} of games, with description and notation borrowed from \cite{ONAG} or otherwise from \cite{CGT}:
+\begin{enumerate}
+    \item \textbf{Disjunctive}\index{disjunctive game} move in exactly one component, \[G+H\equiv \game{G^L+H,G+H^L}{G^R+H,G+H^R}\]
+    \item \textbf{Conjunctive}\index{conjunctive game} Move in all components at once, where play ends whenever one component terminates
+    \[G\land H\equiv \game{G^L\land H^L}{G^R\land H^R}\]
+    \item \textbf{Selective}\index{selective game} Move in any number of components, but at least one component
+    \[G\lor H \equiv \game{G^L\lor H,G\lor H^L,G^L\lor H^L}{G^R\lor H,G\lor H^R,G^R\lor H^R}\]
+    \item \textbf{Diminished disjunctive} Move in exactly one component with play ending immediately whenever any one component terminates
+    \[G\boxplus H\equiv \left\{\begin{matrix}0 & G\equiv 0 \mbox{ or } H \equiv 0\\ \game{G^L\boxplus H, G\boxplus H^L}{G^R\boxplus H,G\boxplus H^R}& o.w.\end{matrix}\right.\]
+    \item \textbf{Continued conjunctive} Move in all non-terminal components with play ending only when all components terminate
+    \[G\medtriangledown H \equiv \left\{\begin{matrix} G+H& G \equiv 0 \mbox{ or } H\equiv 0\\
+    \game{G^L\medtriangledown H^L}{G^R\medtriangledown H^R}\end{matrix}\right.\]
+    \item \textbf{Shortened selective} Move in either component or both.
+    Play ends as soon as either component has no moves \cite[Figure~4.9, p.~41]{CGT}.
+    In that case $G\medtriangleup H\equiv 0$.
+    Otherwise
+    \[
+    \begin{aligned}
+     L&=\{G^L\medtriangleup H,G\medtriangleup H^L,G^L\medtriangleup H^L\},\\
+     R&=\{G^R\medtriangleup H,G\medtriangleup H^R,G^R\medtriangleup H^R\},\\
+     G\medtriangleup H&\equiv\game{L}{R}.
+    \end{aligned}
+    \]
+    \item \textbf{Ordinal} Move in $G$ or $H$, but any move on $G$ annihilates $H$
+    \[G:H \equiv \game{G^L, G:H^L}{G^R, G:H^R}\]
+    \item \textbf{Side} Move in $G$ or $H $, with Left's moves on $H$ annihilating $G$, and Right's moves on $G$ annihilating $H$
+    \[G \diamond H \equiv \game{G^L\diamond H,H^L}{G^R,G\diamond H^R}\]
+    \item \textbf{Sequential} Move in $G$ unless $G$ has terminated, in which case move in H.
+    \[G\to H \equiv \left\{\begin{matrix}H & G\equiv 0\\ \game{G^L\to H}{G^R\to H} & o.w. \end{matrix}\right.\]
+\end{enumerate}
+We can also construct more sophisticated compounds, such as the \textbf{Conway product}\index{Conway product}, \[GH\equiv \left\{G^LH+GH^L-G^LH^L,G^RH+GH^R-G^RH^R\}\right|\]\[\{G^LH+GH^R-G^LH^R,GH^L+G^RH-G^RH^L\}.\]
+\end{defn}
+\begin{rem}
+One principle motivation to study when genetic functions are defined, when they become fuzzy, and when they become undefined, stems from the ubiquity of genetic functions whose term construction depends on the Conway product.
+Notably, the Conway product fails to satisfy the uniformity property when taken over arbitrary partizan games, while it does satisfy the uniformity property when restricted to the Class of surreal numbers.
+This is because there are partizan games $G_1,G_2,$ and $H$ such that $G_1=G_2$ but $G_1H\ne G_2H$ under the definition of $=$ modulo disjunctive sums.
+Equal game values may have different presentations.
+However, $G_1=G_2$ means that both $G_1\ge G_2$ and $G_2\ge G_1$ hold, whereas technical confusion means that neither comparison holds.
+The relevant issue is whether the product preserves equality when an input presentation is replaced by an equal-valued one.
+For example, put $A\equiv\{1\mid\}$, $B\equiv\{0,1\mid\}$ and $*\equiv\{0\mid0\}$.
+Then $A=B=2$, but direct recursion gives
+\[
+ A*=\{*\mid*\}=0,\qquad B*=\{0,*\mid0,*\}\ne0.
+\]
+In the first product the second player wins; in the second product the first player wins by moving to $0$.
+This establishes the claimed failure of uniformity on arbitrary game presentations.
+
+Restricting both inputs to surreal numbers supplies a linearly ordered domain on which multiplication respects equality, including equality between different number presentations.
+Furthermore, the Conway product satisfies the ordinary axioms for commutative ring multiplication with respect to the defined equivalence relation $=$ used in the literature of combinatorial game theory (that is, if $x,y,z$ are surreal numbers such that $x=y$, then $xz=yz$), and satisfies the linear order relation.
+Specifically, because each number $a\in \sur$ is the unique such number of minimal length that $L_a<a<R_a$, and for all $a,b,c,d\in \sur$ such that $a>b$ and $c>d$, we have $ac-bc>ad-bd$, from which we may prove the uniformity property for multiplication when restricting to the surreal numbers (see Theorem 3.4 of \cite{Gonshor} for details).
+Thus, we have that the Conway product is a genetic function from $\sur\to\sur$, but this will not extend to a genetic function in $\cat{PG}\to\cat{PG}$.\\
+For this reason, we first will provide a definition for genetic functions for the Class of partizan games, before examining the definition of genetic functions given by \cite{R-SS}.
+The principle restriction introduced by \cite{R-SS} is the order property.
+Separation gives a number on each set cut.
+We must also check that the value is independent of the presentation.
+Restriction to a tree requires closure under the interpreted operations.
+\end{rem}
+% Coinitial and Cofinal
+In order to prove that the standard field operations and various genetic functions that arise in constructing the surreal numbers (such as the $\omega$ function, or $\exp$) are well defined, and possess the properties we claim they do, it is necessary to clarify the notions of cofinal and coinitial representative sets of Left and Right options respectively.
+\begin{defn}
+Let $(L,R)$ and $(L',R')$ be pairs of sets of partizan game values.
+We extend Gonshor's convention for numbers \cite[pp.~9--10]{Gonshor} using the game order \cite[Theorem~II.1.20]{CGT}.
+We say that $(L',R')$ is \textbf{cofinal in} $(L,R)$ if both conditions hold\[\begin{aligned} &(\forall l\in L)(\exists l'\in L')\quad l\le l' &&\text{($L'$ cofinal in $L$)},\\ &(\forall r\in R)(\exists r'\in R')\quad r'\le r &&\text{($R'$ coinitial in $R$)}.\end{aligned}\]The sets need not be nested.
+For a chosen presentation $x=\game{L_x}{R_x}$ we apply this comparison to its option sets.\\
+In particular, every surreal number $a\in \sur$ has a canonical representation where $L_a=\{x\in \sur\colon x<_s a \land x<a\}$ and $R_a=\{x\in \sur\colon x<_s a\land a<x\}$.
+\end{defn}
+We condense the cofinality theorems of Gonshor \cite{Gonshor} (see Theorems 2.6-2.9) in the following result:
+\begin{theorem}\label{cofinalthms}
+Suppose $a\in\sur$ with sets $F_1,F_2,G_1,G_2$ of surreal numbers.
+\begin{enumerate}
+    \item Suppose $a=\game{F_1}{G_1}$.
+    If $F_2<a<G_2$, and $(F_2,G_2)$ is cofinal in\footnote{Any ordered pair of sets $(F_2,G_2)$ of surreal numbers will be cofinal in another pair $(F_1,G_1)$ provided $F_2$ is cofinal in $F_1$ and $G_2$ is coinitial in $G_1$.}
+    $(F_1,G_1)$, then $a=\game{F_2}{G_2}$.
+    \item Suppose that $(F_1,G_1)$ and $(F_2,G_2)$ are mutually cofinal.
+    Then $F_1|G_1=F_2|G_2$.
+    \item Suppose $F_1=\{b\in \sur\colon b<a \land b<_s a\}$ and $G_1=\{b\in \sur\colon b>a\land b<_sa\}$.
+    Then $a=F_1|G_1$.
+    (In fact, these are the canonical representations of $a$, and without loss of generality, we denote these by $L_a,R_a$.)
+    \item(Inverse Cofinality) Let $a=L_a|R_a=F|G$.
+    Then $(F,G)$ is cofinal in $(L_a,R_a)$.
+\end{enumerate}
+\end{theorem}
+We use the scalar results in each coordinate of a surreal tuple.
+\begin{defn}
+A set representation of $\bar a\in\sur^n$ is a family of pairs $(F_i,G_i)_{1\le i\le n}$ of sets with $a_i=\game{F_i}{G_i}$.
+Two families represent the same tuple when their coordinate values agree.
+In the canonical representation each pair consists of the Left and Right initial-segment options of $a_i$.
+A second family $(F'_i,G'_i)_i$ is cofinal in the first if for each $i$ every element of $F_i$ is at most some element of $F'_i$ and every element of $G_i$ is at least some element of $G'_i$.
+\end{defn}
+\begin{prop}\label{gamecompounds}
+An ordered tuple of games by itself specifies no rule for play.
+\end{prop}
+\begin{proof}
+On the same pair $(1,-1)$ the ordinary selective rule gives $\game{-1}{1}=0$, since neither player can move in both components.
+Shortened selective play instead gives $\game{0}{0}$, since either move terminates a component.
+Thus the tuple leaves the rule undetermined.
+The original comparison with the Cartesian product did not establish any assertion about the coding of pairs as games.
+\end{proof}
+Both products $\prod_i F_i$ and $\prod_i G_i$ are empty for the canonical presentations of $(0,1)$ and $(0,0)$.
+They cannot distinguish these tuples.
+We therefore retain the indexed pairs throughout.
+
+\begin{theorem}\label{generalcofcoi}
+\begin{enumerate}
+ \item Suppose $(F_i,G_i)_i$ represents $\bar a$ and $(F'_i,G'_i)_i$ is cofinal in it.
+ If $F'_i<a_i<G'_i$ for each $i$, the second family also represents $\bar a$.
+ \item Mutually cofinal families of set cuts represent the same tuple.
+ \item Each representation of $\bar a$ is cofinal in its canonical representation.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+In (1), any separator of the new pair at coordinate $i$ separates the old pair.
+Since $a_i$ still separates the new pair, it is still the simplest separator.
+In (2) the sets of separators agree at each coordinate.
+For (3), if a canonical Left option had no dominating Left option in the given representation, it would itself separate that pair and be simpler than $a_i$.
+The Right argument is dual.
+These are the scalar cofinality and inverse cofinality arguments of Gonshor \cite[Theorems~2.6--2.9, pp.~10--12]{Gonshor}.
+The choices in different coordinates need not be realized by one element of a prescribed set of correlated tuples.
+\end{proof}
+%%%%%%%%%% Genetic function construction 1 
+\begin{defn}
+Suppose $f:\cat{PG}\to\cat{PG}$ is a recursively defined function in terms of the set of Left and Right options of a game $a$.
+We denote this by saying that $f^L$ is a {\bf Left option} drawn from the set $L_f(u,v)$, where $u$ and $v$ indicate indeterminates for the Left and Right options defining an argument.
+We similarly define \textbf{Right options} $f^R$.
+For $L_f(L_a,R_a)$ take the union of the values of the Left terms, assigning each written term exactly its occurring option slots.
+An empty list has one assignment and a required empty side permits none.
+Similarly for $R_f(L_a,R_a)$, as well as for other sets $G,H$ that are cofinal and coinitial in $L_a$ and $R_a$ respectively.\\
+We say that such a recursively defined function has the \textbf{uniformity property}\index{uniformity property} if for every $a\in\dom{f}$ and every comparison $a=\game{L_a}{R_a}=\game{G}{H}$ with $(G,H)$ cofinal in $(L_a,R_a)$, the pair\[\bigl(L_f(G,H),R_f(G,H)\bigr)\quad\text{is cofinal in}\quad\bigl(L_f(L_a,R_a),R_f(L_a,R_a)\bigr)\]and the two output presentations have the same game value.%\footnote{\textcolor{red}{Note to James: I'm not sure if I should impose this second order relation here. This is necessary when defining genetic functions for the surreals, but its not necessarily for the partizan games. If I were to weaken it, then the uniformity property is really to be weakened to mutually cofinal sets. I suspect this might conflict with the case for surreal numbers, where you can have sets that aren't mutually cofinal but the second order relation is satisfied.}}
+Whenever $f$ is a recursively defined function with the uniformity property, we say that $f$ is a {\bf genetic function}\index{genetic function}.
+\end{defn}
+\begin{rem}
+This convention for games compares selected option families.
+For numbers we use uniformity of the value, as distinguished in Theorem~\ref{equivuniformity}.
+Recall from Theorem~\ref{cofinalthms}(1) that if $a=\game{F}{G}$, $F'<a<G'$ and $(F',G')$ is cofinal in $(F,G)$, then $\game{F'}{G'}=a$.
+Every separator of the new pair separates the old pair, and $a$ remains the simplest separator.
+In particular, let $a=\game{L_a}{R_a}=\game{G}{H}$ and $f(a)=\game{L_f(L_a,R_a)}{R_f(L_a,R_a)}$.
+If $L_f(G,H)$ is cofinal in $L_f(L_a,R_a)$ and $R_f(G,H)$ is coinitial in $R_f(L_a,R_a)$, then
+\[ L_f(G,H)<f(a)<R_f(G,H)\quad\Longrightarrow\quad \game{L_f(G,H)}{R_f(G,H)}=f(a). \]
+\end{rem}
+\begin{prop}\label{basicgenes} The following functions are genetic functions:
+\begin{enumerate}
+    \item The zero-function is genetic;
+    \item The identity function, $\cat{id}(x):=\game{x^L}{x^R}$;
+    \item The successor function on $\sur$, $S(x):=\game{x,S(x^L)}{S(x^R)}=x+1$;
+    \item Projections are genetic functions.%\footnote{\textcolor{red}{This should probably be reasoned through more clearly. The issue is that the Cartesian product of partizan games is not a subclass of partizan games because the Cartesian product operation is not a genetic operation. Consequently, the projection maps aren't genetic functions within partizan games proper, but are genetic functions between Classes of partizan games. The technical issue here is that the partial ordering on $\cat{PG}$ needs to be extended to an ordering on $\cat{PG}^n$, but this requires additional assumptions that need to be worked out first.}}
+\end{enumerate}
+\end{prop}
+\begin{proof}
+\begin{enumerate}
+    \item Let $\mathbf{0}(x):=\game{}{}=0$ for all games $x$.
+    This is allowed as we may choose to define the function without selecting any options of $x$.
+    This satisfies the uniformity property vacuously, as the result will be defined for all mutually cofinal and coinitial sets of options defining a game.
+    \item This follows immediately by construction.
+    If $x=\game{x^L}{x^R}=L_x|R_x=F|G=\game{f}{g}$, then by the cofinality and inverse cofinality theorems of \cite{Gonshor} we witness the uniformity property, as \[\cat{id}(x)=\cat{id}(L_x|R_x)=\game{x^L}{x^R}=\game{f}{g}=\cat{id}(F|G).\]
+    \item Specializing surreal addition to $1=\game{0}{}$ gives
+    \[
+      x+1=\game{x,x^L+1}{x^R+1}.
+    \]
+    Induction on the input presentation identifies the displayed recursion for $S$ with addition by $1$, whose uniformity makes the value independent of the representation of $x$.
+    Translation by $1$ preserves cofinality of left-option sets and coinitiality of right-option sets; the additional left option $x$ is unchanged.
+    The order condition follows from $x<x^R+1$ and $x^L+1<x^R+1$ whenever these options occur.
+    The left option $x$ is always present, while $S(x^L)$ and $S(x^R)$ range independently over their respective option sets, so $S(0)=1$.
+    This is the specialization of Definition 2(3), printed/PDF page 3, in the arXiv:1307.7392v3 version (19 May 2015) of \cite{R-SS}; it also fits the genetic construction and Example 11 on printed/PDF page 7 of that version.
+    On ordinal inputs, $S$ agrees with ordinal successor.
+    \item For a tuple of surreal numbers with coordinate representations $(F_j,G_j)_j$, the Left term for $\pi_i$ uses only the Left slot of coordinate $i$, and its Right term only the Right slot of that coordinate.
+    Its output is $\game{F_i}{G_i}=x_i$ even if other coordinates have empty sides.
+    Theorem~\ref{generalcofcoi} gives the cofinality assertions for this projection.
+\end{enumerate}
+\end{proof}
+\begin{rem}\label{primrec}
+Can ordinal and sequential play together with the functions of Proposition~\ref{basicgenes} simulate primitive recursion by a finite construction?
+The original suggestion remains a question.
+The companion paper on game compounds considers the different problem of extension by a set of terms.
+\end{rem}
+%%%%%%%%% Genetic function construction 2
+We now provide a recursive definition of the Class of genetic functions defined with respect to the surreal numbers proper:
+\begin{defn}\label{geneticfunctions}\index{Genetic function}
+Let $\mathfrak{S}$ be a Class of genetic functions defined on all of $\sur$ such that if $f\in \mathfrak{S}$, then $f(\sur)\subset \sur$.
+We define a new genetic function $f:\sur\to\sur$ in one of two ways:
+\begin{itemize}
+    \item[\underline{Composition}] For $g,h\in\mathfrak S$ set $f(x)=g(h(x))$.
+    If the evaluated option sets of $h$ at $x$ represent $h(x)$, supply this pair to the presentation of $g$.
+    Evaluate each outer term on its own required slots.
+    A cut for the composite follows whenever the outer presentation gives the value $g(h(x))$ on this representation, as tested below.
+    \item[\underline{Adjunction}] Let $v,w$ denote indeterminates, and let $f:\sur\to \sur$ be a function symbol.
+    We outline this process in the following stages:
+    \begin{enumerate}
+        \item We form the Ring $K:=\sur[\{g(v),g(w)\mid g\in S\cup \{f\} \}]$, where $S$ is a set closed under composition consisting of previously defined genetic functions on one variable. 
+        \item We obtain a Class \[S(v,w)=\{c_1+c_2h(c_3x+c_4)\colon c_1,c_2,c_3,c_4\in K, h\in S\}.\]    
+        \item We then form Ring $R(v,w):=\sur[S(v,w)]_{P_S}$, where $P_S$ is the cone of strictly positive polynomials with function from $S$.
+        \item Choose sets $L_f,R_f$ of specified option terms in $R(v,w)$.
+        For $x=\game{A}{B}$ let $E_t(A,B;x)$ be the set of values of $t$ at $x$, assigning $v$ from $A$ only if it occurs and $w$ from $B$ only if it occurs.
+        Use the chosen presentation before algebraic simplification.
+        Each required denominator must be nonzero on the admitted assignments.
+        \item In the canonical recursion use $A=L_x$, $B=R_x$.
+        Calls $f(v)$ and $f(w)$ are then on simpler inputs.
+        A missing required slot gives no value.
+        With no predecessor slots there is exactly one assignment, including at $x=0$.
+        Set
+        \[
+          U=\bigcup_{t\in L_f} E_t(A,B;x),\qquad
+          V=\bigcup_{t\in R_f} E_t(A,B;x).
+        \]
+        For set-indexed terms with joint evaluation these are sets by replacement and union.
+        Require $U<V$ and set $f(x)=\game{U}{V}$.
+        \item After constructing $f$ globally, test each set representation of $x$ using the same evaluation rule.
+        Require $U<f(x)<V$ and cofinality of $(U,V)$ in the canonical output cut, as in \eqref{genetic:canonical-output-cofinality} below.
+        These two conditions are equivalent to the output cut having value $f(x)$.
+        They do not require mutual cofinality with every other representation.
+    \end{enumerate}
+    Then $f\in \mathfrak{S}$.
+\end{itemize}
+%We let $\mathfrak{G}$ denote the Class of entire genetic functions defined with respect to the surreal numbers.\\
+We similarly define genetic functions of higher arity via composition and adjunction, to define the Class of higher genetic functions $\mathcal{G}$.
+\begin{itemize}
+    \item[\underline{Composition}] For $g$ of arity $n$ and $h_i$ of arity $m$, set
+    \[
+      f(\bar x)=g(h_1(\bar x),\ldots,h_n(\bar x)).
+    \]
+    Suppose each evaluated inner pair represents $h_i(\bar x)$.
+    Together they represent the input tuple for $g$ by Theorem~\ref{generalcofcoi}.
+    Supply one pair per coordinate, using only the slots of each outer term.
+    If $g$ passes the output test on these representations, the resulting cut has value $f(\bar x)$.
+    This argument also covers constant inner functions and one-sided inner cuts.
+    \item[\underline{Adjunction}] Fix $n\geq 1$ and a fresh $n$-ary function symbol $f$.
+    Write $S_r$ for the $r$-ary part of the earlier interpreted family $S$ in this construction.
+    An arity may be absent or have many symbols.
+    Write $\bar x$ for the current variables and $\bar v,\bar w$ for their Left and Right option slots.
+    \begin{enumerate}
+        \item Form the following collections of formal expressions:
+        \begin{equation}\label{genetic:finite-arity-adjunction}
+        \begin{aligned}
+        \mathcal O_n&=\{v_i,w_i:1\leq i\leq n\},\\
+        \mathcal P_n&=\left(\prod_{i=1}^n\{v_i,x_i,w_i\}\right)
+                         \setminus\{\bar x\},\\
+        E_S^n&=\bigcup_{r<\omega}
+          \{g(\bar t):g\in S_r,\ \bar t\in\mathcal O_n^r\},\\
+        C_f^n&=\{f(\bar u):\bar u\in\mathcal P_n\},\qquad
+        K_f=\sur[E_S^n\cup C_f^n].
+        \end{aligned}
+        \end{equation}
+        Earlier operations may select, permute and repeat slots.
+        Only the calls in $C_f^n$ may introduce $f$.
+        Their values serve as coefficients once the current input and the required options are fixed.
+        For $n=1$ and unary $S$, these rules give exactly the generators $g(v),g(w)$ for $g\in S\cup\{f\}$ of the unary construction.
+        \item Form the affine expressions
+        \[
+        S_f(\bar v,\bar w)=\bigcup_{r<\omega}
+        \left\{c_1+c_2 h(A\bar x+\bar b):
+        \begin{array}{l}
+        h\in S_r,\quad c_1,c_2\in K_f,\\
+        A\in K_f^{r\times n},\quad \bar b\in K_f^r
+        \end{array}\right\}.
+        \]
+        Only earlier operations occur as the outer $h$.
+        For unary $h$ and $n=1$ the argument is the usual scalar affine expression.
+        \item Form the Ring $\mathscr R_f(\bar v,\bar w)=\sur[S_f(\bar v,\bar w)]_{P_S}$.
+        Here $P_S$ consists of strictly positive denominator expressions using only earlier operations, with no occurrence of $f$.
+        \item Choose sets $L_f,R_f$ of specified option terms in $\mathscr R_f(\bar v,\bar w)$, with joint evaluation and nonzero denominators on the admitted assignments.
+        \item Fix $\bar x\in\sur^n$.
+        We evaluate a selected presentation of each option term using only the predecessor variables occurring in that presentation.
+        Let $I_L(t)$ and $I_R(t)$ be the sets of indices of its Left slots $v_i$ and Right slots $w_i$, respectively.
+        For coordinatewise set representations $x_i=\game{A_i}{B_i}$, abbreviate
+        \begin{equation}\label{genetic:termwise-options}
+        E_t(\mathbf A,\mathbf B;\bar x)
+        =\left\{t(\bar x;\mathbf v,\mathbf w):
+        \begin{array}{ll}
+        v_i\in A_i & (i\in I_L(t)),\\
+        w_i\in B_i & (i\in I_R(t))
+        \end{array}\right\}.
+        \end{equation}
+        There are no choices for absent slots.
+        An empty product of choices has one assignment, so a term with no predecessor variables contributes its value once.
+        A genuinely used slot with an empty option set contributes no values.
+        The selected term presentations are part of this recursive presentation; their slot sets are syntactic data, not additional Classes of functions.
+
+        For the canonical construction take $A_i=L_{x_i}$ and $B_i=R_{x_i}$.
+        Every self-recursive call $f(\bar u)$ must satisfy
+        \[
+        u_i\le_s x_i\quad(1\le i\le n),\qquad
+        u_j<_s x_j\quad\text{for some }j.
+        \]
+        The natural sum of the component lengths strictly decreases.
+        This permits unchanged current coordinates and mixed Left/Right predecessors, provided the required recursive evaluations are justified.
+        It does not use a lexicographic cut on $\sur^n$ to encode the tuple as one number.
+
+        \item Define the evaluated option sets by
+        \[
+        \begin{aligned}
+        \mathcal L_f(\mathbf A,\mathbf B;\bar x)
+          &=\bigcup_{t\in L_f}E_t(\mathbf A,\mathbf B;\bar x),\\
+        \mathcal R_f(\mathbf A,\mathbf B;\bar x)
+          &=\bigcup_{t\in R_f}E_t(\mathbf A,\mathbf B;\bar x).
+        \end{aligned}
+        \]
+        These abbreviations denote sets of surreal values: the chosen option-term sets and the coordinate option sets are sets.
+        Provided that the canonical evaluations exist and satisfy the \textbf{order condition}
+        \[
+        \mathcal L_f(\mathbf L_{\bar x},\mathbf R_{\bar x};\bar x)
+        <\mathcal R_f(\mathbf L_{\bar x},\mathbf R_{\bar x};\bar x),
+        \]
+        put
+        \[
+        f(\bar x)=
+        \game{\mathcal L_f(\mathbf L_{\bar x},\mathbf R_{\bar x};\bar x)}
+             {\mathcal R_f(\mathbf L_{\bar x},\mathbf R_{\bar x};\bar x)}.
+        \]
+        Here $\mathbf L_{\bar x}=(L_{x_i})_{i=1}^n$ and $\mathbf R_{\bar x}=(R_{x_i})_{i=1}^n$ are the coordinate families; they are not the full Cartesian-product tuple option sets.
+
+        \item Once this recursion defines the total Class function $f$, impose \textbf{betweenness and output cofinality}.%
+        \index{cofinality condition}\label{genetic:output-cofinality}
+        Fix arbitrary coordinatewise set representations $x_i=\game{A_i}{B_i}$, and put
+        \[
+        a=f(\bar x),\qquad
+        U=\mathcal L_f(\mathbf A,\mathbf B;\bar x),\qquad
+        V=\mathcal R_f(\mathbf A,\mathbf B;\bar x).
+        \]
+        Write $C^-(a),C^+(a)$ for the canonical initial-segment options of the single surreal number $a$.
+        Require separately
+        \begin{equation}\label{genetic:output-betweenness}
+        U<a<V
+        \end{equation}
+        and
+        \begin{equation}\label{genetic:canonical-output-cofinality}
+        \begin{aligned}
+        &\forall\ell\in C^-(a)\ \exists u\in U\quad \ell\le u,\\
+        &\forall r\in C^+(a)\ \exists v\in V\quad v\le r.
+        \end{aligned}
+        \end{equation}
+        Both conditions refer to the evaluated output sets, not just to coordinate inequalities.
+        Arbitrary representations need not consist of simplicity predecessors; their evaluation here is performed after the canonical construction has defined $f$ globally.
+
+        The corrected predicate for an ambient weak tuple bracket is
+        \begin{equation}\label{genetic:ambient-tuple-bracket}
+        \left(\bigwedge_{i=1}^n y_i\le x_i\le z_i\right)
+        \land\left(\bigvee_{i=1}^n y_i<x_i<z_i\right).
+        \end{equation}
+        This bracket alone does not make every substitution admissible.
+        A used Left slot requires $y_i<x_i$, and a used Right slot requires $x_i<z_i$.
+        An unchanged coordinate may be a current argument, but cannot be used as a strict predecessor slot.
+        In particular, the ambient bracket does not replace \eqref{genetic:output-betweenness} or \eqref{genetic:canonical-output-cofinality}, and is not an extra restriction on evaluating terms when one coordinate option side is empty.
+
+        Since $a=\game{C^-(a)}{C^+(a)}$, the two output conditions give
+        \[
+        \game{U}{V}=f(\bar x)
+        \]
+        by Gonshor's cofinality theorem \cite[Theorem~2.6, p.~10]{Gonshor}.
+        Thus this formulation gives representation independence of the value.
+        Conversely, when $\game{U}{V}=a$, betweenness and cofinality in this canonical output cut follow from the cut inequalities and inverse cofinality \cite[Theorem~2.9, p.~12]{Gonshor}.
+        % Gonshor full local scan: printed pp. 9--12 / PDF pp. 18--21;
+        % the definition and Theorems 2.6 and 2.9 were checked visually.
+        This does not assert mutual cofinality of arbitrary output presentations, nor prove the conditions for every proposed genetic construction.
+        The stronger comparison of arbitrary output families in the earlier uniformity definition requires separate verification.
+    \end{enumerate}
+    Then $f\in\mathfrak{G}$.
+\end{itemize}
+Finally, without loss of generality, we may omit $\bar{(-)}$ when describing arbitrary genetic functions, unless necessary.
+\end{defn}
+
+\noindent\textbf{Two examples of the argument rule.}
+For multiplication write
+\[
+ p(u,v)=M(u,y)+M(x,v)-M(u,v).
+\]
+The Left terms are $p(x^L,y^L)$ and $p(x^R,y^R)$, and the Right terms are $p(x^L,y^R)$ and $p(x^R,y^L)$.
+Here the superscripts denote formal slots.
+The first two calls in $p$ each retain one current coordinate.
+The third changes both.
+All three calls belong to $C_M^2$ for each indicated substitution.
+This illustrates the recursive presentation of an operation already available as a polynomial.
+
+For $\Omega(x)=\omega^x$, the Left terms are $0$ and $k\Omega(v)$, and the Right terms are $2^{-k}\Omega(w)$, where $0<k<\omega$.
+Only the two unary calls occur.
+The constant Left term survives even when both option sets are empty.
+In both examples the coefficient expressions give option terms by taking $c_2=0$ with an earlier identity operation and a constant argument.
+
+\begin{rem}
+The evaluated cuts in Theorem~\ref{counterexamplerss} are both separated.
+They have different simplest members, so separation alone cannot establish uniformity.
+\end{rem}
+\begin{theorem}\label{equivuniformity}
+Fix a number presentation by the preceding rules with total canonical recursion $f$ and defined term evaluations on all admitted assignments.
+For each tuple $\bar a$ and each coordinatewise set representation $\mathcal D$ of it, put
+\[
+ U=\bigcup_{t\in L_f}E_t(\mathcal D;\bar a),\qquad
+ V=\bigcup_{t\in R_f}E_t(\mathcal D;\bar a),
+\]
+where $E_t$ ranges only over assignments to the slots of $t$.
+The output has value $b=f(\bar a)$ on every such representation if and only if on each one $U<b<V$, $U$ is cofinal in $C^-(b)$ and $V$ is coinitial in $C^+(b)$.
+\end{theorem}
+\begin{proof}
+The two unions are sets by replacement and union.
+If $\game{U}{V}=b$, the cut inequalities give betweenness.
+Each canonical Left option of $b$ must be at most some member of $U$, since otherwise that simpler option would separate $U$ and $V$.
+The Right argument is dual.
+Conversely, a simpler separator of $U,V$ would separate the canonical sides of $b$ by the two domination conditions, which is impossible.
+This is the scalar argument of \cite[Theorems~2.6 and~2.9]{Gonshor} applied to the output.
+\end{proof}
+
+\begin{readerNote}
+Uniformity here means that each evaluated cut has the same simplest member.
+For two presentations of an input we require $U\mid V=U'\mid V'$.
+Their realization intervals may differ.
+Gonshor's cofinality and inverse cofinality theorems certify the value by comparison with its canonical options \cite[Theorems~2.6 and~2.9]{Gonshor}.
+\end{readerNote}
+
+\begin{rem}
+The published equivalence compared the evaluated families with those obtained on the canonical \emph{input}.
+That comparison is stronger when added to the value test.
+Take the sole Left term $-v^2-1$ and no Right terms.
+All Left values are negative, so even when the Left side is empty the result is $0$.
+The two input presentations $\game{0}{1}=\game{1/4}{3/4}=1/2$ give Left sets $\{-1\}$ and $\{-17/16\}$, respectively.
+The latter is not cofinal in the former.
+This concerns one presentation.
+The same constant function also has the empty presentation.
+For composition on numbers one needs the correct inner values and the outer value test on their supplied cuts.
+The birthday induction uses just the canonical evaluations.
+\end{rem}
+\begin{rem}
+While the construction above concerns a ring of genetic functions closed under composition, if we relax our requirement to study entire functions, we can provide definitions of partial genetic functions, such as $\frac{1}{x}$ or $\log (x)$ whose images lie in the surreal numbers by way of genetic formula and by stipulating that we are to ignore options, such as when division by zero occurs.
+For example, we can define $y$ to be the multiplicative inverse\index{multiplicative inverse,division} of $x$ whenever $x>0$ (and similarly, whenever $x<0$) by
+\[y=\game{0,\cfrac{1+(x^R-x)y^L}{x^R},\cfrac{1+(x^L-x)y^R}{x^L}}{\cfrac{1+(x^L-x)y^L}{x^L},\cfrac{1+(x^R-x)y^R}{x^R}}.\]
+This construction requires that we have $x^L$ range over all positive elements of $x$, and with the reciprocals of $x^L,x^R$ recursively defined, along with the $y^L,y^R$, the definition of $y$ is recursive with the closure formed by iteratively feeding the options constructed at each stage back into the definition.
+This construction, from \cite{ONAG} and \cite{CGT}, differs only slightly from the construction in \cite{Gonshor}, where inverses are defined with respect to successive approximations of the left and right options of $y$.\\ %This takes the form.\\
+It is important to note that if we are to define these options in the Class of partizan games, the multiplicative inverse is still not defined at 0.
+It is of great importance to find conditions for genetic formulas under which a partial function maximally defined with respect to the surreals so that its range lies in the surreals, can be extended to an entire function on the surreals such that complements of the domain of the function are mapped to some non-surreal partizan game.
+\end{rem}
+We record some consequences and limitations of the genetic constructions discussed in \cite{R-SS}.
+\begin{lem}\label{basicgenefacts}
+\begin{enumerate}
+    \item For $\mathfrak{S}\subset \mathscr{G}$, the Class of single variable genetic functions is closed under addition, multiplication and composition, so in particular all polynomial functions with surreal coefficients are genetic.
+    \item Given explicit restrictions on domain, rational polynomial functions are also genetic given the genetic definition of $f(x)=\frac{1}{x}$.
+    \item A limit ordinal index alone does not ensure that a power series defines an entire function.
+    At \(x=1\) every term of \(\sum_{n<\omega}x^n\) contributes to the unit monomial, so the family is not summable in normal form.
+    Nor do the partial sums converge in the order topology, since successive sums differ by \(1\).
+    \item Genetic functions are not necessarily continuous: for example the unit step function\index{step function} \[f(x)=\left\{\begin{matrix}0 & x<0\\ 1& x\ge 0\end{matrix}\right.\]
+    has the following\footnote{This step function relies completely on simplicity to assign the values to 0 and 1 respectively.}\footnote{The uniformity of this definition is not proven in \cite{R-SS}, but can be checked readily by the uniformity of the left option, e.g. that the rational function $\frac{x}{1+x^2}$ is an entire genetic function, and that the right options are vacuously uniform.} genetic construction:
+    \[f(x):=\game{\cfrac{x}{1+x^2}}{}.\]
+\end{enumerate}
+\end{lem}
+For a power series one must specify the powers, the domain and the summation rule.
+Even where the sum exists, it remains to show that the resulting function admits a genetic presentation.
+We leave this question open in general.\par In fact, genetic functions can be everywhere discontinuous:
+\begin{corollary}\label{omegadisc}
+$\omega$ is discontinuous everywhere with respect to the standard order topology.
+\end{corollary}
+\begin{proof}
+Fix $x\in\sur$ and put $\epsilon=\omega^x>0$.
+Given any surreal $\delta>0$, take $y=x+\delta/2$.
+Then $0<|x-y|=\delta/2<\delta$.
+Since $x<y$, Gonshor's Theorem~5.2 \cite[pp.~55--56]{Gonshor} gives $\omega^y>2\omega^x$.
+Hence
+\[
+ |\omega^y-\omega^x|=\omega^y-\omega^x>\omega^x=\epsilon.
+\]
+Thus the omega map is discontinuous at $x$.
+\end{proof}
+There is an immediate tension given the construction of genetic functions above with the previous construction of the genetic operations of addition, multiplication, and negation from the literature \cite{ONAG,Gonshor} et al, as these operations are used to define the Ring operations that characterize the surreal numbers, while also being claimed to be surreal functions proper in the sense of \cite{R-SS}.
+We resolve this tension as follows:
+\begin{defn}
+Given genetic functions $f$ and $g$ of arity $n$, $f$ is \textbf{$\le_s$-minimal}\index{s-minimal}\index{$\le_s$-minimal} relative to $g$ if for all $\bar{x}\in\sur^n$ such that $f(\bar{x})\ne g(\bar{x})$, we have $f(\bar{x})<_sg(\bar{x})$.
+Here $=_s$ denotes equality in the simplicity partial order.
+Given a family $\mathcal F$ of genetic functions of arity $n$, we say that $f\in\mathcal F$ is \textbf{$\le_s$-minimal in $\mathcal F$} if there is no $g\in\mathcal F$ satisfying both
+\[
+  \exists\bar x\in\sur^n\;\;g(\bar x)\ne f(\bar x)
+  \qquad\text{and}\qquad
+  \forall\bar x\in\sur^n\;\;
+  \bigl(g(\bar x)\ne f(\bar x)\implies g(\bar x)<_s f(\bar x)\bigr).
+\]
+A family may have several mutually incomparable minimal elements.
+\end{defn}
+Addition is a minimal element among binary genetic functions strictly increasing in each argument.
+Multiplication is a minimal element among binary genetic functions $g$ satisfying $g(x,y)+g(x',y')>g(x',y)+g(x,y')$ whenever $x'<x$ and $y'<y$.
+Similarly, the omega map is a minimal element among unary genetic functions $g$ satisfying $g(x)>n g(x')$ whenever $x'<x$ and $n\in\N$ (including zero).\\
+The tension noted above is obviated by first recognizing that every genetic function is an $\le_s$\emph{-minimal function} whose Left and Right options satisfy a theory for the corresponding function symbol. %The tension between the Ring operations found in \cite{ONAG,Gonshor} and with the following proposition:
+Then, the following proposition verifies that introducing new functions symbols to handle addition, negation, and multiplication will be equivalent to the Ring operations defined in \cite{ONAG,Gonshor}. 
+\begin{prop}\label{GenRing}
+The Ring operations $+,\cdot,$ and $-$ are genetic functions in the sense of \cite{R-SS}.
+Specifically, we identify addition with $\sigma(x,y)$, multiplication with $\mu(x,y)$, and negation with $\nu(x)$, and show that their construction in \cite{Gonshor} agrees with their construction in \cite{R-SS}.
+That is, $S=\{id\}=\{id,\nu,\sigma,\mu\}$.
+\end{prop}
+\begin{proof}
+The coefficient and option Rings in Definition~\ref{geneticfunctions} use the ambient surreal arithmetic.
+We select explicit affine representatives for the three constructions.
+The displayed finite families are generating sets; the proposition's final equality refers to the Classes they generate.
+Evaluate each term using only the predecessor slots occurring in that representative, as in \eqref{genetic:termwise-options}, with arity $1$ for negation and arity $2$ for addition and multiplication.
+Thus an absent slot imposes no choice, and an empty used slot contributes no value.
+The selected term sets are finite, and their evaluated option sets are sets.
+
+For these constructions the predecessor indeterminates are coefficient parameters, with parameter Rings
+\[
+ K_0=\Z[v,w]\quad(n=1),\qquad
+ K_0=\Z[v_1,v_2,w_1,w_2]\quad(n=2).
+\]
+Each selected coefficient polynomial is evaluated using only the predecessor parameters it contains, giving an element of the ambient field $\sur\subseteq K$.
+The following affine calculations apply to every such assignment.
+With $h=id$, $c_2=1$ and $c_3=0$, the affine stage admits
+\[
+ c_1+A\bar x,\qquad A\in K^{1\times n}.
+\]
+Constant terms are obtained by taking $c_2=0$.
+These observations verify membership of each selected representative in the existing option Ring.
+
+\begin{itemize}
+\item[\underline{Negation}] Start with $S=\{id\}$ and adjoin $\nu$ using
+\[
+ L_\nu=\{-w\},\qquad R_\nu=\{-v\}.
+\]
+These are constant affine terms with coefficients in $K$.
+If $x=\game{A}{B}$ is any set representation, their evaluated cut is
+\[
+ \game{\{-b:b\in B\}}{\{-a:a\in A\}}=-x.
+\]
+Sign reversal preserves simplicity and reverses order, so the cut has strict betweenness and is cofinal in the canonical cut of $-x$ \cite[Theorems~2.6, 2.9 and~3.3, pp.~10, 12 and~16]{Gonshor}.
+Hence $\nu(x)=-x$.
+Its usual recursive notation $\game{\nu(x^R)}{\nu(x^L)}$ agrees with these selected representatives.
+
+\item[\underline{Addition}] Start with $S=\{id\}$ and adjoin $\sigma$ using the affine terms
+\[
+ \begin{aligned}
+ L_\sigma&=\{v_1+y,\ x+v_2\},\\
+ R_\sigma&=\{w_1+y,\ x+w_2\}.
+ \end{aligned}
+\]
+For example, $v_1+y$ is obtained with $c_1=v_1$ and $A=(0,1)$; $x+v_2$ uses $c_1=v_2$ and $A=(1,0)$.
+The Right terms are obtained with $w_1,w_2$ in place of $v_1,v_2$.
+Termwise evaluation gives exactly
+\[
+ \sigma(x,y)=\game{x^L+y,\ x+y^L}{x^R+y,\ x+y^R}.
+\]
+Gonshor's addition definition and uniformity theorem identify this cut with $x+y$ for arbitrary coordinatewise set representations \cite[Definition, p.~13, and Theorem~3.2, p.~15]{Gonshor}.
+The recursive expressions $\sigma(x^L,y)$, $\sigma(x,y^L)$ and their Right counterparts therefore agree with the selected affine representatives.
+
+\item[\underline{Multiplication}] Use the previously available generators $S=\{id,\sigma,\nu\}$, with addition and negation now identified with $\sigma$ and $\nu$, and adjoin $\mu$.
+For predecessor parameters $a,b$, put
+\[
+ T(a,b;x,y)=ay+xb-ab.
+\]
+This is an allowed affine term: take
+\[
+ h=id,\qquad c_1=-ab,\qquad c_2=1,\qquad
+ A=(b,a),\qquad c_3=0.
+\]
+Choose the four representatives
+\[
+ \begin{aligned}
+ L_\mu&=\{T(v_1,v_2;x,y),\ T(w_1,w_2;x,y)\},\\
+ R_\mu&=\{T(v_1,w_2;x,y),\ T(w_1,v_2;x,y)\}.
+ \end{aligned}
+\]
+Their predecessor-slot sets are respectively $\{v_1,v_2\}$, $\{w_1,w_2\}$, $\{v_1,w_2\}$ and $\{w_1,v_2\}$.
+Termwise substitution therefore gives the standard multiplication cut.
+Its strict betweenness follows from
+\[
+ xy-T(a,b;x,y)=(x-a)(y-b):
+\]
+same-side predecessors give Left options, and mixed-side predecessors give Right options.
+Gonshor's multiplication definition and uniformity theorem show that this cut equals $xy$ for arbitrary coordinatewise set representations \cite[Definition, p.~17, and Theorem~3.5, pp.~18--19]{Gonshor}.
+Thus $\mu(x,y)=xy$.
+In particular,
+\[
+ T(a,b;x,y)=\mu(a,y)+\mu(x,b)-\mu(a,b).
+\]
+This justifies the recursive notation for all four options, including the two distinct mixed Right options.
+For canonical predecessors, every recursive call in this shorthand strictly decreases the natural sum of the component lengths; arbitrary representations are evaluated after $\mu$ has been defined globally.
+The selected affine representatives already establish their admission into the option Ring.
+\end{itemize}
+
+For each of the three constructions, the arithmetic cut identity gives strict betweenness.
+Inverse cofinality then gives cofinality in the canonical output cut \cite[Theorem~2.9, p.~12]{Gonshor}, exactly as required by \eqref{genetic:canonical-output-cofinality}.
+Empty option sides are handled by the specified term supports.
+Hence these constructions agree with ordinary negation, addition and multiplication, and adjoining their function symbols leaves the generated Class unchanged.
+\end{proof}
+\begin{rem}
+We have shown that introducing new function symbols $\sigma,\mu,\nu$ to handle the Ring structure will agree with the ordinary construction of the surreal numbers.
+We could also redefine genetic functions as being built first with respect to the Ring operations, and then for new function symbols.
+In any case, one major goal of this dissertation is to understand the substructures of the surreal numbers that are closed under some subring of genetic functions.
+This in turn requires that at a minimum we include addition and multiplication as generating functions.
+\end{rem}
+\begin{corollary}\label{cor:sum-negation-calls}
+For $n\ge2$ write $\bar x[i:u]$ for replacement of coordinate $i$ by $u$.
+The respective recursions
+\[
+ \begin{aligned}
+ F(\bar x)&=\game{\{F(\bar x[i:u]):i\le n,\ u\in L_{x_i}\}}
+                       {\{F(\bar x[i:v]):i\le n,\ v\in R_{x_i}\}},\\
+ N(x)&=\game{\{N(v):v\in R_x\}}{\{N(u):u\in L_x\}}
+ \end{aligned}
+\]
+give $\sum_{i=1}^n x_i$ and $-x$.
+Indices start at one.
+\end{corollary}
+\begin{proof}
+On canonical inputs the natural sum of birthdays strictly decreases.
+Substitution of the earlier sums gives the cut for addition of $n$ summands, by iterating the binary addition rule.
+Each term needs only the indicated slot.
+For negation the earlier values give $-v<-x$ and $-x<-u$ on their respective sides, exactly the negation cut.
+Both empty sides give zero.
+This proves the identities by induction.
+The arithmetic cuts remain valid for arbitrary input presentations by the uniformity of addition and negation.
+\end{proof}

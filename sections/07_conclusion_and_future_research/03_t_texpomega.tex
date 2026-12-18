@@ -1,0 +1,165 @@
+\subsection{$T_{\exp,\omega}$}\label{Texpomega}
+We work in the signature $\lang=\{0,1,+,-,\times,\exp,\omega,<\}$.
+Write $W(t)=\omega^t$ for the interpretation of the omega map.
+For a nonzero surreal $x$, the leading Conway exponent $a=\operatorname{ind}(x)$ is the unique exponent for which $W(a)$ belongs to the Archimedean class of $|x|$.
+We can recover $a$ without quantifying over standard natural numbers.
+Consider the universal formula
+\[
+ \psi(x,y)\ \equiv\ x\ne0\ \land\ \forall t\,
+ \bigl((t<y\to W(t)<|x|)\land(y<t\to |x|<W(t))\bigr).
+\]
+Here $u<|x|$ abbreviates $u<x\lor u<-x$, and $|x|<u$ abbreviates $x<u\land -x<u$.
+At $t=y$ neither implication imposes a bound.
+For example, $\operatorname{ind}(-2\omega)=1$ although $2\omega>W(1)$.
+
+Choose a positive integer $m$ with $W(a)/m\le |x|\le mW(a)$.
+If $t<a$ then $mW(t)<W(a)$, and if $a<t$ then $mW(a)<W(t)$ \cite[Theorems~5.1--5.4, pp.~54--58]{Gonshor}.
+Thus $\psi(x,a)$.
+If both $y$ and $y'$ satisfied the formula with $y<y'$, any $t$ strictly between them would give $|x|<W(t)<|x|$.
+This proves uniqueness.
+
+Since $W(a+b)=W(a)W(b)$, multiplying the bounds for two nonzero inputs gives $\operatorname{ind}(xz)=\operatorname{ind}(x)+ \operatorname{ind}(z)$.
+If also $x+z\ne0$, the triangle inequality bounds $|x+z|$ by a finite multiple of the larger leading monomial.
+Hence
+\[
+ \operatorname{ind}(x+z)\le
+ \max\{\operatorname{ind}(x),\operatorname{ind}(z)\}.
+\]
+Thus $v=-\operatorname{ind}$ is an additive valuation on nonzero inputs.
+Every exponent occurs since $\operatorname{ind}(W(a))=a$.
+
+We can locate the witness in a whole tree.
+The simplest positive representative $W(a)$ is an initial segment of $|x|$ \cite[remark on p.~55]{Gonshor}.
+Using the length bounds for the omega map \cite[Lemma~4.1, p.~181]{vdDEhr00}, we obtain
+\[
+ \iota(a)\le\iota(W(a))\le\iota(|x|)=\iota(x).
+\]
+If $\alpha$ is an epsilon number and $x\in\sur(\alpha)$, then $a\in\sur(\alpha)$.
+For $t\in\sur(\alpha)$ we also have $\iota(W(t))\le\omega^{\iota(t)}<\alpha$.
+With the induced operations on this field \cite[Proposition~4.7 and Remark~(2), p.~183]{vdDEhr00}, the same comparisons hold and the midpoint of two candidates is available.
+Thus the graph agrees on shared inputs in any two such trees.
+This proves witness preservation for this formula alone.
+
+In the \hyperref[par:genetic-diagrams]{atomic diagram}, $W(c_t)=c_{W(t)}$ records a graph point.
+For $a=\operatorname{ind}(x)$, $\psi(c_x,c_a)$ belongs to the elementary diagram.
+Its separate comparisons at named $t$ cannot by themselves test new points of an extension.
+Adding a predicate defined by $\psi$ would make the graph atomic, with a negative row at zero.
+
+For $x\ne0$ the two comparisons are equivalently
+\[
+ \forall r>0\qquad W(-r)<|x|W(-y)<W(r).
+\]
+Indeed, take $t=y-r$ and $t=y+r$ and multiply by $W(-y)$.
+Conversely, take $r=y-t$ or $r=t-y$ and multiply by $W(y)$.
+For positive surreal $x$ the single shift $-a$ therefore works for every tolerance in item~(12) below.
+
+Density gives uniqueness in any ordered field expansion.
+For totality on nonzero inputs we consider $T_{\exp,\omega}+\tau$, where
+\[
+ \tau\ \equiv\ \forall x\,\exists y\,(x\ne0\to\psi(x,y)).
+\]
+Expanding $\psi$ gives the prefix $\forall\exists\forall$.
+We leave recovery of a $\forall\exists$ axiomatization in the same language to \hyperref[addendum:exponent-totality]{future work} in Section~\ref{addendum:witness-complexity}.
+
+The following proposal draws on the properties of the omega map and exponential in Chapters~5 and~10 of \cite{Gonshor}, summarized in Section~\ref{additionalgeneticfunctions}.
+\begin{defn}
+Let $T_{\exp,\omega}$ be axiomatized by the following axioms:
+\begin{enumerate}
+    \item $\cat{RCF}$
+    \item $\forall x\forall y, \exp(x+y)=\exp(x)\exp(y)\land \exp(x)>0\land \exp(x)>x\land ((x<y)\rightarrow(\exp(x)<\exp(y))$;
+    \item $\forall x \exists y, x>0\rightarrow \exp(y)=x$;
+    \item $\exp(0)=\omega(0)=1$, 
+    \item for all $n$, $\forall x, x>n\rightarrow \exp(x)>x^n$;
+    \item $\forall x \forall y, \omega(x+y)=\omega(x)\omega(y)\land ((x<y)\rightarrow \omega(x)<\omega(y)$;
+    \item $\exists x, \omega(x)=x$;
+    \item for all $n$, $\forall x, x>0\rightarrow \omega(x)> n$;
+    \item for all n, $\forall x\forall y, x<y\rightarrow \omega(x)n<\omega(y)$;
+    \item $\forall x \exists y \exists z, x=\omega(x)\rightarrow y<x<z\land (y=\omega(y)\land z=\omega(z))$;
+    \item $\forall x \exists y, x>0 \rightarrow x\omega(y)<\omega(1)$;
+    \item $\forall x\forall y\exists z, x>0\land y > 0 \rightarrow \omega(-y)<x\omega(z)<\omega(y)$
+    \item $\forall x \exists y \exists z, \omega(x)=x\rightarrow (y<x<z \land y=\omega(y)\land z=\omega(z))$;
+    \item $\forall x, \exists y,x>0\rightarrow \exp(\omega(x))=\omega(\omega(y))$;
+    \item $\forall x\,\forall y\, \bigl((-1<y<0\land W(y)<x<1) \longrightarrow \exp(W(x))=W(W(x))\bigr)$;
+    \item Include every atomic or negated atomic sentence on closed $\lang$-terms true in $\sur(\epsilon_0)$ with the induced $\lang$-structure.
+    This ground diagram adds no new names.
+    In particular,
+    \[
+      \exp(W(1))=W(W(1)),\qquad \exp(W(W(-1)))=W(1),
+    \]
+    and $\exp(W(\alpha))=W(W(\alpha))$ for every ordinal $0<\alpha<\epsilon_0$, using the closed terms described below.
+    \item for every $\alpha\in \epsilon_0$, $\forall x, 1\le x\le \alpha\rightarrow \exp(\omega(x))=\omega(\omega(x))$.
+\end{enumerate}
+\end{defn}
+
+\noindent\textit{Justification of (15) in the surreal numbers.}
+Suppose $-1<y<0$ and $W(y)<x<1$.
+For every positive integer $n$,
+\[
+ 0<n/\omega=nW(-1)<W(y)<x<1
+\]
+by \cite[Theorems~5.2 and~5.4, pp.~55--58]{Gonshor}.
+Since $1$ is an ordinal below $\epsilon_0$, Theorem~10.20(1) of \cite[pp.~188--189]{Gonshor} gives $g(x)=x$.
+As $x>0$, Theorem~10.11 of \cite[pp.~169--170]{Gonshor} yields $\exp(W(x))=W(W(g(x)))=W(W(x))$.
+
+\begin{rem}
+In the order topology of the underlying field $K$, the exponential is continuous and the omega map is everywhere discontinuous.
+Writing $E(x)=\exp(x)$ and $W(x)=\omega^x$, we obtain the following two $\forall\exists$ consequences of the preceding axioms.
+
+By (2) and (3), $E$ is an order isomorphism from $K$ onto $K_{>0}$, so it is continuous.
+Hence
+\[
+ \forall x\ \forall s>0\ \exists t>0\
+ \bigl(E(x)-s<E(x-t)\ \land\ E(x+t)<E(x)+s\bigr).
+\]
+Indeed, take $t$ to be half a continuity radius at $x$ for tolerance $s$.
+Conversely, since $E$ is increasing, the two endpoint bounds give $|E(y)-E(x)|<s$ whenever $|y-x|<t$.
+
+For the omega map we have
+\[
+ \forall x\ \forall t>0\ \exists y\
+ \bigl(x<y<x+t\ \land\ 2W(x)<W(y)\bigr).
+\]
+Take $y=x+t/2$ and apply (9) with $n=2$.
+By (4) and (6), $W$ is increasing, $W(0)=1$ and $W(x)W(-x)=1$, so $W(x)>0$ for every $x$.
+Thus $|W(y)-W(x)|>W(x)$ for the chosen $y$, with the same positive output tolerance $W(x)$ for every $t>0$.
+\end{rem}
+
+\noindent\textit{The ground diagram and the ordinal bounds in (16)--(17).}
+The first epsilon tree is a field closed under $W$ and $E$ \cite[Proposition~4.7, Remark~(2) and Corollary~5.5, pp.~183, 187]{vdDEhr00}.
+By induction on closed terms their values there agree with their surreal values.
+Equality and order are induced, so the same holds for atomic sentences and their negations.
+This argument uses only closure and agreement of the operations.
+Item~(16) restricts the atomic diagram to closed terms without fresh names.
+It determines their tables up to isomorphism without assuming $\sur(\epsilon_0)$ satisfies the other axioms.
+
+Starting with $0$, write each nonzero ordinal $\alpha<\epsilon_0$ as a finite sum of powers of $\omega$ in decreasing order of exponent, repeating powers according to their coefficients.
+Each exponent is strictly below $\alpha$.
+Recursively name it and apply $W$ \cite[Theorem~5.4(c), pp.~57--58]{Gonshor}.
+In this order the natural sum agrees with the ordinal sum, so surreal addition gives the required term for $\alpha$.
+Negation then gives a term for $-\alpha$.
+
+For $x>0$, Gonshor's identity $E(W(x))=W(W(g(x)))$ gives
+\[
+ E(W(x))=W(W(x))\quad\Longleftrightarrow\quad g(x)=x
+\]
+by injectivity of $W$.
+The special values in (16) follow from $g(1)=1$ and $g(W(-1))=0$, since $W(-1)=1/\omega>0$ \cite[Theorem~10.11 and examples, pp.~169--170]{Gonshor}.
+For $x\le0$ we have $0<W(x)\le1$, whence $E(W(x))\le e<\omega<W(W(x))$.
+
+Every positive ordinal below $\epsilon_0$ is fixed by $g$.
+More generally, $g(x)=x$ whenever $1\le x\le\alpha$ for an ordinal $\alpha<\epsilon_0$ \cite[Theorems~10.14 and~10.17, pp.~176, 181]{Gonshor}.
+This proves (17), whose interval is empty for $\alpha=0$.
+The ordinal upper bound matters.
+In the surreal field, $\epsilon_0-1$ exceeds every ordinal below $\epsilon_0$, since $\alpha+1<\epsilon_0$ for each such ordinal.
+Yet $g(\epsilon_0-1)>\epsilon_0-1$ \cite[note following Theorem~10.17, p.~181]{Gonshor}.
+
+For more on $\exp$ and $\omega$ see \cite{BKMM02}.
+%WHY THIS THEORY IS LIKELY MODEL-COMPLETE}
+%\subsection{The Product Lemma}
+%\textcolor{red}{To Do: summarize outstanding obstruction; products with no reduction but reduction on individual arguments}
+%\subsection{Set-theoretic applications $\backpropto$}
+% forcing with the $\backpropto$ relation, and applications of the compression scheme implied by $\backpropto$
+%\subsection{Fuzzy functions, Forking and Dividing}
+%\subsection{Characteristic p generalizations of surreal numbers and functions}
+%\textcolor{red}{TO DO: Characteristic p $On_p$ and genetic functions in that setting, potentially relating ordinal primes as a scaffold for field properties}
+\pagebreak

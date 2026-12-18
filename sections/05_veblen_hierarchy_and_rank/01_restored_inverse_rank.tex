@@ -1,0 +1,110 @@
+% Restoration R02, main.tex lines 3128--3157, accepted pp. 179--181.
+% B092. Lemma 14 and its examples revised 2026-12-16.
+\paragraph{Ranks of inverses.}
+Suppose $f$ maps $\sur$ bijectively onto a Class $B$.
+For $y\in B$ the birthday of $f^{-1}(y)$ is the least birthday of a witness to $f(x)=y$.
+Which trees contain these witnesses?
+
+Write $K_\alpha=\sur(\alpha)$.
+For a unary function $r$ on a Class $D\subseteq\sur$ we restrict the input of each rank test to $D$.
+Thus
+\[
+ VR_D(r,\gamma)=\min\{a:
+ r[D\cap K_{\epsilon_\gamma}]\subseteq K_{\varphi_{a+1}(\gamma)}\}.
+\]
+For $BVR_D$ the preservation test at $(a,\gamma)$ is $r[D\cap K_\alpha]\subseteq K_\alpha$ with $\alpha=\varphi_{a+1}(\gamma)$.
+We retain the tail condition for partial $BVR_D$ and take the same global suprema as before.
+Equivalently, extend $r$ by zero off $D$ for these tests, since every tested output tree contains zero.
+This convention requires no genetic presentation of the extension.
+We omit $D$ when the domain is clear.
+
+\begin{lem}[Preimages]\label{inversevr}
+Let $f:\sur\to B$ be a bijection with inverse $r:B\to\sur$.
+For all ordinals $a,\gamma$,
+\[
+ VR_B(r,\gamma)\le a
+ \quad\Longleftrightarrow\quad
+ B\cap K_{\epsilon_\gamma}\subseteq f[K_{\varphi_{a+1}(\gamma)}].
+\]
+Moreover, $BVR_B(r)\le a$ if and only if $B\cap K_\alpha\subseteq f[K_\alpha]$ for every $\alpha=\varphi_{a+1}(\gamma)$.
+In particular,
+\[
+ VR(f)=VR_B(r)=0
+ \quad\Longleftrightarrow\quad
+ f[K_{\epsilon_\gamma}]=B\cap K_{\epsilon_\gamma}
+ \quad\text{for every }\gamma.
+\]
+The same equivalence holds with both ranks replaced by $BVR$.
+\end{lem}
+\begin{proof}
+For any heights $\beta,V$ we have
+\[
+ r[B\cap K_\beta]\subseteq K_V
+ \quad\Longleftrightarrow\quad B\cap K_\beta\subseteq f[K_V].
+\]
+Indeed, for $y\in B\cap K_\beta$, if $r(y)\in K_V$ then $f(r(y))=y$.
+Conversely, if $y=f(x)$ with $x\in K_V$, then $r(y)=x\in K_V$.
+Take $\beta=\epsilon_\gamma$ and $V=\varphi_{a+1}(\gamma)$ for $VR$.
+For global $BVR$ take $\beta=V=\varphi_{a+1}(\gamma)$ for every $\gamma$ and use the global preservation characterization.
+At level zero the forward test gives the opposite inclusion $f[K_{\epsilon_\gamma}]\subseteq B\cap K_{\epsilon_\gamma}$, so together the two tests give equality.
+\end{proof}
+
+There is a diagram reading of the preservation test.
+On $K_\alpha$ use the relation $R_f$ given by the trace of the ambient graph.
+For each $y\in B\cap K_\alpha$, the inverse stays in $K_\alpha$ exactly when some $x\in K_\alpha$ gives a positive atomic entry $R_f(c_x,c_y)$.
+Otherwise its entire column is negative in the atomic diagram on $K_\alpha$.
+Reversing the coordinates gives the inverse graph.
+The domain restriction to $B$ remains essential.
+See the \hyperref[par:genetic-diagrams]{diagram conventions}.
+
+\begin{rem}[A genetic permutation]
+The ranks of a function and its inverse can differ even when both are entire genetic functions.
+Put $E=\epsilon_0$ and include zero in $\mathbb N$.
+Let $p$ move each term of the following chain one place to the right, fixing every other surreal.
+Let $q$ move each term one place to the left, again fixing every other surreal.
+\[
+ \cdots\longrightarrow E+2\longrightarrow E+1\longrightarrow E
+ \longrightarrow 0\longrightarrow 1\longrightarrow 2\longrightarrow\cdots
+\]
+The two sequences $n$ and $E+n$ are disjoint.
+The arrows give $p(E)=0$, $p(n)=n+1$ and $p(E+n+1)=E+n$ for $n<\omega$, so $q=p^{-1}$.
+
+For any set $S$ of surreal numbers the cut
+\[
+ I_S(x)=\game{-(x-a)^2:a\in S}{}
+\]
+gives its characteristic function.
+Off $S$, zero is the simplest separator.
+On $S$, the maximum Left option is zero and the simplest separator is one.
+The Left terms are polynomials indexed by a set.
+They use no predecessor slots, so all presentations of $x$ give the same options.
+With $N=\mathbb N$, $N^+=N\setminus\{0\}$ and $E+A=\{E+n:n\in A\}$, the genetic terms are
+\[
+ \begin{aligned}
+ p(x)&=x+I_N(x)-E I_{\{E\}}(x)-I_{E+N^+}(x),\\
+ q(x)&=x-I_{N^+}(x)+E I_{\{0\}}(x)+I_{E+N}(x).
+ \end{aligned}
+\]
+Only the natural numbers on the chain have birthday below $E$.
+Thus $p[K_E]=K_E\setminus\{0\}$ and $q[K_E]=K_E\cup\{E\}$.
+Since $E<\varphi_2(0)$, we have $VR(q,0)=1$.
+Every later epsilon tree contains the entire chain and each permutation maps it onto itself.
+The same holds for every tree of height $\varphi_2(\gamma)$.
+Consequently
+\[
+ VR(p)=BVR(p)=0,\qquad VR(q)=BVR(q)=1.
+\]
+
+In the ordered field expanded by $p$ alone, $\exists y\,(p(y)=0)$ holds in $K_{\epsilon_1}$ and fails in $K_E$.
+The unique witness has birthday $E$.
+Here $E$ occurs in the presentation and is omitted from the language.
+Compare Proposition~\ref{prop:missed-zero}, where every chosen dependency preserves $K_E$.
+\end{rem}
+\begin{exmp}
+At each epsilon height $\alpha$, $\exp$ maps $K_\alpha$ onto its positive part.
+The forward and inverse tests follow from the closure of $K_\alpha$ under $\exp$ and under $\log$ on positive arguments \cite[Corollary~5.5, p.~187]{vdDEhr00}, read with \cite[p.~295]{vdDEhr01Erratum}.
+\end{exmp}
+\begin{exmp}
+The functions $h$ and $g$ of Section~\ref{explogg} likewise restrict to inverse bijections between $K_\alpha$ and its positive part at each epsilon height $\alpha$.
+Proposition~\ref{hvr0gvr0} gives the two birthday estimates.
+\end{exmp}
