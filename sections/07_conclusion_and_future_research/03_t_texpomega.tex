@@ -66,18 +66,18 @@ The following proposal draws on the properties of the omega map and exponential 
 Let $T_{\exp,\omega}$ be axiomatized by the following axioms:
 \begin{enumerate}
     \item $\cat{RCF}$
-    \item $\forall x\forall y, \exp(x+y)=\exp(x)\exp(y)\land \exp(x)>0\land \exp(x)>x\land ((x<y)\rightarrow(\exp(x)<\exp(y))$;
+    \item $\forall x\forall y, \exp(x+y)=\exp(x)\exp(y)\land \exp(x)>0\land \exp(x)>x\land ((x<y)\rightarrow(\exp(x)<\exp(y)))$;
     \item $\forall x \exists y, x>0\rightarrow \exp(y)=x$;
-    \item $\exp(0)=\omega(0)=1$, 
-    \item for all $n$, $\forall x, x>n\rightarrow \exp(x)>x^n$;
-    \item $\forall x \forall y, \omega(x+y)=\omega(x)\omega(y)\land ((x<y)\rightarrow \omega(x)<\omega(y)$;
+    \item $\exp(0)=\omega(0)=1$,
+    \item for every positive integer $n$, $\forall x, x>n^2\rightarrow \exp(x)>x^n$;
+    \item $\forall x \forall y, \omega(x+y)=\omega(x)\omega(y)\land ((x<y)\rightarrow \omega(x)<\omega(y))$;
     \item $\exists x, \omega(x)=x$;
     \item for all $n$, $\forall x, x>0\rightarrow \omega(x)> n$;
     \item for all n, $\forall x\forall y, x<y\rightarrow \omega(x)n<\omega(y)$;
     \item $\forall x \exists y \exists z, x=\omega(x)\rightarrow y<x<z\land (y=\omega(y)\land z=\omega(z))$;
     \item $\forall x \exists y, x>0 \rightarrow x\omega(y)<\omega(1)$;
     \item $\forall x\forall y\exists z, x>0\land y > 0 \rightarrow \omega(-y)<x\omega(z)<\omega(y)$
-    \item $\forall x \exists y \exists z, \omega(x)=x\rightarrow (y<x<z \land y=\omega(y)\land z=\omega(z))$;
+    \item Repeating (10) to preserve the numbering, $\forall x \exists y \exists z, \omega(x)=x\rightarrow (y<x<z \land y=\omega(y)\land z=\omega(z))$;
     \item $\forall x, \exists y,x>0\rightarrow \exp(\omega(x))=\omega(\omega(y))$;
     \item $\forall x\,\forall y\, \bigl((-1<y<0\land W(y)<x<1) \longrightarrow \exp(W(x))=W(W(x))\bigr)$;
     \item Include every atomic or negated atomic sentence on closed $\lang$-terms true in $\sur(\epsilon_0)$ with the induced $\lang$-structure.
@@ -152,6 +152,26 @@ This proves (17), whose interval is empty for $\alpha=0$.
 The ordinal upper bound matters.
 In the surreal field, $\epsilon_0-1$ exceeds every ordinal below $\epsilon_0$, since $\alpha+1<\epsilon_0$ for each such ordinal.
 Yet $g(\epsilon_0-1)>\epsilon_0-1$ \cite[note following Theorem~10.17, p.~181]{Gonshor}.
+
+\noindent\textit{The growth scheme and a set model.}
+For real \(x>0\), the maximum of \(\log(x)/\sqrt{x}\) is \(2/e<1\), attained at \(e^2\).
+If \(x>n^2\) and \(n\ge1\), then \(n\log x<n\sqrt{x}<x\).
+For each fixed \(n\) the resulting inequality in (5) transfers to every whole epsilon tree by \cite[Corollary~5.5, p.~187]{vdDEhr00}, read with \cite[p.~295]{vdDEhr01Erratum}.
+
+To see that all the requirements can hold together, start with \(T_0'=\epsilon_1\).
+Given an epsilon height \(T_i'\), consider the set of positive \(x\in\sur(T_i')\).
+Collect their leading exponents and the values \(g(x)\).
+For each fixed point \(x=W(x)\) there, write \(x=\epsilon_b\) with surreal index \(b\) and collect also \(\epsilon_{b-1}\) and \(\epsilon_{b+1}\) \cite[Theorems~9.1--9.3, pp.~122--124]{Gonshor}.
+By replacement choose the least epsilon height \(T_{i+1}'>T_i'\) strictly above all the collected birthdays.
+Then \(T=\sup_{i<\omega}T_i'\) is an epsilon number and \(\sur(T)\) is the union of these trees.
+
+The induced exponential field gives (1)--(5) and the omega map gives (6), (8) and (9) by \cite[Theorems~5.2--5.4]{Gonshor}.
+The fixed point \(\epsilon_0\) gives (7), and the two collected neighbours give (10) and (13).
+For (11) and (12) take the shift \(-\operatorname{ind}(x)\), which works for every positive tolerance by the leading term comparison.
+For (14) take \(y=g(x)\) by Theorem~10.11 of \cite{Gonshor}.
+The preceding arguments verify (15)--(17).
+This model also satisfies \(\tau\).
+Whether every model does so remains a separate question.
 
 For more on $\exp$ and $\omega$ see \cite{BKMM02}.
 %WHY THIS THEORY IS LIKELY MODEL-COMPLETE}

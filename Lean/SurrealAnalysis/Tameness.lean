@@ -7,3 +7,4 @@ import SurrealAnalysis.Tameness.Extended
 import SurrealAnalysis.Tameness.StrictPartition
 import SurrealAnalysis.Tameness.P2LevelTests
 import SurrealAnalysis.Tameness.P2NaturalLevel
+import SurrealAnalysis.Tameness.P2StrictSamples

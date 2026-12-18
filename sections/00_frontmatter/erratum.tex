@@ -3563,6 +3563,7 @@ Allowing endpoints in the corresponding Dedekind completion does not help.
 
 We retain the strict inequalities of Fornasiero, \emph{Recursive definitions on surreal numbers}, \cite[Definition~3.13, p.~12]{Fornasiero2006RecursiveDO} (arXiv version~1), as in Correction~44.
 The inference from the rank bound to strong tameness is the dissertation's own.
+The \hyperref[proof:strict-samples]{criterion following Theorem~\ref*{tame}} gives a necessary and sufficient condition by counting adjacent pairs in finite samples, including equality at either endpoint.
 
 \medskip
 \subsection*{Correction 106: The unit step in generalized truncation}
@@ -5083,4 +5084,164 @@ The dissertation combined the extension theorem with a separate field observatio
 Berarducci and Mantova use \(\R\langle\langle\mathbb L\rangle\rangle\) throughout their remark \cite[Theorem~6.30, Remark~6.31 and Definition~8.1]{BM00}.
 The revised remark restores this field and proves closure under the derivation by minimality.
 
+\subsection*{Revision 191: The growth hypothesis in item (5)}
+\label{erratum:exp-omega-growth}
+% B217
+In the retained proposal of Section~\ref{Texpomega}, item~(5) omitted a sufficient lower bound on the argument.
+For \(n=3\) and \(x=4\) the old hypothesis \(x>n\) would give \(\exp(4)>64\), whereas item~(16) gives \(\exp(4)<64\).
+Replace the scheme by
+\[
+ \forall x\,\bigl(x>n^2\longrightarrow \exp(x)>x^n\bigr)
+ \qquad(n=1,2,\ldots).
+\]
+Section~\ref{Texpomega} verifies the bound and gives a set model.
+The questions of model completeness and of the implication \(T_0\models\tau\) concern the revised scheme.
+
+\subsection*{Correction 192: The numeric subgroup of games}
+\label{erratum:numeric-subgroup}
+% B220
+The introduction (original pp.~5 and~24) described the surreal numbers as a maximal or maximum linear order among partizan games.
+Delete both assertions.
+For every positive surreal \(a\) and every positive integer \(n\), Proposition~\ref{up-below-positive-surreals} gives \(\uparrow<a/n\), hence \(n{\uparrow}<a\).
+Thus the sign of \(b+k{\uparrow}\), for \(b\in\sur\) and \(k\in\Z\), is the sign of \(b\) if \(b\ne0\) and the sign of \(k\) otherwise.
+These values form a strictly larger linearly ordered subgroup.
+
+\subsection*{Correction 193: Uniform continuity and partial Veblen rank}
+\label{erratum:continuous-rank}
+% B218
+Conjecture~1 (original p.~224) asked whether continuity forces the partial Veblen ranks of a genetic function to vanish eventually.
+Even the displayed uniform continuity condition permits a counterexample.
+In Section~\ref{furtherresultstg} we construct a genetic \(J\) which is constant on every interval of radius less than \(1/2\).
+For \(F=\Phi_1\circ J\), the input \(\omega^\delta\) witnesses failure of rank zero whenever \(\delta<\epsilon_\delta\), in particular at every successor index.
+The separate conjecture about o-minimality remains open.
+
+\subsection*{Correction 194: Misère play at the empty game}
+\label{erratum:misere-empty}
+% B221
+On original p.~34 (PDF p.~44) the winner is correct, but the explanation assigns the missing move to the second player.
+In misère play the player to move wins when unable to move.
+At the empty game this is the first player.
+
+\subsection*{Correction 195: The limit sum in Fact 1(4)}
+\label{erratum:limit-summand}
+% B222
+On original p.~53 (PDF p.~63), the summand was omitted to the left of the defining cut.
+Read \(\sum_{i<\mu}\omega(y_i)r_i\), continuing the notation of item~(3).
+Both families of options remain unchanged.
+
+\subsection*{Correction 196: The number of sign pairs}
+\label{erratum:length-pair-range}
+% B223
+On original p.~16 (PDF p.~26), the length formula included the index \(\phi a\).
+Since \(\phi a\) counts the pairs, the ordinal sum runs over \(i<\phi a\).
+For the empty sequence the sum is empty.
+The cumulative plus count through a given pair still includes that pair.
+
+\subsection*{Correction 197: The trailing pairs in Theorem 21}
+\label{erratum:coefficient-pair-range}
+% B224
+In Theorem~\ref{signsequencereal} (original p.~92, PDF p.~102), replace \(0<i\le\iota r\) by \(0<i<\phi r\).
+The first pair has already been treated separately.
+For instance, \(2\) has two signs in a single pair, so there are no further pairs to append.
+The sign expansion still follows \cite[Theorem~5.12(a,b), p.~85]{Gonshor}.
+
+\subsection*{Revision 198: Grouping and numbering in the exponential scheme}
+\label{erratum:exp-omega-grouping}
+% B226
+In the retained proposal of Section~\ref{Texpomega}, close the monotonicity implications in (2) and (6).
+Item~(13) repeats (10) by symmetry of equality.
+We retain both positions to preserve references to the seventeen clauses.
+
+\subsection*{Correction 199: The generator ring}
+\label{erratum:generator-ring-index}
+% B227
+On original pp.~256--257 (PDF pp.~266--267), the parameter \(s\subseteq n\) in \(M_n^s\) did not occur in the generators.
+Write \(M_n\) throughout this discussion.
+All four families still range over every coordinate, with the same coefficient field \(k\).
+
+\subsection*{Clarification 200: The height index in the unary option bound}
+\label{erratum:unary-height-index}
+% B228
+In the proof of the unary option bound in Addendum~9, the index \(g\) was free.
+For every ordinal \(\gamma\), the first hypothesis gives preservation of \(\sur(\varphi_{m+1}(\gamma))\) by each \(G_i\).
+This includes each successor index used in the induction.
+
+\subsection*{Clarification 201: References to the selected scheme}
+\label{erratum:selected-scheme-number}
+% B229
+The references to Definition~83 in Section~\ref{TGtheories} and the witness addendum refer to the accepted dissertation, p.~220 (PDF p.~230).
+They concern the selection of axioms, which is distinct from taking the entire true \(\forall\exists\) fragment.
+
+\subsection*{Clarification 202: The partition of sign positions}
+\label{erratum:sign-day-interval}
+% B230
+In the addendum for Theorem~\ref{surdiotapav}, the interval is \([\iota(H),\iota(K))\).
+The day of the prefix \(H\) is included and the day of \(K\) is excluded.
+The restored explanation groups these days by the size of the displacement from \(H\) and identifies the corresponding upper and lower estimates in Lean.
+
+\subsection*{Correction 203: Restricted analytic functions and genetic admission}
+\label{erratum:restricted-analytic-admission}
+% B231
+The Summary, p.~viii (PDF p.~9), and Chapter~6, p.~188 (PDF p.~198), include real-analytic functions among the genetic functions studied here.
+Convergence of a real power series alone gives no genetic presentation.
+Even at a real argument, its partial sums may fail to converge in the surreal order topology, as we show in Section~\ref{restricted-analytic-functions}.
+
+In his 2004 Edinburgh dissertation \emph{Integration on Surreal Numbers}, Section~4.2, pp.~83--85 (PDF pp.~84--86), Antongiulio Fornasiero treats infinitesimal arguments by simultaneous recursion on the function and its derivatives.
+Whether every induced restricted analytic operation admits an individual genetic presentation under Section~\ref{geneticdefinable} remains open here.
+
+Every whole tree of epsilon height is closed under the induced restricted analytic operations
+\cite[Proposition~4.7(2) and Corollary~5.5, pp.~183, 187]{vdDEhr00}, read with \cite[p.~295]{vdDEhr01Erratum}.
+Consequently each unary operation in this family has both Veblen rank and Berenbeim--Veblen rank zero.
+
+\subsection*{Correction 204: Entire genetic presentations of $\kappa$ and $\lambda$}
+\label{erratum:atomic-admission}
+% B232
+In the opening of Chapter~6, p.~188 (PDF p.~198), we denied that $\kappa$ and $\lambda$ are entire genetic.
+Remark~31, p.~201 (PDF p.~211), asserted that both are.
+Under the individual adjunction rule of Section~\ref{geneticdefinable} the affirmative statement holds.
+The uniform recursions of Berarducci and Mantova \cite[Definitions~5.12 and~5.21, Corollary~5.15 and Remark~5.22, pp.~27--29]{BM00} require a further argument here, since the positive logarithm itself has a restricted domain.
+
+Every logarithm in either recursion acts on a number of the form $\omega^{\omega^a}$.
+In Section~\ref{sec:atomic-maps} we construct an entire genetic function agreeing with $\log$ on these arguments and prove that its iterates give the required options.
+We then adjoin each map separately.
+The \hyperref[proof:atomic-admission]{proof}, also verified in Lean, uses no hypothesis about invariant trees.
+The rank and closure arguments of Corrections~124--127 and Theorem~\ref{restored:log-atomic-closure} stand independently.
+
+\pagebreak
+
+\subsection*{Correction 205: The Berarducci--Mantova derivative}
+\label{erratum:bm-ranks}
+% B233
+On p.~188 (PDF p.~198) we proposed to study the Veblen rank of $\partial_{BM}$.
+On p.~211 (PDF p.~221) we asserted without proof that the derivative is not entire genetic.
+We withdraw that assertion.
+The individual presentations of $\kappa$ and $\lambda$ in \hyperref[erratum:atomic-admission]{Correction~204} do not settle the corresponding question for the derivative.
+The path construction itself can pass from $-\omega$ to $\log\omega$, which is no initial segment of $-\omega$.
+
+Both ranks in Section~\ref{Veblen} apply to every total unary Class function from $\sur$ to $\sur$.
+The \hyperref[proof:bm-ranks]{proof in Section~\ref*{BMderivative}} gives
+$VR(\partial_{BM})=BVR(\partial_{BM})=0$.
+It bounds the birthdays of the path contributions uniformly for each input and separately bounds the order type of the collected support.
+The earlier appeal in the revised motivation to closure under $\lambda$ alone was insufficient.
+The \hyperref[proof:bm-levels]{level tests} also show why rank zero is consistent with failure of tameness, strong tameness and the sup property.
+Whether $\partial_{BM}$ admits an entire genetic presentation under the individual rule remains open here.
+\pagebreak
+
+\subsection*{Correction 206: Branch extension and witnesses}
+\label{erratum:branch-extension}
+% B219
+In the expanded discussion of Conjecture~\ref{branchextension} in Section~\ref{furtherresultstg},
+we conflated nonnegativity at every predecessor pair with persistence of a single witness.
+This passage was added after the dissertation.
+Even the affine polynomial $v+1-2u$ can be positive at every old pair and negative at a new one.
+The certificate of Theorem~\ref{positivstellensatz} applies on the locus for which it was obtained.
+Bounding the current argument by an old Right predecessor gives no such certificate for the pairs.
+
+A fixed term in the predecessor slots alone retains every old witness along a sign extension.
+The \hyperref[proof:branch-persistence]{proof} uses simplicity.
+When the term also uses the current argument, even continuous, pointwise linearly ordered Left options
+can lose all their witnesses at the first omitted birthday.
+The \hyperref[proof:branch-limit]{example} refines the construction in Section~\ref{addendum:witness-complexity}.
+Thus the proposed induction needs a further hypothesis at limit branches.
+The transfer of positivity for a polynomial function over a real closed subfield stands.
 \pagebreak

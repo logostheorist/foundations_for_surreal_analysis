@@ -75,11 +75,22 @@ Lean could check both the counterexample and the estimate we needed.
 It fell to me to insist that the agent explain what the estimate was for.
 That question matters throughout this work, and agents without consistent intervention were liable to move beyond the immediate autoformalization task.
 
+In one instance I had given two different answers to the same question.
+At the beginning of Chapter~6 of the original dissertation I said that $\kappa$ and $\lambda$ were not entire genetic functions, and thirteen pages later I said that they were.
+How could we use $\log$ in defining a function on all the surreal numbers when we could not even take the logarithm of zero?
+It helped to ask just which numbers we were taking logarithms of.
+In either recursion, even after any finite number of logarithms, they have the form $\omega^{\omega^a}$.
+We found a function defined on the whole tree which gives the logarithm at every one of these arguments.
+We verified in Lean that this function, and then $\kappa$ and $\lambda$ individually, satisfy our revised definition of a genetic function.
+The second answer was right, and \hyperref[erratum:atomic-admission]{Correction~204} supplies the missing argument.
+
 In all, there have been over two hundred corrections made to the original dissertation, with a full corrigendum and erratum included in the Appendix of this document.
-Throughout this revised version, the amendments have been minor and LLM suggested, but the text and voice remains my own.
+Many of the amendments suggested by the models were minor, but some, as in this example, required new proofs.
+The text and voice remain my own.
 I am grateful in part for the many mathematicians whose work I have cited and been inspired by, and I am grateful that we happen to be living at a time where I can repair something dear to me that I knew needed the attention.
 I am also grateful that I may share the scope and fruits of these collective efforts with the reader, whose attention I now direct to an overview of the motivating questions and material covered in my dissertation, and corrected in this revision.
 
+\newpage
 \begin{center}
   {\large\bfseries From genetic functions to elementary truncations\par}
 \end{center}
@@ -213,5 +224,90 @@ The ranks control where the values lie.
 Even the simplest question about an intermediate value asks for a witness.
 In this example no such witness for $f(x)=2$ exists in the entire surreal order.
 
+What if there \emph{is} a witness, and we have cut it off?
+
+\begin{center}
+  {\large\bfseries Most Substantive Updates\par}
+\end{center}
+On page~221 of my original dissertation I asked whether a function mapping the surreal numbers onto themselves would still be onto when restricted to one of our trees.
+I checked injectivity and went on to the next result.
+An injection stays injective on restriction.
+For a surjection I had to find a preimage in the tree for each target I had kept.
+
+In Proposition~\ref{prop:missed-zero} we construct an entire genetic permutation which preserves every epsilon tree and sends $\epsilon_0$ to zero.
+Its restriction to the first such tree misses just one number, zero, whose only preimage is the very first ordinal we left out.
+How much of the assertion can we recover?
+For a globally onto map preserving $\sur(T)$, Lemma~\ref{veblenrankmodels} gives an exact test. Its restriction is onto if and only if the least possible birthday of a preimage of each retained target is strictly below $T$.
+For tuples we take the greatest birthday of a coordinate.
+Under the joint evaluation and replacement hypotheses of Proposition~\ref{prop:onto-heights}, there are arbitrarily high epsilon trees on which all the designated surjections are onto at once.
+I had hoped to generalize the theorem of van den Dries and Ehrlich by keeping track of the birthdays of the values of genetic functions.
+I now want to know how early we can find witnesses for the formulas in which those functions occur.
+
+\newpage
+In Section~\ref{furtherresultstg} I asked what happens to a witness as we extend a branch.
+For $h(x)>0$ we need just one nonnegative Left value.
+If its term depends only on the predecessors, the same assignment works on every extension.
+I had asked in Conjecture~\ref{branchextension} for the inequality to hold at every new pair as well.
+Even $v+1-2u$ defeats this stronger demand.
+
+What if a Left term uses $x$ itself?
+Take $\min(0,\xi-x)$ for each $\xi<\epsilon_0$, with no Right terms.
+These continuous functions are linearly ordered by pointwise comparison.
+At every ordinal below $\epsilon_0$ some term is zero.
+At $\epsilon_0$ they are all negative.
+The value of the cut drops from one to zero just where I needed the induction to go through.
+
+I retract the assertion of Theorem~54 of the dissertation that every entire genetic function is strongly tame.
+The unit step already refutes it.
+The \hyperref[proof:strict-samples]{replacement test} asks us to sample an interval in increasing order at a fixed threshold.
+Count each successive pair that crosses the threshold or has an endpoint on it.
+For a nonconstant slice the counts must stay bounded as we vary the sample, and this condition also suffices.
+At threshold zero every pair in the zero plateau of the step counts.
+
+In introducing the intermediate value theorem of Rubinstein-Salzedo and Swaminathan I had also omitted their requirement of continuity in the topology they specify \cite[arXiv v3, Theorem~37, p.~22]{R-SS}.
+
+In the case of the Berarducci--Mantova derivative I went too far in the other direction.
+On page~211 I dismissed it as lying outside the scope of the dissertation because, I said, it was not entire genetic.
+I withdraw that assertion and leave the question open.
+We have nevertheless been able to compute both its ranks.
+They are zero, and the derivative, though it fails even to be tame, is uniformly continuous in the order sense and takes intermediate values (Propositions~\ref{proof:bm-ranks} and~\ref{proof:bm-levels}).
+
+\newpage
+\begin{center}
+  {\large\bfseries Surreal numbers and transseries since the defense\par}
+\end{center}
+
+\noindent
+The derivative brings me back to the two subjects I began studying together with Dave Marker.
+In 2022 Bournez and Guilmant gave sufficient conditions for a surreal field to be closed under exponentiation, logarithms, differentiation and antidifferentiation \cite{BournezGuilmant2022}.
+We use one of their estimates here. Even after bounding the birthday of each path contribution, we must still bound the order type of the support.
+
+If we can go on taking leading exponents indefinitely, when do we reach a generalized epsilon number?
+In Theorem~\ref{finitetower} we use a fixed point criterion from Bagayoko and van der Hoeven's \emph{Surreal substructures}, published in 2024 \cite{BagayokoVdH24}.
+Their 2023 preprint \emph{Surreal numbers as hyperseries} gives a unique hyperserial description of \emph{every} surreal number, with a surreal parameter for each infinite path in the expansion \cite[Theorem~1.3, p.~8]{BagayokoVdHHyperseries2023}.
+
+In 2024 Rolin, Servi and Speissegger represented certain fields of germs of definable functions at $+\infty$ by transseries \cite[Main Theorem, p.~13]{RolinServiSpeissegger2024}.
+Cut off such a series and we still have the series of a germ in the same field.
+I wanted to do much the same thing with sign sequences.
+
+In 2021 Ehrlich and Kaplan asked whether every model of the theory of the real exponential field has an initial copy in $\sur$ \cite[p.~25]{Ehr-Kaplan2021}.
+In October 2024 Pietro Freni treated elementary extensions of the real exponential field \cite[Corollary~5.14, p.~33]{Freni2024v2}.
+Consider what this leaves out. A countable elementary submodel satisfies the same theory and cannot even contain a copy of $\R$.
+Freni's 2026 revision covers every model \cite[(C2), p.~4, and \S5.1]{Freni2026v5}.
+He credits Mantova with suggesting how to apply the work of Ehrlich and Kaplan.
+
+How did we come upon Freni's proof?
+An OpenAI agent had recommended that I withdraw the assertion in the Introduction about initial embeddings of models of the theory of $\R_{\exp}$.
+In its eagerness to find fault it invented the further claim that every such model was isomorphic to a \emph{whole} truncation of $\sur$.
+I pointed out that the real numbers alone would make this absurd.
+A full tree omitting $\omega$ consists of finite sign sequences and is at most countable. One containing $\omega$ is non-Archimedean.
+I asked the agent to find where I had said such a thing and, if I had, to correct it.
+It could find no such passage. On pages~247--248 of the dissertation I had asked for an isomorphism onto an initial subtree $B$ \emph{of} $\sur(\alpha)$.
+
+I could have approved a perfectly sound refutation of something I had never said.
+This is why I want a human in the loop who knows the mathematics well enough to notice when the question has changed.
+I asked the agent to look for a proof that the image could be made initial.
+That search turned up Freni's preprint.
+In the Introduction we determine the least epsilon height of a tree containing a given initial copy.
 
 \clearpage

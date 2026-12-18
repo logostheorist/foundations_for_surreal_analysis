@@ -13,9 +13,8 @@ Conway \cite{ONAG} established that this class of games can be recursively endow
 Following the work of \cite{Ehrlich1989, lurie2002, Moews}, $\cat{PG}$ is the universal homogeneous embedding model for the theory of partially ordered abelian groups.
 These include $\ell$-groups, and interval effect algebras, which interpret the semantics of deductive systems.
 
-The recursive construction of the class of partizan games, of $\le$, and of $+$ also leads to a \emph{distinguished} subclass: the surreal numbers.
-By taking the restriction of this partial order to a maximal linear order closed under $+$, one recovers an ordered abelian group, the surreal numbers, denoted here by $\sur$.
-One can further recursively define a notion of multiplication restricted to the elements of this Class sized order group, and endow it with the structure of an absolutely saturated real closed ordered field in Ehrlich's sense (Section~\ref{prelim:mtwithclasses}).
+The recursive construction of the class of partizan games, of $\le$, and of $+$ also leads to a \emph{distinguished} subclass: the surreal numbers, denoted by $\sur$.
+One can recursively define multiplication on this ordered abelian group and endow it with the structure of an absolutely saturated real closed ordered field in Ehrlich's sense (Section~\ref{prelim:mtwithclasses}).
 The recursive process outlined in \cite{ONAG,Gonshor,Alling} for defining multiplication, and in \cite{Gonshor} for defining $\exp$, imitates the game construction of \cite{ONAG,Gonshor}, and a function constructed this way has been called a genetic function.
 
 Throughout this dissertation, our primarily interest is in the global surreal valued functions that can be defined with respect to a recursive construction whose unique value is expressible in terms of a partizan game respecting order and uniformity conditions.
@@ -25,7 +24,7 @@ In this dissertation, we make these notions precise in general by building off t
   Although the literature is rife with genetic functions, there have been scant few that actually attempt to define genetic functions in general.
   Specifically the seminal work of \cite{Fornasiero, Fornasiero2006RecursiveDO ,R-SS} provides the basis of a general definition for a surreal-valued genetic function.
   My modest contribution here is to correct for minor defects in \cite{R-SS}, described below, and make explicit the fundamental relationship between uniformity and simplicity that allows us to recursively construct surreal-valued functions as one recursively constructs surreal numbers.
-  
+
 The original program had three aims.
 We distinguish their status here.
 \begin{enumerate}
@@ -67,7 +66,7 @@ I believe the real way to make "surreal progress" is to search for more of these
 
   This complaint is curious because in correspondences with Ehrlich \cite{Ehr01} Conway expressed regret in terms of how he expressed the inductive structure of numbers in terms of birthdays and ambiguity over what was meant by x being simpler than y.
   The sign sequence approach and the corresponding binary tree has the benefit of making the concept of simplicity explicit: a surreal number (sign sequence) x is simpler than a surreal number (sign sequence) y if it is a proper initial segment of y.
-  
+
   The surreal numbers form a densely linearly ordered subgroup of $\cat{PG}$, equipped with a complete simplicity hierarchy.
   Our aim is to use its canonical cut realizations and Veblen-rank bounds to identify initial truncations satisfying $T_{\mathcal{G}}$, and to establish the extension properties yielding homogeneity of the surreal expansion.
 
@@ -77,28 +76,28 @@ What distinguishes this group from other substructures of $\cat{PG}$ is that one
 To make all of this explicit, we now provide the sign sequence definition of surreal numbers:
 % Surreals, Simplicity, and Distinguished Groups
 
- 
- 
+
+
 % In \cite{ONAG}, Conway first provides a recursive definition of a linear order
-% relation on very simple partizan games, which he proceeds to use to define 
+% relation on very simple partizan games, which he proceeds to use to define
 %the surreal numbers and the field operations by way of a generalization of
 % Dedekind cuts. He then proves they form a real closed field before he proceeds
-% to extend the linear order relation to a partial ordering relation to study 
+% to extend the linear order relation to a partial ordering relation to study
 %combinatorial games in a general setting.  As a consequence of the order
-% relation being recursively definable, algebraic equality can be given as a 
-%definable equivalence relation. In turn, the surreal numbers themselves correspond to equivalence Classes of inductively defined objects. 
-% Of great importance in the proof that the surreal numbers form a real-closed 
-%field is that both arithmetic operations are recursively defined, so-called 
-%\emph{genetic functions}. Indeed, while genetic functions can be understood 
-%as composable, recursively definable functions from $\cat{PG}$ to itself, 
-%formal treatment of general genetic functions in the literature on this %subject is non-existent short of some remarks in \cite{Alling} and the paper 
+% relation being recursively definable, algebraic equality can be given as a
+%definable equivalence relation. In turn, the surreal numbers themselves correspond to equivalence Classes of inductively defined objects.
+% Of great importance in the proof that the surreal numbers form a real-closed
+%field is that both arithmetic operations are recursively defined, so-called
+%\emph{genetic functions}. Indeed, while genetic functions can be understood
+%as composable, recursively definable functions from $\cat{PG}$ to itself,
+%formal treatment of general genetic functions in the literature on this %subject is non-existent short of some remarks in \cite{Alling} and the paper
 %of Rubinstein-Salzedo and Swaminathan \cite{R-SS} on the analysis of surreal
 % valued functions. Rather, the literature heretofore largely proves that the
 % surreal numbers are endowed with a natural function, such as $\exp$, or $\log$,
 % or a notion of derivation like $\partial_{BM}$, which is genetic in the sense
 % that is recursively defined from earlier genetic functions.
 %
-%The primary shift requires the notion of simplicity as developed by 
+%The primary shift requires the notion of simplicity as developed by
 %Ehrlich \cite{Ehr01,Ehr02,Ehr03}, which in turn relies on Gonshor's more
 % straightforward construction given here:
 
@@ -109,9 +108,9 @@ We call such sequences \textbf{sign sequences}.
 This includes the empty sequence.
 
 In turn, the \textbf{surreal numbers}\index{surreal numbers}, $\sur$, can be identified with the binary tree \[\bigcup\limits_{\alpha\in\ord} {}^\alpha2=2^{<\ord},\] which can be endowed with the aforementioned lexicographical linear ordering.
-\end{defn} 
+\end{defn}
 
-\begin{rem}Gonshor's construction is contrary to the construction presented in \cite{ONAG}; the principle advantage of adopting Gonshor's definition is that we are able to reason directly about the complexity of a surreal number without also needing to consider the equivalence class to which the number belongs as in the Conway construction. 
+\begin{rem}Gonshor's construction is contrary to the construction presented in \cite{ONAG}; the principle advantage of adopting Gonshor's definition is that we are able to reason directly about the complexity of a surreal number without also needing to consider the equivalence class to which the number belongs as in the Conway construction.
 \end{rem}
 Furthermore, we are able to introduce the following function:
 \begin{defn}
@@ -137,12 +136,12 @@ Equivalently, $x$ is \textbf{simpler than} y if and only if $x$ is a proper init
 
 A tree $\langle A,<_s\rangle$ is a partially ordered Class such that for each $x\in A$, the Class of predecessors $pr_A(x)=\langle y\in A\mid y<_sx\rangle$ is well-ordered by $<_s$, and $x$ is said to have \textbf{tree-rank}\index{tree-rank}\index{birthday} $\alpha$, denoted by $\rho_A(x)=\alpha$, where $\alpha$ is the order type of $pr_A(x)$.
 Precisely, the birthday function (equivalently, the $\iota$ mapping) assigns each surreal number to the \textbf{tree-rank} of its set of predecessors.
- 
+
 A \textbf{root} of a tree $A$\ is a member of the zeroth level, the $\alpha$ level of a tree A is the Class $Lev_A(\alpha)=\{x\in A\mid \rho_A(x)=\alpha\}$.
 
 If $A$ is a tree, and $x,y\in A$, then y is an \textbf{immediate successor} of x if $x<_sy$ and $\rho_A(y)=\rho_A(x)\oplus 1$.
 If $(x_\alpha)_{\beta}$ is a chain ordered by $<_s$ of order type $\beta$, then $y$ is an immediate successor  of the chain if $x_\alpha<_sy$ for all $\alpha\in \beta$ and $\rho_A(y)=\inf\{\gamma\in \ord\mid \forall \alpha\in \beta. \gamma>\rho_A(x_\alpha)\}$.
- 
+
 A binary tree $\langle A,<_s\rangle$ is \textbf{full} if every element has two immediate successors and every empty chain or of limit ordinal length has an immediate successor.
 
 A binary tree $\langle A,<_s,<\rangle$ is \textbf{lexicographically ordered}\index{lexicographically ordered} by the order relation $<$ if for every $x,y\in A$, $x$ is $<_s$ incomparable with $y$ if and only if there is a common $<_s$ ancestor $z<_sx,y$ such that $x<z<y$ or $y<z<x$.
@@ -179,9 +178,9 @@ We can summarize the properties of $(\sur,\le,\le_s)$ with the following theorem
 \end{enumerate}
 \end{theorem}
 
-Additionally, Conway established that surreal numbers $a$ can be expressed in a normal form 
+Additionally, Conway established that surreal numbers $a$ can be expressed in a normal form
 \[a=\sum r_i\omega^{y_i}\]
-where $r_i\in \R$ and $(y_i)$ forms a well-ordered descending sequence. 
+where $r_i\in \R$ and $(y_i)$ forms a well-ordered descending sequence.
 
 Throughout this dissertation, the following Greek letters are used denote functions describing surreal numbers:
 
@@ -194,11 +193,11 @@ Throughout this dissertation, the following Greek letters are used denote functi
 \item $\nu: \sur \to \ord$ describes the number of non-trivial summands in the Conway normal form of a surreal number, to be described in the following definition.
 In particular, $\nu$ describes the order type of the \textbf{support} of a surreal number.
 \item $\iota:\sur\to\ord$ describes the \textbf{length} (alternately, \textbf{tree-rank}) of a surreal number which can be computed as follows:
-\[\iota(a)= \bigoplus\limits_{i\le \phi a}(\alpha_i(a)\oplus\beta_i(a))\]
+\[\iota(a)= \bigoplus\limits_{i<\phi a}(\alpha_i(a)\oplus\beta_i(a))\]
 where in the equation above, addition is understood to be ordinal addition and not surreal addition.
   \end{itemize}
   \end{defn}
-  
+
 
 
 To reiterate, $\sur$ can be recursively built in the following three equivalent ways:
@@ -215,7 +214,7 @@ For this reason, definition with respect to cuts only applies to a recursive con
 In the broadest possible sense, surreal numbers are recursively defined with respect to loop-free partizan games that are totally ordered by the partial order relation defined for games.}:
  \begin{itemize}
      \item[\underline{Cuesta-Dutari}] Historically this was the first development of what can be identified as the surreal numbers.
-     
+
      We let \(X\) denote an ordered (not necessarily proper) Class in \(\cat{NBG}\), and denote by \((L,R)\) a disjoint pair such that \(L\cup R=X\) and \(L<R\).
 \begin{readerNote}
 The Class terminology here is schematic for the limiting construction.
@@ -280,8 +279,8 @@ Throughout this dissertation, every operation of interest is defined \textbf{gen
 
 \begin{defn} We say that the sets of formula appearing in the left and right option sets of the Conway cuts are \textbf{genetic formula}\index{genetic formula}.\footnote{Technically, these should be called \textbf{genetic terms}\index{genetic term}; the genetic relation here is the one saying that the realization of the formula satisfies $t^L<x<t^R$, where $t^L$ and $t^R$ are generic terms from the left and right sets respectively, and $x$ is the simplest surreal number satisfying this order relation.}
 We say $f$ is a \textbf{genetic function} if it is an recursively defined function with respect to cuts that possesses the \textbf{uniformity property}\index{uniformity property}.
- 
- %For example where $x:=\ominus\iff x<0\land y<_sx\rightarrow y=0$ and similarly $x:=\oplus\iff 0<x\land y<_sx\rightarrow y=0$. 
+
+ %For example where $x:=\ominus\iff x<0\land y<_sx\rightarrow y=0$ and similarly $x:=\oplus\iff 0<x\land y<_sx\rightarrow y=0$.
 Any recursively defined operation with respect to cuts has the uniformity property in the sense of \cite{Gonshor} if the formulas do not depend on a given representation of the specific arguments.
 Explicitly, following \cite{Fornasiero2006RecursiveDO} this means given arbitrary left options $f^L(x,y,z;f(y),f(z))$ and right options $f^R(x,y,z;f(y),f(z))$ where the function symbols appearing in $f^o$ are not necessarily evaluated on $y$ or $z$, we have the following two conditions holding:
 
@@ -303,7 +302,7 @@ We are primarily concerned throughout this dissertation with the following:
     \item providing a means of constructing a theory for sets of genetic functions such that $\sur$ is a model of said theory, and relevant model theoretic characterizations of $\sur$.
 \end{itemize}
 The following theorem lists a few examples of genetic functions in the literature \cite{Alling,vdDEhr00,Gonshor, R-SS}
-  \begin{theorem} 
+  \begin{theorem}
   Addition, the successor function $S(x)=x+1$, multiplication, $\omega$, $\epsilon$, $\exp$, $\log$, and $\arctan$, are all genetic functions on some convex class of $\sur$.
   In particular, addition, the successor function, multiplication, $\omega$, $\epsilon$ and $\exp$ are entire genetic functions.
   \end{theorem}

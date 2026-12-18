@@ -7,3 +7,5 @@ import SurrealAnalysis.Ordinals.Selectors
 import SurrealAnalysis.Ordinals.P2CuestaOmega
 import SurrealAnalysis.Ordinals.P2SignEpsilon
 import SurrealAnalysis.Ordinals.P2SignIndicators
+import SurrealAnalysis.Ordinals.P2GeneticLeading
+import SurrealAnalysis.Ordinals.P2LeadingAdmission

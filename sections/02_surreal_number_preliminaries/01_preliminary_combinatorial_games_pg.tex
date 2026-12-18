@@ -1,5 +1,5 @@
 \subsection{Preliminary: Combinatorial Games}\label{PG}
- %This entire subsection serveshis entire subsection is a summary of results first seen in \cite{ONAG}, and gathered in \cite{CGT} and \cite{lurie2002}. We specifically aim to summarize Lurie's proof of a conjecture of Conway that established the larger Class of partizan games as a universally embedding ordered abelian group. 
+ %This entire subsection serveshis entire subsection is a summary of results first seen in \cite{ONAG}, and gathered in \cite{CGT} and \cite{lurie2002}. We specifically aim to summarize Lurie's proof of a conjecture of Conway that established the larger Class of partizan games as a universally embedding ordered abelian group.
 We begin by providing a formal definition for combinatorial games:
 \begin{defn}
 A \textbf{combinatorial game} is a two-player game where:
@@ -23,7 +23,7 @@ Our choice of notation here indicates that for a current position $G$ of a combi
 A game is \textbf{impartial} if both players have the same moves available to them at each subposition of G.
 Otherwise, the game is \textbf{partizan}.
 In \textbf{normal play} the players alternate moves until the player whose turn it is has no legal move. That player loses.
-\end{defn} 
+\end{defn}
 We now introduce four fundamental combinatorial games:
 %The simplest combinatorial game is
 %\[0\equiv\game{}{},\] \james{in terms of writing, you haven't {\bf at all} explained what this game or this notation is. Concretely, you just explained to the reader that a game has two players with different moves available to each at different subpositions of the game play. Here you have written a string of symbols which I can't see anyone understanding without already knowing it.}
@@ -35,7 +35,7 @@ Following the notation above, we denote the endgame by
 \[0\equiv\game{}{}.\]
 It is customary to say that 0 is the endgame precisely because when no moves are available, a game is over.
 The second player always wins this game under \textbf{normal play}, as the first player will always be unable to make the first move.
-In \textbf{misere play}, the first player will always win, as the previous player, in this case the second player, was unable to move. \\
+In \textbf{misère play}, the player unable to move wins, so the first player wins the empty game. \\
 With 0 denoting the endgame, we let
 \[\oplus\equiv 1\equiv\game{0}{}\]
 \[\ominus\equiv-1\equiv\game{}{0}\]
@@ -56,7 +56,7 @@ For two combinatorial games $G,H$, $H$ is a Left (respectively Right) \textbf{op
 We indicate a left option of $G$ by $G^L$ and a right option of $G$ by $G^R$, while the set of left options is denoted by $L_G$ and right options by $R_G$.\\
 We say two games $G,H$ are \textbf{identical}\index{identical}, denoted by $G\equiv H$, if their respective sets of options agree, i.e. if for every $G^L$ in $L_G$ there is a $H^L$ in $L_H$ such that $G^L\equiv H^L$, and similarly for the sets of right options.
 \end{nota}
-This distinction is important, because the discussion of \emph{equality} within Class sized objects in combinatorial game theory is done by restricting our analysis to a definable equivalence relation related to invariance of game outcomes under a \emph{compound operation} (see Section \ref{geneticdefinable}). 
+This distinction is important, because the discussion of \emph{equality} within Class sized objects in combinatorial game theory is done by restricting our analysis to a definable equivalence relation related to invariance of game outcomes under a \emph{compound operation} (see Section \ref{geneticdefinable}).
 \begin{defn}
 The four \textbf{outcome Classes} are:
 \begin{enumerate}
@@ -64,7 +64,7 @@ The four \textbf{outcome Classes} are:
 \item Second player (the Previous player) can force a win, denoted by $\mathfrak{P}$;
 \item Left can force a win no matter who moves first, denoted by $\mathfrak{L}$;
 \item Right can force a win no matter who moves first, denoted by $\mathfrak{R}$.
-\end{enumerate} 
+\end{enumerate}
 \end{defn}
 \begin{rem}
 A quick analysis of $*$ shows that the first player to move can force a win.\\

@@ -3,6 +3,8 @@
 
 import SurrealAnalysis.Transfer.Avoidance
 import SurrealAnalysis.Transfer.P2WitnessDelay
+import SurrealAnalysis.Transfer.P2BranchExtension
+import SurrealAnalysis.Transfer.P2BranchLimit
 import SurrealAnalysis.Transfer.P2WitnessGate
 import SurrealAnalysis.Transfer.P2WitnessLimit
 import SurrealAnalysis.Transfer.P2WitnessNaturals

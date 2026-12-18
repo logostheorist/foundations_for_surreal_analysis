@@ -1,7 +1,7 @@
 \section{The Veblen hierarchy and Veblen rank}\label{Veblen}
-This section retains the dissertation's original growth invariant as Veblen rank and introduces the preservation-based Berenbeim--Veblen rank.
-We prove the comparison and unary closure results and derive uniform bounds for specified constructions.
-Reflection of witnesses remains separate.\\
+Our primary interest is the analysis of genetic functions.
+Given a recursive construction by games, how does the choice of the simplest number between the evaluated options control the birthday of the output?
+We seek a bound from the construction itself, so that we can tell where to truncate the surreal tree and still evaluate the function.
 %%%%%%%%%%%% Fixed Points Theorems
 First, we recall the general fixed point theorems of \cite{Gonshor} (Theorems 9.4 and 9.4a), summarized below as the following theorem:
 \begin{theorem}\label{generalfixedpoint}
@@ -14,9 +14,7 @@ Suppose $f\colon \sur\to \sur$ satisfies the following properties:
 Then the function $g$ defined by \[g(b):=\game{f^{(n)}(C), f^{(n)}(2g(b^L))}{f^{(n)}(D),f^{(n)}(\frac{1}{2}g(b^R))}\] is onto the set of all fixed points of $f$ and satisfies the above hypotheses with respect to the sets $f^{(n)}(C)$ and $f^{(n)}(D)$, where $f^{(n)}$ denotes the $n^{th}$ iterate of $f$.\\
 Furthermore, there is a $\ord$-length family of functions $f_\alpha$ satisfying all three conditions, such that $f_0=f$ and for $\alpha>0$, $f_\alpha$ is onto the set of all common fixed points of $f_\beta$ for $\beta\in\alpha$ and satisfies condition (iii) with respect to the sets $h(C)$ and $h(D)$ where $h$ runs through all finite compositions of $f_\beta$ for $\beta\in \alpha$.\end{theorem}
 %%%%%%%%%%%% Veblen Hierarchy and Veblen rank
-Our goal is to find a uniform way to bound the growth of complexity of a genetic function by some strictly increasing function.
-The motivation for this is that such a function will give us a coarse way of finding initial subtrees of $\sur$ which are closed under the application of a genetic function.
-One way we may systematically study the growth would be with the Veblen hierarchy (first described in \cite{VeblenContinuousIF}):
+We use the Veblen hierarchy, first described in \cite{VeblenContinuousIF}, to measure this growth.
 \begin{defn}
 A normal ordinal valued function $\varphi_0$ is any continuous (with respect to the order topology) strictly increasing ordinal valued function.
 Given a normal function $\varphi_0$, the \textbf{Veblen functions}\index{Veblen functions} with respect to $\varphi_0$ are the sequence of functions $\langle \varphi_\alpha\colon \alpha\in\ord\rangle$ such that each $\varphi_\alpha$ enumerates the common fixed points of $\varphi_\beta$ for every $\beta\in \alpha$.
@@ -31,14 +29,24 @@ The first controls the outputs on whole trees.
 The second exhibits a stage at which each map is available.
 
 
-We use two complementary ranks for total unary surreal Class functions.
+We define both ranks for every total unary Class function $f:\sur\to\sur$.
 The \textbf{Veblen rank} is the dissertation's original fixed-epsilon-input growth rank.
 The new \textbf{Berenbeim--Veblen rank} measures preservation of Veblen-height trees.
+Both depend only on the values of $f$.
+We can therefore ask for either rank before we know how to construct $f$ genetically.
+Even a computation of both ranks leaves us to exhibit an admissible recursion and prove that the simplest output is independent of the presentation of the input.
+For example, in Section~\ref{sec:atomic-maps} we give individual genetic presentations of $\kappa$ and $\lambda$ and compute their ranks separately.
+
+For an arbitrary total function the global ranks may be unbounded.
+For the individual adjunctions of Section~\ref{geneticdefinable} we obtain more.
+Corollary~\ref{genebounds} derives a common ordinal preservation bound for a set of successful construction codes with their well-founded dependencies, specified primitive bounds and total joint evaluation.
+For a single such unary construction this bounds both global ranks.
+The bound may depend on the construction.
+We shall also ask what further hypotheses give tameness in the sense of Fornasiero and when a tree closed under the operations contains witnesses to formulas.
 Throughout, $\sur(\vartheta)=\{x:\iota(x)<\vartheta\}$ has a strict length cutoff and is a set for each ordinal $\vartheta$.
 The functions are Classes in the framework of Section~\ref{prelim:mtwithclasses}; predicates such as $P_f$ below are abbreviations, not additional Class objects.
 All successors and sums of rank indices are ordinary ordinal operations.
-The ranks below concern unary functions.
-Corollary~\ref{genebounds} treats preservation on finite Cartesian powers for specified presentations.
+For higher arities the same corollary treats preservation on finite Cartesian powers.
 
 \begin{defn}\label{def:berenbeim-veblen-rank}
 For a total unary Class function $f:\sur\to\sur$, abbreviate

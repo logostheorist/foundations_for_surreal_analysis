@@ -1,7 +1,7 @@
-\subsection{The log-atomic numbers: $\kappa$ and $\lambda$ maps}
+\subsection{The log-atomic numbers: $\kappa$ and $\lambda$ maps}\label{sec:atomic-maps}
 %%%%%% Kappa and lambda
 Following \cite{MMat01,BM00,BM01}, we also describe two additional maps necessary for studying log-atomic numbers and the Berarducci-Mantova derivative.
-While the Berarducci-Mantova derivative will not be genetic in the sense described in this paper, several of the related functions are, and have properties that are worth investigating further.
+We shall give entire genetic presentations of both maps and determine their ranks.
 
 First, we define the log-atomic numbers as follows:
 \begin{defn}
@@ -111,6 +111,145 @@ The $\lambda$-numbers are exactly the log-atomic numbers.
 \begin{proof}
 This is \cite[Corollaries~5.9 and~5.17, pp.~26--28]{BM00}.
 \end{proof}
+
+\medskip
+\phantomsection\label{proof:atomic-admission}
+\noindent\textbf{Entire genetic presentations of $\kappa$ and $\lambda$.}
+Why can we use the logarithm here?
+Take any value $z$ of either map and any $n\in\N$.
+By log-atomicity $\log_{n+1}z=\omega^b$ for some $b>0$, since this iterate is positive infinite.
+By Fact~\ref{expfacts}(5),
+\[
+ \log_n z=\exp(\omega^b)=\omega^{\omega^{g(b)}}.
+\]
+It therefore suffices to construct an entire genetic function $T$ with
+\[
+ T(\omega^{\omega^a})=\omega^{h(a)}=\log(\omega^{\omega^a})
+ \qquad(a\in\sur).
+\]
+The last equality follows from $g(h(a))=a$.
+
+We use the genetic function $M$ constructed in the counterexample to Conjecture~\ref{contvrconj}.
+That construction uses the step function, arithmetic and maximum and is independent of either map under consideration.
+For the proof write
+\[
+ p(x)=\max(1,x),\qquad e_x=\operatorname{ind}(p(x)),\qquad M(x)=\omega^{e_x}.
+\]
+Thus $e_x\ge0$ and $e_x$ is nondecreasing in $x$.
+We use the exponents to verify the cuts, without assuming that the operation $\operatorname{ind}$ is genetic.
+Recall that $\omega^a$ is an initial segment of every positive member of its Archimedean class and the omega map preserves simplicity \cite[Theorems~5.2--5.3, pp.~55--57]{Gonshor}.
+
+\medskip
+\noindent\textit{Taking square roots of the monomials.}
+First adjoin $Q(x)=\omega^{e_x/2}$.
+For any set representation $x=\game{A}{B}$ take $0$ on the Left and $M(x)+1$ on the Right.
+For each indicated option $t$ put $q=Q(t)$ and $r=M(x)q/M(t)$.
+Add the following pairs of bounds for $n\in\N$.
+\[
+\begin{array}{lcc}
+ &\text{Left}&\text{Right}\\ \hline
+ t\in A,\ M(t)<M(x)&nq&r/2^n\\
+ t\in B,\ M(t)>M(x)&nr&q/2^n\\
+ t\in A\cup B,\ M(t)=M(x)&q/2&2q
+\end{array}
+\]
+Here $r=\omega^{e_x-e_t/2}$, so all bounds are strict.
+If the last row occurs, every separator is in the Archimedean class of $Q(x)$, hence extends $Q(x)$.
+
+Otherwise
+\[
+ e_x=\game{e_v\ (v\in A)}{e_w\ (w\in B)}.
+\]
+Indeed $e_x$ separates the sides, which suffices when $e_x=0$.
+If $e_x>0$ and a proper prefix $d$ of $e_x$ separated them, strict comparison of the monomials would give $A<\omega^d<B$.
+But $\omega^d<_s M(x)\le_s x$ since $x$ is positive infinite.
+This contradicts simplicity.
+Multiply the displayed cut by $1/2=\game{0}{1}$ using the Conway product to obtain
+\[
+ e_x/2=\game{e_v/2,\ e_x-e_w/2}{e_w/2,\ e_x-e_v/2}.
+\]
+The first two rows and the fixed Left zero give precisely the omega cut at this exponent.
+The extra Right bound $M(x)+1$ exceeds $Q(x)$, so simplicity is preserved.
+By finite composition we now have $D_j(x)=Q^{\circ j}(M(x))=\omega^{e_x/2^j}$ for $j\in\N$.
+
+\medskip
+\noindent\textit{Taking the logarithms we need.}
+For $e_x>0$ write $a_x=\operatorname{ind}(e_x)$.
+We shall adjoin
+\[
+ T(x)=
+ \begin{cases}
+  1 & e_x=0,\\
+  \omega^{h(a_x)} & e_x>0.
+ \end{cases}
+\]
+If $x=\omega^{\omega^a}$, then $e_x=\omega^a$ and $a_x=a$, as required.
+For example, $T(2\omega)=T(\omega)$, whereas $\log(2\omega)=\log 2+\log\omega$.
+
+To select the terms put $s\preceq t$ here if $e_s\le k e_t$ for some $k\in\N$.
+This is the test $M(s)\le M(t)^k$ for some $k$.
+With $U_0$ the nonnegative step of Section~\ref{primitivecharacteristicfunctions}, its indicator is
+\[
+ \game{U_0(M(t)^k-M(s))-1\quad(k\in\N)}{}.
+\]
+It has no predecessor slots and is $1$ if a Left option is zero and $0$ otherwise.
+Also $e_x>0$ is tested by $M(x)>1$.
+Write $t\asymp x$ here for comparison in both directions and $t\prec x$ for $t\preceq x$ and $x\npreceq t$.
+
+For $e_x>0$ take all $n$ on the Left and all $D_j(x)/2^n$ on the Right, with $j,n\in\N$ independent.
+For $e_x=0$ take $0$ and $2$ respectively.
+Write $l_0,r_0$ for these fixed bounds at $j=n=0$.
+For $t$ in the indicated side put $u=T(t)$ and add the following pairs for $n\in\N$.
+\[
+\begin{array}{lcc}
+ &\text{Left}&\text{Right}\\ \hline
+ t\in A,\ t\prec x&nu&r_0\\
+ t\in B,\ x\prec t&l_0&u/2^n\\
+ t\in A\cup B,\ t\asymp x&u/2&2u
+\end{array}
+\]
+For $e_x>0$ the cut for $h(a_x)$ gives $0<h(a_x)<\omega^{a_x}/2^k$ for all $k$.
+Since $e_x\sim\omega^{a_x}$, the two families $e_x/2^j$ and $\omega^{a_x}/2^k$ are mutually coinitial.
+Thus $h(a_x)<e_x/2^j$ for every $j$.
+This proves strictness of the fixed bounds.
+Among positive exponents the strict comparisons in the table give strict inequalities of their leading exponents, and $h$ is strictly increasing.
+The corresponding values of $T$ therefore lie in strictly ordered Archimedean classes.
+This holds also when the smaller exponent is zero, since then the smaller value is $1$ and the larger one is positive infinite.
+All the bounds are consequently strict.
+
+For $e_x=0$ the fixed Left zero suffices for simplicity of $1$.
+If $t\asymp x$ then $T(t)=T(x)$, and again the last pair forces every separator to extend the intended monomial.
+It remains to consider $e_x>0$ with no such option.
+The preceding cut for $e_x$ applies, and now
+\[
+ a_x=\game{a_v\ (v\in A,\ e_v>0)}{a_w\ (w\in B)}.
+\]
+Indeed every $e_w$ is positive.
+If a proper prefix $d$ of $a_x$ separated these sides, then $\omega^d$ would separate the sides for $e_x$, including the zero Left exponents.
+This contradicts $\omega^d<_s\omega^{a_x}\le_s e_x$.
+
+Apply the uniform cut for $h$ to this representation and then the omega cut to its output.
+The Left exponent $0$ contributes the naturals and the exponents $h(a_v)$ contribute $nT(v)$.
+Options with $e_v=0$ merely repeat the naturals.
+The Right exponents $h(a_w)$ contribute $T(w)/2^n$.
+The remaining Right exponents $\omega^{a_x}/2^k$ can be replaced by $e_x/2^j$ by the mutual coinitiality just proved.
+This gives precisely the fixed Right family $D_j(x)/2^n$.
+Hence the simplest separator is $T(x)$.
+
+\medskip
+\noindent\textit{Checking the adjunctions.}
+In each table a previously constructed indicator $c$ selects between two expressions $u,v$ by $cu+(1-c)v$.
+Both expressions are defined on every assignment, and the denominator $M(t)$ in the first table is positive and uses only an earlier operation.
+The term families are countably indexed and each term uses at most one predecessor slot, so joint evaluation on set sides gives sets.
+For each adjunction in turn, simplicity induction identifies the canonical recursion, and the same calculations on arbitrary set representations prove uniformity by Theorem~\ref{equivuniformity}.
+
+Finally $T^{\circ n}(z)=\log_n z$ by induction for every log-atomic $z$.
+Replace each $\log_n$ in the two defining cuts by $T^{\circ n}$.
+In the $\lambda$ cut first form the earlier functions $z\mapsto\exp_h(cT^{\circ h}(z))$ for $c=k,1/k$ by composition.
+Each recursive slot value may serve as the constant part of an affine argument in \eqref{genetic:finite-arity-adjunction}.
+The constant Left families are unchanged.
+Thus on the intended recursive values every option agrees with the original one.
+Canonical induction and the uniformity of the two original cuts \cite[Corollary~5.15 and Remark~5.22, pp.~28--29]{BM00} give two individual entire genetic presentations.
 
 \input{sections/06_examples_of_genetic_functions/06b_restored_lambda_rank.tex}
 \input{sections/06_examples_of_genetic_functions/06c_restored_log_atomic_closure.tex}

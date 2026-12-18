@@ -22,3 +22,9 @@ import SurrealAnalysis.Atomic.P2AtomicConcrete
 import SurrealAnalysis.Atomic.P2AtomicSpectrum
 import SurrealAnalysis.Atomic.P2ExpPair
 import SurrealAnalysis.Atomic.P2ExpClosureInputs
+import SurrealAnalysis.Atomic.P2AtomicGrammar
+import SurrealAnalysis.Atomic.P2AtomicRoot
+import SurrealAnalysis.Atomic.P2AtomicPower
+import SurrealAnalysis.Atomic.P2AtomicProxy
+import SurrealAnalysis.Atomic.P2AtomicOrbits
+import SurrealAnalysis.Atomic.P2AtomicAdmission

@@ -58,13 +58,16 @@ The restriction on constants prevents the use of the unrestricted universality h
 The simplest realization of a cut thus suggests a question about types.
 Which formulas in a genetic expansion can the order cut of a witness decide?
 It was originally conjectured that for any set of genetic functions $\mathcal{G}$, the theory $T_\mathcal{G}$ would be model complete, with the thought that $\sur$ would certainly be saturated for any given $\mathcal{G}$.
-While the tools developed in this thesis are useful for studying the examples of $\exp$, or even $\R_{an}$, with the understanding that every analytic function that can be written as a (convergent) power series can naturally be given a genetic definition with respect to partial sums.
-While it would be desirable to have provided the reader with a new class of general model complete theories, at present this cannot be done.\\
-What we can examine is that in the base cases of real-closed fields, as well as the case of $\exp$, or the family of restricted analytic functions described in \cite{Wilkie96}, each can be viewed as consisting of signatures with Veblen rank 0 functions.
-In particular, given the power series expansion of an arbitrary restricted analytic function, these are necessarily Veblen rank 0 given that each coefficient is real-valued.
-Furthermore, by consideration of the $\lambda$ map, it can be shown that $\partial_{BM}:\sur(\e_\gamma)\to \sur(\e_\gamma)$.
-So while $\partial_{BM}$ is necessarily not amenable to being studied with the notion of Veblen rank, in the sense of having bounded complexity corresponding to the Veblen hierarchy, we can reason that $\partial_{BM}$ would be bounded above by $\epsilon$.
-This leads to the following conjectures % whenever $T$ is given by a signature such that for all functions,$ f(\R)$ is contained in $\R$, and $\sur(\e_\gamma)\models T$ for all $\gamma$for every $$ one may be able to use the natural real-closed field structure of initial subtrees truncated at arbitrary $\epsilon$-numbers, i.e. a
+The restricted analytic functions illustrate the distinction between closure and elementarity.
+As we saw in Section~\ref{restricted-analytic-functions}, the unary operations have both ranks zero because they preserve every epsilon tree.
+In the analytic-exponential language we also have the elementarity theorem of van den Dries and Ehrlich.
+For a general genetic expansion we still need to account for witnesses to formulas.
+For example, the \hyperref[proof:bm-ranks]{path estimates} give $VR(\partial_{BM})=BVR(\partial_{BM})=0$.
+We may therefore interpret the derivative by restriction on every whole epsilon tree.
+Its \hyperref[proof:bm-levels]{failure of tameness} already shows a limitation of what we can read from the ranks.
+Whether it admits a genetic presentation is a separate question.
+For elementarity in the expanded language one must still show that the smaller tree contains witnesses for formulas with parameters from that tree.
+We recall the following historical conjectures % whenever $T$ is given by a signature such that for all functions,$ f(\R)$ is contained in $\R$, and $\sur(\e_\gamma)\models T$ for all $\gamma$for every $$ one may be able to use the natural real-closed field structure of initial subtrees truncated at arbitrary $\epsilon$-numbers, i.e. a
 %we can make the following conjectures:
 \begin{conj}[Historical, refuted for the true fragment]\label{mctheory1}
 If $\mathcal{G}$ is a set of genetic functions such that $VR(\mathcal{G})=0$ and for every $g\in \mathcal{G}$, $g(\R)\subseteq \R$, then $T_\mathcal{G}$ is model-complete.
@@ -82,7 +85,6 @@ If $T_\mathcal{G}$ is model-complete, then there is some $\gamma$ such that for 
 There is no particularly clear or valid reason why this ought to be a necessary condition, certainly in light of the other conjectures made in the previous section.
 However, in the case of polynomials or even power-series with large coefficients, since $T_\mathcal{G}$ will be a real-closed field, we suspect that after a point where all subsequent models are large-enough, successive truncated trees ought to not only be closed under $\mathcal{G}$, but ought to satisfy the same first order sentences as well, given that no new zeros can be introduced for the term-polynomials of $\mathcal{G}^*$.
 % LIST ALL KNOWN EXAMPLES AND IDENTIFY THAT THE GENETIC FUNCTIONS ARE ALL ALWAYS vr 0
-%Reason why $\partial_{BM}$ is VR 0.
 % STATE TWO CONJECTURES -- VR 0  is a sufficient condition for model complete theories; sufficient condition is that eventual VR 0
 % MOTIVATE THE TWO CONJECTURES, WITH THE SECOND CONJECTURE RELYING ON POLYNOMIALS
 % BRIEFLY DESCRIBE THE RECURSIVE REALIZATION OF G-CLOSED INITIAL TREES AS A FUNCTORIAL CONSTRUCTION.

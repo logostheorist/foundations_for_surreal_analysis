@@ -141,23 +141,23 @@ Induct and compose prefixes.
 
 Fix a surreal \(x\).
 At an active scale \(e\) put \(H=x_{>e}\), \(K=x_{\ge e}\).
-For a day \(i\) in \(\iota(H),\iota(K))\) let \(y\) be the prefix of \(x\) of length \(i\).
+For a day \(i\) in \([\iota(H),\iota(K))\) let \(y\) be the prefix of \(x\) of length \(i\).
 The full family contains the entire term interval.
 The body family contains its days whose displacement is bounded by a finite multiple of the term scale.
 The high family groups the remaining days by displacement scale.
-These are formalized in [SignDays.
+For each day, compare \(\lvert y-H\rvert\) with the finite multiples of \(e\).
 
 
-the sign and scale development coverage gives \texttt{daySplit}.
+If no finite multiple suffices, the displacement belongs to a larger scale \(d\). The lemma \texttt{daySplit} in \texttt{SignDays.lean} proves that the two cases cover every day.
 The first two families are ordered by decreasing \(e\).
-For the third, \texttt{At.cut} gives \(H=x_{\ge d}\).
+In the high group at \(d\), truncating through \(d\) recovers \(H=x_{\ge d}\) (\texttt{At.cut}).
 Consequently a given \(d\) can occur this way in only one term.
 Within a term, \texttt{At.ancestor} orders distinct larger displacement scales by prefix, and each is an upper ancestor of \(e\).
-These facts give \texttt{highSorted}.
+Together these comparisons order the high groups by decreasing \(d\) (\texttt{highSorted}).
 Within any one body or high group the map \(i\mapsto\iota(\lvert y-H\rvert)\) is strictly increasing by prefix reflection (\texttt{disp\_lt}).
 The displacement magnitude is a prefix of \(\lvert K-H\rvert\).
 
-Out supplies upper bounds.
+We first give upper bounds for both kinds of groups (\texttt{Out.lean}).
 For a dyadic coefficient at \(e\), the body has weight at most \(W(e)\).
 Before the birthday of \(e\), displacement magnitudes are lower prefixes of \(e\).
 Thereafter their days lie on the path to the dyadic multiple \(\lvert K-H\rvert\).
@@ -170,7 +170,7 @@ Prefix order therefore bounds the earlier displacement birthdays by the path fro
 Apply \texttt{cofinalBound}.
 Here \(n\) may vary with the day.
 
-In and \texttt{upperPays} in SurdProduct supply lower bounds.
+We next bound the weights of full intervals and the contributions of upper ancestors from below (\texttt{In.lean} and \texttt{upperPays} in \texttt{SurdProduct.lean}).
 
 \begin{itemize}
 \item A full active interval has weight at least \(W(e)\) by \texttt{slotCost}.
@@ -215,10 +215,10 @@ Otherwise it is strictly below \(P\cdot_o\omega\), so some single \(P\cdot_o N\)
 Truncations have no greater birthday.
 the preceding prefix development's \texttt{prefix\_bound} identifies precisely the proper collected prefixes, proving \texttt{uniform\_prefixes}.
 
-Two formal consequences complete the connection to Theorem 49.
-\texttt{collected\_surd} applies the preceding prefix development's \texttt{term\_rho} to the product, giving the same bound on every collected term, including zero at a canceled fiber.
-\texttt{pseudo\_absolute\_value} combines the product result with the zero criterion and the strong sum inequality from \texttt{rho\_add}.
-Its codomain operations are natural multiplication and natural addition.
+Two consequences complete Theorem~\ref{surdiotapav}.
+Applying \texttt{term\_rho} to the product bounds the surd of each collected term, including zero when the coefficients cancel (\texttt{collected\_surd}).
+The product estimate, the zero criterion and the strong sum inequality from \texttt{rho\_add} give the three properties of a pseudo-absolute value.
+The Lean theorem \texttt{pseudo\_absolute\_value} uses natural multiplication and natural addition in the codomain.
 
 The finite union argument discards finite coefficients and lower terms of order types.
 This is exactly where it stops short of the stronger birthday target.

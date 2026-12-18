@@ -86,7 +86,9 @@ def block : Index table caps → Matrix L
       ((lt (x 0) (x 1)).imp (lt (exp (x 0)) (exp (x 1))))⟩
   | .onto => ⟨1,1,(lt zero (x 0)).imp (eq (exp (y 0)) (x 0))⟩
   | .zero => ⟨0,0,eq (exp zero) one ⊓ eq (om zero) one⟩
-  | .growth n => ⟨1,0,(lt (numer n) (x 0)).imp (lt (power (x 0) n) (exp (x 0)))⟩
+  | .growth k => -- Revision 191 indexes the positive exponents by k + 1.
+    let n := k + 1
+    ⟨1,0,(lt (numer (n*n)) (x 0)).imp (lt (power (x 0) n) (exp (x 0)))⟩
   | .omegaLaw => ⟨2,0,eq (om (plus (x 0) (x 1))) (times (om (x 0)) (om (x 1))) ⊓
       ((lt (x 0) (x 1)).imp (lt (om (x 0)) (om (x 1))))⟩
   | .fixed => ⟨0,1,eq (om (y 0)) (y 0)⟩

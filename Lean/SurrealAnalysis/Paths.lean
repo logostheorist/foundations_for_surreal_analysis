@@ -15,3 +15,10 @@ import SurrealAnalysis.Paths.P2PathCompare
 import SurrealAnalysis.Paths.P2PathSelect
 import SurrealAnalysis.Paths.P2PathChain
 import SurrealAnalysis.Paths.P2PathDescent
+import SurrealAnalysis.Paths.P2BMBase
+import SurrealAnalysis.Paths.P2BMDescent
+import SurrealAnalysis.Paths.P2BMAnalysis
+import SurrealAnalysis.Paths.P2BMIntervals
+import SurrealAnalysis.Paths.P2BMPathBounds
+import SurrealAnalysis.Paths.P2BMSeparator
+import SurrealAnalysis.Paths.P2BMRanks

@@ -1,0 +1,17 @@
+# Lake downloads and build products
+/Lean/.lake/
+
+# TeX build products (the release PDF is tracked)
+*.aux
+*.bbl
+*.blg
+*.fdb_latexmk
+*.fls
+*.idx
+*.ilg
+*.ind
+*.log
+*.out
+*.synctex.gz
+*.toc
+.DS_Store

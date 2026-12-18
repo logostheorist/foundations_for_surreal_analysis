@@ -1,4 +1,34 @@
-\subsection{Real-analytic functions}
-\textcolor{red}{TO COME: a comment on restricted and unrestricted real-analytic functions by way of the expression of their underlying power series}
-% Restricted
-% Unrestricted
+\subsection{Real-analytic functions}\label{restricted-analytic-functions}
+What does a power series expansion tell us about a genetic presentation?
+Consider the geometric series at \(x=1/2\).
+Its real sum is \(2\), but for every \(n<\omega\) we have
+\[
+ s_n=\sum_{j=0}^n 2^{-j}=2-2^{-n},
+ \qquad |2-s_n|=2^{-n}>\frac{1}{\omega}.
+\]
+Thus no partial sum lies in the surreal interval \((2-1/\omega,2+1/\omega)\).
+Indeed, consecutive partial sums also differ by more than \(1/\omega\), so the sequence is not Cauchy in the surreal order topology.
+Of course the rational expression \(1/(1-x)\) still gives the value \(2\) at this argument.
+The difficulty lies in passing from real convergence to a rule for evaluating the function on surreal inputs.
+
+Fornasiero takes a different approach in Section~4.2 of his 2004 dissertation (see \hyperref[erratum:restricted-analytic-admission]{Correction~203}).
+For a positive infinitesimal \(x\) he uses Taylor polynomials at infinitesimal options of \(x\).
+Their coefficients require values of the derivatives at those options, so he defines the function and its derivatives together.
+In Section~\ref{geneticdefinable} only the function being adjoined may call itself recursively.
+We reserve simultaneous adjunction for a companion paper.
+It remains to establish whether every induced restricted analytic operation has an individual genetic presentation on its full domain.
+
+For the rank calculation we can proceed directly.
+Let \(F\) be the interpretation on \(\sur\) of an \(r\)-ary restricted analytic symbol.
+For every epsilon number \(\alpha\), van den Dries and Ehrlich give
+\[
+ F[\sur(\alpha)^r]\subseteq\sur(\alpha)
+\]
+by \cite[Proposition~4.7(2), p.~183]{vdDEhr00}, read with \cite[p.~295]{vdDEhr01Erratum}.
+When \(r=1\), taking \(\alpha=\epsilon_\gamma\) gives \(VR(F,\gamma)=0\).
+Every \(\varphi_{\beta+1}(\gamma)\) is itself an epsilon number, so there are no failures in the preservation test for \(BVR(F,\gamma)\).
+Hence \(VR(F)=BVR(F)=0\).
+
+For epsilon numbers \(\alpha<\delta\), Corollary~5.5 of \cite[p.~187]{vdDEhr00} also gives an elementary inclusion of the two whole trees with the induced restricted analytic functions and exponentiation.
+Indeed, both are elementary in the same surreal expansion.
+For other expansions the rank calculation alone leaves the question of witnesses for formulas unanswered.

@@ -19,7 +19,6 @@ In Section \ref{PG} we answer the following questions: What is a combinatorial g
 What is a Partizan game?
 And how does one form the surreal numbers using the tools of combinatorial game theory?
 Further, we provide the foundational recursive constructions for addition, additive inverse, and partial order which are used to endow the class of Partizan games, $\cat{PG}$ with a partially ordered abelian group structure.
-In particular, the surreal numbers arise out of the class of partizan games by restricting the partial ordering of Partizan games to a maximum linear ordering of Partizan games.
 
 
 In Section \ref{UE} we provide an outline of Lurie's proof \cite{lurie2002} that $\cat{PG}$ is a universal embedding structure for partially ordered abelian groups, and  relate this proof to the notion of the \emph{s-hierarchy} found in Ehrlich \cite{Ehr01,Ehr02,Ehr03,Ehr04,Ehr05}, and use this to provide constructions of the surreal numbers, in terms of \emph{simplicity}.% We finish by defining and relating three notions of cuts: Conway, Cuesta-Dutari, and Dedekind cuts, as well as the notions of \emph{gaps}.\\
@@ -41,7 +40,7 @@ Section~\ref{pav} introduces pseudo-absolute values.
 We distinguish the proposed bound $\iota(xy)\le\iota(x)\cdot_s\iota(y)$ from its consequence for the leading Cantor monomial of the birthday.
 The surd estimate holds for unrestricted products.
 The full birthday estimate remains open.\\
-In Section \ref{rag}, we provide several definitions and results from real-algebraic geometry which are of particular importance for defining genetic functions as well as for deriving properties of genetic functions, as the least complicated genetic functions are polynomials with surreal coefficients.\\ 
+In Section \ref{rag}, we provide several definitions and results from real-algebraic geometry which are of particular importance for defining genetic functions as well as for deriving properties of genetic functions, as the least complicated genetic functions are polynomials with surreal coefficients.\\
 In Section \ref{prelim:mtwithclasses}, we provide some background on how one is to study the model theory of a proper class.
 Following Ehrlich, we motivate the use of \cat{NBG}, a conservative extension of $\cat{ZFC}$.
 We discuss Ehrlich's results on homogeneous universal models.
@@ -101,13 +100,78 @@ This counterexample is a consequence of admitting step functions among the genet
 It therefore does not rule out sharper closure bounds for particular rank-one functions or for more regular subclasses of genetic functions.
 \end{exmp}
 \noindent
+The two maps $\kappa$ and $\lambda$ in Section~\ref{sec:atomic-maps} illustrate what more we can say about particular functions.
+Both use logarithms in their recursive definitions.
+For example, the Right options for $\kappa(-1)$ include $\log_n(\kappa(0))=\log_n(\omega)$ for every $n\in\N$.
+To obtain entire genetic presentations we construct one earlier operation on all of $\sur$ which agrees with $\log$ at every argument needed in either recursion.
+We can then adjoin the two maps individually.
+Both have $VR=BVR=1$, and Theorem~\ref{restored:log-atomic-closure} gives closure of $\sur(\varphi_2(\gamma))$ under both maps and hence under all their finite compositions.
+The question of witnesses for formulas in this expansion remains separate.
+
 In Section \ref{Conclusion}, we discuss several future directions of research, among them discussions of model complete theories with genetic functions, as well as genetic functions for characteristic p Class-sized fields which are analogoues to the surreal numbers.
 Notably, Conway discusses the characteristic 2 field in \cite{ONAG}, and diMuro \cite{Onp} provides the corresponding simplicity notion to define a characteristic p field.
 However, the function theory for these fields remains undeveloped at this point. \\
 In Section \ref{addendums} we provide further details for material appearing in earlier sections.
 In Section \ref{addendum:passingtheorems} we study $\backpropto$ in further detail, namely providing necessary and sufficient conditions on which an interval of surreal numbers consist of elements whose corresponding sign sequences are all reduced.
-In Section \ref{additionalgeneticfunctions}, we study additional genetic functions not explored in greater detail in the main body of the text.
-Among them, $\exp$, $\log$, the $\kappa$ and $\lambda$ functions, and their application in defining $\partial_{BM}$, the Berarducci-Mantova derivative which endows the surreal numbers with a derivation operation.
-Specifically, in this Addendum, we summarize the work of Conway, Kruskal, Matusinski, Berarducci, Mantova and others, with respect to these aforementioned functions.
+Theorem~\ref{restored:log-atomic-closure} gives a family of trees closed under both $\kappa$ and $\lambda$.
+We reserve the classification of all invariant heights and the exp-log classes and levels meeting those trees for a companion paper.
 Finally, we finish the dissertation with a discussion of several known model complete theories satisfied by $\sur$ in Section \ref{SomeModelTheory}, among them real-closed fields, and real-closed fields with exponentiation. %Additionally, we examine Wilkie's proof that $\R_{an}$ is model-complete in light of our earlier results, specifically connecting Pfaffian chains to genetic functions and the option sets of analytic functions.  In particular, we relate this back to our conjecture that a sufficient condition for $T_{\mathcal{G}}$ to be model complete is that $\mathcal{G}$ have Veblen rank 0. \\
+
+\subsection*{Changes to the results and developments since 2021}
+Multiplication illustrates two changes to the original dissertation.
+In adapting the recursion of Rubinstein-Salzedo and Swaminathan \cite[\S2.3, pp.~9--10]{R-SS}, we now choose only the options a term uses.
+In computing $1^2$, for instance, a simultaneous choice on both sides would lose the Left option obtained from $0$, since $1$ has no canonical Right option.
+In several variables a recursive call may leave some coordinates unchanged, as in multiplying $x^L$ by $y$.
+The conclusion of Theorem~\ref{surdiotapav} survives, although its original proof overlooked the collection and cancellation of terms.
+Building on the estimates of van den Dries and Ehrlich \cite{vdDEhr00,vdDEhr01Erratum}, we give a new proof of $\rho(ab)\leq\rho(a)\cdot_s\rho(b)$ for arbitrary supports.
+The corresponding inequality for the birthdays themselves remains open.
+
+We withdraw the claim that $VR(f)=\alpha>0$ ensures closure at every height $\varphi_{\alpha+1}(\gamma)$.
+The height $\varphi_{\alpha+2}(\gamma)$ suffices.
+Even two functions of Veblen rank one can have a composite of rank two.
+The original cutoff and the maximum bound for composition both hold for Berenbeim--Veblen rank.
+For the maps $\kappa$ and $\lambda$ we obtain entire genetic presentations and determine all positive invariant heights, namely $\varphi_2(\gamma)$ and $\varphi_2(\gamma)+1$.
+Only the former survive the addition of the field operations.
+The Berarducci--Mantova derivative itself preserves every epsilon tree.
+Here Proposition~\ref{proof:bm-ranks} bounds the birthdays of the individual path contributions and treats separately the order type of the support, as in the 2022 work of Bournez and Guilmant \cite[Corollary~6.44, p.~50]{BournezGuilmant2022}.
+
+\paragraph{From transseries to initial embeddings.}
+There are two senses of truncation to keep in view.
+One may stop a series after an initial segment of its support, or stop a sign sequence at an earlier birthday.
+For an example of the first, in 2024 Rolin, Servi and Speissegger embedded Hardy fields of definable germs at $+\infty$ into the field of logarithmic-exponential transseries \cite[Main Theorem, p.~13]{RolinServiSpeissegger2024}.
+For the generalized quasianalytic classes satisfying their hypotheses the embedding respects the ordering and differentiation, and its image contains every truncation of each of its series.
+For an initial embedding into $\sur$ we require the second kind of closure.
+Ehrlich and Kaplan's Theorem~9.1 \cite[p.~25]{Ehr-Kaplan2021} connects the two requirements for ordered exponential fields by means of a truncation-closed, cross-sectional exponential subfield of a transserial Hahn field.
+
+Freni's proof shows how to obtain such a representation for an arbitrary $K\equiv\R_{\exp}$ \cite[Theorem~5.13 and proof of Corollary~5.14, pp.~48--49]{Freni2026v5}.
+For the restricted analytic part of his construction it suffices here to name the restriction of $\exp$ to $[-1,1]$, extended by zero elsewhere.
+This function is already definable in $K$.
+In the Hahn representation $\eta$, the exponential of each infinitesimal $u$ is given by the formal sum
+\[
+                 \eta(\exp u)=\sum_{n<\omega}\frac{\eta(u)^n}{n!}.
+\]
+The compatibility of the logarithm with the monomials and Schmeling's condition (T4) on successive logarithmic supports allow the use of the transserial embedding theorem of Ehrlich and Kaplan.
+Their Proposition~5.1 gives initiality of the image of $K$ \cite[pp.~11, 23--25]{Ehr-Kaplan2021}.
+
+\paragraph{How high a tree do we need?}
+Let $j:K\to\sur$ be the resulting initial elementary embedding and let $\mu=|K|$ be an infinite cardinal.
+Every proper sign prefix of $j(a)$ belongs to $j[K]$, so $|\iota(j(a))|\leq\mu$.
+Consequently $j[K]\subseteq\sur(\mu^+)$, where $\mu^+$ denotes the initial ordinal of the successor cardinal.
+For this particular copy the least epsilon height we can use is
+\[
+ T_j=\min\left\{T:\omega^T=T,\quad T\geq
+                 \sup_{a\in K}\bigl(\iota(j(a))+1\bigr)\right\}.
+\]
+In fact $T_j<\mu^+$.
+The supremum has cardinality at most $\mu$, and so does the supremum of its finite iterates under $\xi\mapsto\omega^\xi$, by Cantor normal form.
+By continuity the latter supremum is the required least fixed point.
+For every epsilon number $T\geq T_j$ we therefore have
+\[
+                  j[K]\preccurlyeq\sur(T)_{\exp}\preccurlyeq\sur_{\exp}.
+\]
+Indeed, both structures on the left are elementary in the ambient exponential field, the first by Freni and the second by van den Dries and Ehrlich \cite[Corollary~5.5, p.~187]{vdDEhr00}.
+
+For a prescribed family of genetic functions we can again use birthdays to locate a tree containing a given copy.
+Which such trees preserve first-order truth in the expanded language?
+This is where the question of witnesses in Proposition~\ref{prop:witness-criterion} enters.
 \pagebreak

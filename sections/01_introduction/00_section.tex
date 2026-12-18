@@ -27,8 +27,15 @@ Gonshor et al interpret this Class sized object as a lexicographically ordered b
 Van den Dries and Ehrlich \cite{vdDEhr00} show that $\sur$, endowed with Kruskal's exponential as first published by Gonshor, is an elementary extension of the real exponential field.
 They further show that $\sur$, equipped with restricted analytic functions and exponentiation, is an elementary extension of the field of real numbers with restricted analytic functions and real exponentiation.
 
-Following Ehrlich et al\cite{Ehr02,Ehr03, vdDEhr01}, any model of $\R_{\exp}$, $\R_{\exp,an}$, as well as any real closed field, will be isomorphic to an \emph{initial} substructure of the surreal numbers (that is a substructure $A$ of $\sur$ such for every $y\in A$, if $x<_s y$, then $x\in A$).
-In each of these cases, the truncation of the surreal numbers to the full binary tree of height some epsilon number $\epsilon_\gamma)$, denoted by $\sur(\epsilon_\gamma)$ will be a model for $\cat{RCF}, \R_{\exp}, \R_{\exp,an}$.
+Which models can we find inside this tree?
+A substructure $A$ of $\sur$ is \emph{initial} if $x<_s y$ and $y\in A$ imply $x\in A$.
+Ehrlich showed that every real closed ordered field is isomorphic to an initial subfield of $\sur$ \cite[Proposition~1.2, p.~2]{Ehr-Kaplan2021}.
+Every model of the theory of $\R_{\rm an,\exp}$ admits an initial elementary embedding into the corresponding surreal expansion \cite[Corollary~10.3, p.~32]{Ehr-Kaplan2021}.
+For the language of ordered fields with exponentiation alone, Ehrlich and Kaplan posed the question in 2021 \cite[\S9, p.~25]{Ehr-Kaplan2021}.
+Freni has since proved that every model of the theory of $\R_{\exp}$ likewise admits an initial elementary embedding \cite[(C2), p.~4, and proof of Corollary~5.14, pp.~48--49]{Freni2026v5}.
+
+Which whole trees are elementary?
+For every epsilon number $\epsilon_\gamma$, van den Dries and Ehrlich proved that $\sur(\epsilon_\gamma)$ is elementary in the surreal field with the induced restricted analytic functions and exponentiation, hence also in its exponential and ordered-field reducts \cite[Corollary~5.5, p.~187]{vdDEhr00}, \cite[p.~295]{vdDEhr01Erratum}.
 Ehrlich's work on homogeneous universal models \cite{Ehrlich1989} motivates the corresponding question for genetic expansions.
 The true $\forall\exists$ fragment of a fixed base admits joint embedding by Lemma~\ref{tgjep}.
 Even ordinary amalgamation can fail by Proposition~\ref{prop:marked-span}.
@@ -39,7 +46,9 @@ A primary question motivating this research has been given a particular function
 While this seems perhaps impossible to do in general, by refining the construction of genetic functions to be in line with their definition in \cite{Fornasiero}, and introducing the Veblen rank, I establish that if a genetic function has Veblen rank zero, each $\sur(\epsilon_\gamma)$ is closed under it, while if it has nonzero Veblen rank $\alpha$, each $\sur(\varphi_{\alpha+2}(\gamma))$ is closed under it.
 These are sufficient closure bounds rather than a characterization of every closed truncation.
 In particular, we provide a definition of genetic function that captures the properties of many well-studied definitions appearing in the literature \cite{ONAG, Gonshor, vdDEhr01, R-SS}, among them being composition as well as their first order properties.
-Many interesting functions given by a recursive definition in the sense of \cite{Fornasiero} are genetic functions in the sense of this dissertation such that their Veblen rank is zero, notably $\exp$ and any real analytic function.
+The exponential is an entire genetic function of Veblen rank zero.
+The induced unary restricted analytic functions also have rank zero by the closure theorem of van den Dries and Ehrlich.
+We leave their general genetic admission open in Section~\ref{restricted-analytic-functions}.
 % B183. \textcolor{red}{and the $g$ function of Gonshor \cite{Gonshor}.}\todo[inline]{\textbf{J:} This may not actually be genetic anymore given the construction I have provided for genetic functions. The main impediment right now is confirming that the c(x) function which identifies the minimum ordinal such that $\omega(c(x))$ is in the same archimedean class as $x$ is a recoverable genetic function. Gonshor states that it is, and he proves uniformity, but this does not mean it's genetic in the sense that I provide}
 The revised rank section introduces preservation-based Berenbeim--Veblen rank alongside the original Veblen rank.
 For Gonshor's surreal extensions $\Phi_\alpha$, Section~\ref{Veblen} proves the birthday estimate and ordinal agreement required by Theorem~\ref{Veblenfunctionveblenranks} and verifies genetic admission.

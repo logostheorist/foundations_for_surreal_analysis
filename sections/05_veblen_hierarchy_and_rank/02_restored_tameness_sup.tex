@@ -28,6 +28,39 @@ Thus every point of $(-1,0)$ would have to occur among the finitely many endpoin
 For $K=\sur(\alpha)$ with $\alpha=\epsilon_\gamma$, take the interval $(-1,1)_\alpha$ in $K$ and allow endpoints in $K^{\mathcal D}$.
 The same argument applies since $K$ contains all the distinct points $-1/n$ for integers $n\ge 2$.
 \end{proof}
+
+\begin{claim}[Strong tameness and finite samples]\phantomsection\label{proof:strict-samples}
+Fix a nonconstant slice $g(x)=f(x,\bar e)$, an interval $(a,b)$ and a threshold $d$.
+For each finite sample $a<x_0<\cdots<x_n<b$ count the indices $i<n$ for which
+\[
+ (g(x_i)-d)(g(x_{i+1})-d)\le0.
+\]
+The strict partition in the definition exists if and only if these counts have a common finite bound.
+Thus strong tameness is equivalent to the existence of such a bound for each choice of $\bar e,a,b,d$ to which the strict test applies.
+The bound may depend on all these data.
+\end{claim}
+\begin{proof}
+Given a partition into $m$ open intervals, each counted pair must have a partition endpoint in $[x_i,x_{i+1}]$.
+An interior endpoint can belong to at most two such closed intervals.
+The count is therefore at most $2(m-1)$.
+
+Conversely, suppose the bound is $N$.
+For $a<x<b$, let $k(x)$ be the largest count attained by a sample ending at $x$.
+The one-point sample has count zero, and all possible counts lie in $\{0,\ldots,N\}$.
+If $x<y$, append $y$ to a sample attaining $k(x)$.
+Then $k(y)\ge k(x)$, with strict inequality whenever $(g(x)-d)(g(y)-d)\le0$.
+
+Each nonempty level of $k$ is convex.
+Any two distinct points of the same level have the same strict sign relative to $d$.
+In particular a point of equality forms a singleton level.
+Take the infimum and supremum of each nonempty level in the Dedekind completion, adjoin $a,b$, remove repetitions and sort.
+Each intervening open interval lies in one level and avoids all singleton levels.
+This gives the required partition.
+\end{proof}
+The same test applies inside any epsilon tree with its own completion.
+For a fixed ambient slice and parameters the bound must work uniformly on the traces in a cofinal family of whole trees, since every finite sample occurs in one of them.
+Counting only strict reversals would miss the zero plateau in Theorem~\ref{tame}.
+
 We recall another definition from \cite{Fornasiero2006RecursiveDO}.\nopagebreak
 \begin{defn}
 Let $n\in\N$ and $f:\mathbb K^{n+1}\to\mathbb K$.

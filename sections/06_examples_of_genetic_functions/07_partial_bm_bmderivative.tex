@@ -1,12 +1,16 @@
 \subsubsection{\(\partial_{BM}\)}\label{BMderivative}
 % Restoration R12: accepted p.211, before Definition 79.
-While the following lies outside the intended scope of this dissertation, as the derivative defined is not an entire genetic function as we have defined it in Chapter 3.1, given Theorem \ref{restored:log-atomic-closure}, it is nonetheless included for the benefit of interested readers.
+The genetic presentations of $\kappa$ and $\lambda$ give us functions used in the study of the log-atomic numbers.
+We can ask two further questions about the Berarducci--Mantova derivative.
+Does it preserve the same trees, and can we construct it by an individual genetic recursion?
+We answer the first question below.
+The second remains open here.
 In \cite{BM00} Berarducci and Mantova provide a construction of a derivative \(\partial_{BM}\) such that \((\sur,+,\cdot,\exp,\partial_{BM})\) is a Hardy type series derivation.
 More precisely, \(\sur\) can be equipped with a derivation so that \(\sur\) is a Liouville closed H-field such that \(\partial_{BM}\) is surjective and sends infinitesimals to themselves.\\
 We provide the definitions of surreal pre-derivations \(D_\mathbb{L}\) and surreal derivations \(D\) in such a way to make \((\sur,D)\) an H-field, a generalized notion of a Hardy field.
 Afterwards, we will provide the definition of the Berarducci-Mantova derivative, and then explore some immediate facts and properties of the derivative. %Finally, in an additional subsection, we provide an overview of some transcendence results, applications to the theory of transseries, and integration.
 \begin{defn}
-A \textbf{(surreal) pre-derivation} is a map \(D_\mathbb{L}:\mathbb{L}\to \R_{>0}\mathfrak{M}\) such that 
+A \textbf{(surreal) pre-derivation} is a map \(D_\mathbb{L}:\mathbb{L}\to \R_{>0}\mathfrak{M}\) such that
 \begin{enumerate}
 \item \(\log(D_{\mathbb{L}}(\lambda))-\log(D_\mathbb{L}(\mu))\prec \max \{\lambda,\mu\}\).
 \item \(D_\mathbb{L}(\exp(\lambda))=\exp(\lambda)D_\mathbb{L}(\lambda)\) for all \(\lambda,\mu\in \mathbb{L}\).
@@ -33,7 +37,7 @@ The following facts are true for all surreal derivations \(D\):
 Berarducci-Mantova define their derivation \(\partial_{BM}\) first by defining one on \(\mathbb{L}\to \sur_{>0}\), and then extending the definition to all of \(\sur\) by means of path-derivatives.
 \begin{defn}
 For \(\lambda\in \mathbb{L}\), with \(\alpha\) ranging over the ordinals, let
-\[\partial_\mathbb{L}:=\exp\left(-\sum\limits_{\lambda \kpreceq
+\[\partial_\mathbb{L}(\lambda):=\exp\left(-\sum\limits_{\lambda \kpreceq
 \kappa(-\alpha)}\sum\limits_{i=1}^\infty \log^{(i)}(\kappa(-\alpha))+\sum\limits_{i=1}^\infty\log^{(i)}(\lambda)\right)\]
 Since \(\langle\log^{(i)}\lambda\rangle\) is a strictly decreasing sequence of monomials, it is summable.
 Similarly, \(\langle \kappa(-\alpha) \rangle\) is decreasing, so \(\langle \log^{(i)}(\kappa(-\alpha)) \rangle\) will also be summable.
@@ -128,6 +132,191 @@ Since \(P(0)\in\mathbb L\), the empty product in the path derivative gives
  =\partial_{\mathbb L}(\lambda).
 \]
 \end{proof}
+
+
+\medskip
+\phantomsection\label{proof:bm-descent}
+\noindent\textbf{Paths and simplicity.}
+A path step need not be a permissible recursive call in Section~\ref{geneticdefinable}.
+Take $x=-\omega$.
+Its only term is $-\omega$, which is outside $\mathbb L$.
+The next term is $\ell(-\omega)=\log\omega\in\mathbb L$, since we take the logarithm of the monomial.
+Thus $\partial_{BM}(-\omega)=-\omega\,\partial_{\mathbb L}(\log\omega)=-1$.
+But $\log\omega$ is positive, and every nonempty initial segment of the sign sequence of $-\omega$ starts with a minus.
+A recursive call at $\log\omega$ would therefore be unavailable on the canonical input.
+The same argument applies to the negative of any log-atomic number.
+This rules out using the path steps themselves as canonical recursive calls.
+It leaves open the possibility of a different uniform game giving the same values.
+
+% B233
+\begin{bmprop}[The two ranks of the derivative]\label{proof:bm-ranks}
+
+For every epsilon number $\vartheta$ we have
+\[
+ \partial_{BM}\bigl(\sur(\vartheta)\bigr)\subseteq\sur(\vartheta),
+ \qquad VR(\partial_{BM})=BVR(\partial_{BM})=0.
+\]\end{bmprop}
+\begin{proof}
+Fix $x$ with $\alpha=\iota(x)<\vartheta$.
+Two difficulties remain after summability.
+The paths need not reach a log-atomic term at a common finite depth, and an infinite sum of numbers born before $\vartheta$ can have birthday $\vartheta$.
+For example, the sum of $\omega^{-\xi}$ over $\xi<\vartheta$ has support of order type $\vartheta$.
+We bound the birthdays of the contributions uniformly in the path and then bound the order type of the support.
+
+\smallskip
+\noindent\emph{A bound from simplicity.}
+Suppose that every exponent in every option of a cut has birthday at most $A$.
+Then every exponent in the simplest separator has birthday at most $A+_o1$.
+Indeed, write the separator as $z+r\omega^b+w$ in standard form, where $b$ is the first exponent with birthday greater than $A$, if there is one.
+Let $c$ be the initial segment of $b$ of length $A+_o1$.
+Every exponent of birthday at most $A$ compares with $b$ and $c$ in the same way, by the sign comparison rule.
+Consequently
+\[
+ z+\operatorname{sgn}(r)\omega^c
+\]
+still separates the cut.
+In comparing an option with either number, a difference above the indicated monomial is unchanged.
+If there is none, the sign of $r$ decides the comparison in both cases.
+The new number is weakly simpler, since the omega map preserves simplicity, the signed monomial is weakly simpler than the term and we may prepend the common head in standard form \cite[Proposition~4.22, p.~21]{BM00}.
+Simplicity forces equality, so $b=c$ and $w=0$.
+
+Apply this observation to the canonical cut for $h$ in Section~\ref{explogg}.
+By induction the recursive options have exponents of birthday at most $\iota(a)$, and the other nonzero options are dyadic multiples of $\omega^a$.
+Thus
+\[
+ \omega^b\in S(h(a))\quad\Longrightarrow\quad \iota(b)\le\iota(a)+_o1.
+\]
+Here $S$ denotes the support in monomials.
+
+\smallskip
+\noindent\emph{A common bound along the paths.}
+Write $P(n)=r_n\omega^{a_n}$ and put $\delta=\alpha+_o\omega<\vartheta$.
+For each $n$ there is a $b_n$ with $\omega^{b_n}\in S(a_n)$ and $a_{n+1}=h(b_n)$, by the normal form of $\log(\omega^{a_n})$.
+Since the birthday of an exponent is at most that of the number in whose normal form it occurs, the preceding estimate gives
+\[
+ \iota(b_n)\le\alpha+_o n,\qquad \iota(a_n)<\omega^\delta .
+\]
+For the second inequality use $\iota(a_0)\le\alpha$ and the estimate for $h$ in Proposition~\ref{hvr0gvr0}.
+Thus all the path terms have birthdays at most $\omega^{\omega^\delta}<\vartheta$, including their real coefficients \cite[Lemmas~4.1--4.2, p.~181]{vdDEhr00}.
+
+\smallskip
+\noindent\emph{The pre-derivative at a log-atomic term.}
+Suppose $L=P(k)\in\mathbb L$.
+Thereafter $P(k+j)=\log^{(j)}L$.
+Since the next logarithm is itself a monomial with coefficient one and $h$ is strictly increasing, the formula for $\log(\omega^{a_{k+j}})$ gives
+\[
+ P(k+j)=\omega^{\omega^{b_{k+j}}}.
+\]
+Write $u_{\beta,j}=(\omega\cdot_o\beta)+_o j$ for the ordinal index.
+By Aschenbrenner, van den Dries and van der Hoeven \cite[Lemma~2.6 and Corollary~2.9, pp.~9--10 of v3]{AvDvH02},
+\[
+ \log^{(j)}\kappa(-\beta)=\omega^{\omega^{-u_{\beta,j}}}.
+\]
+In particular $b_k\ge -\iota(b_k)>-\delta\ge -u_{\delta,0}$ gives $L>\kappa(-\delta)$.
+If $\beta>\delta$ then every finite exponential iterate of $\kappa(-\beta)$ lies below $\kappa(-\delta)$.
+Hence $I_L=\{\beta:L\kpreceq\kappa(-\beta)\}$ is contained in $\delta+_o1$.
+
+Apply the exponential formula for purely infinite series in Section~\ref{explogg} to the defining logarithmic sums.
+Since $g(h(b))=b$, we get $\partial_{\mathbb L}(L)=\omega^E$ with
+\[
+ E=-\sum_{\beta\in I_L}\sum_{j<\omega}\omega^{-u_{\beta,j}}
+       +\sum_{j<\omega}\omega^{b_{k+j}} .
+\]
+The index $j$ starts at zero because the first logarithm in the definition contributes the exponent of the original monomial.
+The two sums have support orders at most $\omega\cdot_o(\delta+_o1)$ and $\omega$, respectively.
+Indeed the first family decreases in lexicographic order and the second decreases with the logarithmic iterates.
+All these monomials have birthdays at most $\omega^{\omega\cdot_o(\delta+_o1)}$.
+The length of a sum in normal form is at most the natural product of its support order and a common bound on the term birthdays \cite[Lemma~4.2(3), p.~181]{vdDEhr00}.
+Applying this to each sum, then the natural sum bound for addition and $\iota(\omega^E)\le\omega^{\iota(E)}$, gives one bound below $\vartheta$ independent of $P$ and $k$.
+
+Choose $\eta<\vartheta$ so that $T=\omega^{\omega^\eta}<\vartheta$ strictly exceeds both this bound and the path term bound.
+The tree $\sur(T)$ is closed under multiplication by the surd product bound of Theorem~\ref{surdiotapav}.
+Every path contribution thus has birthday below $T$, irrespective of the length of its finite initial product.
+
+\smallskip
+\noindent\emph{Collecting the contributions.}
+The support estimate we need is that of Bournez and Guilmant \cite[Corollary~6.44]{BournezGuilmant2022}.
+We give the argument for the support monomials directly.
+Write $M(x)$ for the monomials of the nonzero path contributions in decreasing order.
+This is a well-order by summability.
+Put $r=NR(x)$ and $\mu_r=\omega^{\omega^{r+_o1}}$.
+We show that $M(x)$ has order type at most $\mu_r$.
+
+For a path $P$ with nonzero contribution, bound the order type strictly before its monomial by $<\mu_r$.
+Induct lexicographically on $r$ and the first log-atomic index $k$ of $P$.
+At smaller rank $s$ the bound on all strict initial segments gives order type at most $\mu_s<\mu_r$ for the whole order.
+Write $t=P(0)$ and $v=\ell(t)$.
+Consider a path $Q$ contributing a strictly larger monomial.
+\begin{itemize}
+\item If $Q(0)\succ t$, it is a path in the nonzero proper truncation of $x$ above $t$, of smaller nested rank.
+\item If $Q(0)=t$, there is no such $Q$ when $k=0$.
+Otherwise shift both paths once to paths in $v$.
+The common factor $t$ preserves comparison of monomials, $NR(v)\le r$, and the first hit for the shifted $P$ is $k-1$.
+\item If $Q(0)\prec t$, the term $t$ is not last, so $NR(v)\le NR(t)<r$.
+By Fact~9(7), $Q(1)$ must be a term of $v$.
+Hence the shifted $Q$ is a path in $v$.
+The contributing monomial is a product of one from $S(x)$ and one from $M(v)$.
+The support of $x$ has order type at most $r+_o1$. Indeed, at each nonzero position the preceding nonempty truncation has rank below $r$, and these ranks increase strictly. The order type is therefore at most $1+_o r\le r+_o1$.
+Choosing a representing pair for each product orders a subset of the two orders compatibly with their coordinate order.
+The natural product therefore bounds the resulting order type.
+\end{itemize}
+Both factors in this last bound are below $\mu_r$, which is closed under natural products and finite natural sums.
+The union of the three parts still has order type below $\mu_r$.
+This proves the induction, including the case of an empty support.
+
+Every strict nested predecessor is simpler \cite[Theorem~4.26]{BM00}, whence $r\le\iota(x)$ by induction.
+Thus $\mu_r<\vartheta$.
+After collection and cancellation the support of $\partial_{BM}(x)$ is contained in $M(x)$.
+Each surviving monomial occurs in a contribution of birthday below $T$.
+With its new real coefficient its birthday is at most $\omega^T$ by the real multiple bound.
+One last application of \cite[Lemma~4.2(3)]{vdDEhr00} gives $\iota(\partial_{BM}(x))<\vartheta$.
+Corollary~\ref{cor:bvr-rank-zero} and Proposition~\ref{vrk0funcs} give the two equalities.
+\end{proof}
+
+% B233
+\begin{bmprop}[Tameness and the intermediate value property]\label{proof:bm-levels}
+
+Let $D$ be any surreal derivation.
+In the sense of Fornasiero \cite[Definitions~3.1--3.3 and~3.13]{Fornasiero2006RecursiveDO}, $D$ fails tameness, strong tameness and the sup property.
+Nevertheless $D$ is uniformly continuous in the order sense, and if $D$ is onto it has the intermediate value property.
+In particular all these conclusions apply to $\partial_{BM}$ by \cite[Theorem~6.30, Proposition~7.6 and Theorem~7.7]{BM00}.\end{bmprop}
+\begin{proof}
+We have $D(n)=0$ for every natural number and $D(\omega)>0$.
+At the gap $\zeta=\sup_{\sur^\mathcal D}\N$, every left neighbourhood contains a zero, so neither strict sign at level zero is possible there.
+On $(0,\omega)$ no finite partition can put all the positive integers at its endpoints.
+Finally the class
+\[
+ X=\{x:-1<x<\omega,\ D(x)\le0\}
+\]
+contains $\N$, and each $x\in X$ is bounded above by a natural number by the H-field axiom.
+It has precisely the upper bounds of $\N$.
+If $s$ is one such bound, so is $s-1$.
+Thus $X$ is bounded and has no surreal supremum.
+
+For every positive infinitesimal $u$ we have $D(u)<0$ by applying the product rule to $u\cdot u^{-1}$.
+Consequently $|z|<u$ implies $|D(z)|<-D(u)$, by applying this sign rule to $u\pm z$.
+Given $\varepsilon>0$, put $v=1/\omega$ and choose
+\[
+ 0<t<\min\{v,\varepsilon/(-2D(v))\}.
+\]
+For $|x-y|<t^2$ it follows that
+\[
+ |D(x)-D(y)|<-D(t^2)=-2tD(t)<-2tD(v)<\varepsilon.
+\]
+This proves uniform continuity.
+
+For the intermediate value assertion, let $a<b$ and let $d$ lie strictly between $D(a)$ and $D(b)$ in either order.
+Choose $y$ with $D(y)=d$.
+It suffices to find a real number strictly between $a-y$ and $b-y$.
+These endpoints have derivatives of opposite signs.
+An infinite endpoint has derivative of its own sign.
+A finite endpoint with nonzero derivative has a nonzero infinitesimal difference from its real part, and its derivative has the opposite sign to this difference.
+If the finite endpoints have different real parts, choose a real strictly between their real parts.
+If they have the same real part, the opposite signs put that real strictly between the endpoints.
+If just one endpoint is infinite, choose a real beyond the finite endpoint in the direction of the infinite one. If both are infinite they have opposite signs, so zero suffices.
+Adding $y$ to the chosen real gives the desired preimage.
+\end{proof}
+
 \begin{rem}
 Following Berarducci and Mantova \cite[Remark~6.31 and Definition~8.1]{BM00}, let
 \(K=\R\langle\langle\mathbb L\rangle\rangle\) be the smallest subfield of \(\sur\) containing \(\R\cup\mathbb L\) and closed under exponentiation, logarithms of positive elements and sums of summable families.
@@ -155,6 +344,6 @@ Let \(d:\mathbb{L}\to \sur_{>0}\) be a map such that:
 Then \(d\) extends to a surreal derivation \(D\) on \(\sur\) \cite[Theorem~6.32]{BM00}.
 \end{corollary}
 \begin{rem}
-It is a worthwhile exercise to check that the following are entire genetic functions: $+; -; \times; \omega; \e; \varphi_\alpha; \exp$. % and $\partial_{BM}$. 
+It is a worthwhile exercise to check that the following are entire genetic functions: $+; -; \times; \omega; \e; \varphi_\alpha; \exp$.
 Furthermore, one can define the Krull valuation $\ell$ as a genetic function on all non-zero surreal numbers.
 \end{rem}

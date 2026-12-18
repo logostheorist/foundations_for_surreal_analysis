@@ -122,7 +122,7 @@ Thus
 \[\exp(\omega^{\frac{1}{\omega}})=\omega^{\omega^0}=\omega.\]
 \end{exmp}
 Sharp-eyed readers may immediately ask whether the definition
-\[g(a):=\game{c,g(a_L)}{g(a_R)}\] 
+\[g(a):=\game{c,g(a_L)}{g(a_R)}\]
 is genetic in the sense of Section~\ref{Properties of Genetic Functions}.
 For $a>0$ the cut uses the leading exponent $c(a)=\operatorname{ind}(a)$, characterized by $a\sim\omega^{c(a)}$.
 This characterization has no solution at zero, and uniformity of the cut does not supply $c$ as a previously admitted genetic operation.
@@ -138,7 +138,7 @@ We prove the following generalized linearity property of \(\exp\) following \cit
 \begin{theorem}
 If  \(a_i>0\) for all \(i\in \alpha\), then
 \[\exp(\normform{\alpha}{i}{a}{r})=\omega^y\]
-where 
+where
 \[y=\normform{\alpha}{i}{g(a)}{r}\]
 with \(g(a)_i=g(a_i)\).
 \end{theorem}
@@ -240,7 +240,16 @@ Thus $\log\circ\omega$ preserves every epsilon tree, giving both $VR$ and $BVR$ 
 \end{proof}
 \begin{rem}
 While $\log$ itself is not an entire genetic function, one can still reason about $\log\circ\omega$ as an entire genetic function with the notion of Veblen rank.
-Furthermore, as we see later on in this section, $\exp$ and $\log$ iterates can be used to define entire genetic functions $\kappa$ and $\lambda$, which in turn can be used to define the \emph{Berarducci-Mantova} derivative, which endows the surreal numbers with a real differential algebraic structure.
+Can we use the iterates of $\log$ in an entire genetic presentation?
+Consider $\kappa(-1)$, whose recursive Right options are $\log_n(\omega)$ for $n\in\N$.
+The fact that every one of these logarithms exists still leaves us to produce an earlier entire genetic operation for the option terms.
+In Section~\ref{sec:atomic-maps} we \hyperref[proof:atomic-admission]{construct such an operation} $T$ satisfying
+\[
+ T(\omega^{\omega^a})=\omega^{h(a)}=\log(\omega^{\omega^a}).
+\]
+For example, $T(\omega)=\omega^{1/\omega}$, while $T(1)=1$.
+Every argument at which we need the logarithm in the recursions for $\kappa$ and $\lambda$ has the displayed form.
+This gives entire genetic presentations of both maps and explains the affirmative answer in \hyperref[erratum:atomic-admission]{Correction~204}.
 \end{rem}
 While $\log$ is interesting in its own right, Gonshor introduces the definition of $\log$ to study growth properties of $\exp$, and in particular, to establish that $\exp$ is the correct notion of an natural exponential operation for the surreal numbers.
 In particular, the growth rate of $\log$ can be studied with a genetic function $h:\sur\to \sur_{>0}$ which is the natural inverse to the $g$ function used for studying the growth rate of $\exp$, as seen with the following definition summarizing several results in Ch 10 of \cite{Gonshor}.
@@ -277,7 +286,7 @@ The following inequalities are derived from standard order of magnitude argument
 For upper elements \(a<x<a_R\), we have \(\log(\omega^x)+n\le \log(\omega^{a_R})+n\) and \(\log(\omega^x)-\omega^{\frac{x-a}{n}}\ge \log(\omega^{a_R})-\omega^{\frac{a_R-a}{n}}\). Subtracting \(2n\) from both sides of the first inequality gives the Right option comparison \(\log(\omega^x)-n\le \log(\omega^{a_R})-n\).
 As with almost all uniformity theorem proofs, the rest of the proof is handled by the use of the inverse cofinality theorem and an application of the cofinality theorems after these inequalities have been established.
 \end{proof}
-The details of the proof of Theorem \ref{loguniform} can be filled out with the following facts, summarizing several Theorems and Corollaries of Chapter 10.B and 10.C in \cite{Gonshor}. 
+The details of the proof of Theorem \ref{loguniform} can be filled out with the following facts, summarizing several Theorems and Corollaries of Chapter 10.B and 10.C in \cite{Gonshor}.
 \begin{fact}\label{logfacts}
 \begin{enumerate}
     \item For all $a>b$, $\log(\omega^a)-\log(\omega^b)\in \sur_{>0}^{>0};$
